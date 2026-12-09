@@ -73,6 +73,37 @@ function initializeLibrary() {
 
 if (document.querySelector('#library')) initializeLibrary();
 
+const testimonialTrack = document.querySelector('#testimonial-track');
+if (testimonialTrack) {
+  const controls = document.querySelector('.testimonial-controls');
+  const [previous, next] = controls.querySelectorAll('button');
+  const [firstCard, secondCard] = testimonialTrack.children;
+
+  function updateControls() {
+    previous.disabled = testimonialTrack.scrollLeft <= 1;
+    next.disabled = testimonialTrack.scrollLeft + testimonialTrack.clientWidth >= testimonialTrack.scrollWidth - 1;
+  }
+
+  function moveTestimonial(direction) {
+    const distance = secondCard.offsetLeft - firstCard.offsetLeft;
+    testimonialTrack.scrollBy({left: direction * distance});
+  }
+
+  controls.addEventListener('click', event => {
+    const button = event.target.closest('[data-testimonial-step]');
+    if (button) moveTestimonial(Number(button.dataset.testimonialStep));
+  });
+  testimonialTrack.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    moveTestimonial(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  testimonialTrack.addEventListener('scroll', updateControls);
+  new ResizeObserver(updateControls).observe(testimonialTrack);
+  controls.hidden = false;
+  updateControls();
+}
+
 const questions = [
   {title:'What are you trying to achieve?', description:'Choose the goal that matters most to you right now.', options:[
     ['energy','More energy'], ['muscles','Build muscle'], ['sleep','Better sleep'], ['immune','Support my immune system']

@@ -34,7 +34,11 @@
     <section class="testimonials" aria-labelledby="testimonials-title">
       <h2 id="testimonials-title">Testimonials</h2>
       <p class="testimonials-note">Fictional testimonials for this SheCodes project.</p>
-      <div class="testimonial-grid">
+      <div class="testimonial-controls" hidden>
+        <button type="button" class="nav-quiz" data-testimonial-step="-1" aria-controls="testimonial-track">← Previous</button>
+        <button type="button" class="nav-quiz" data-testimonial-step="1" aria-controls="testimonial-track">Next →</button>
+      </div>
+      <div class="testimonial-track" id="testimonial-track" role="group" aria-label="Fictional testimonials" tabindex="0">
         <figure class="testimonial">
           <blockquote><p>“I started with the sleep goal and liked seeing why the quiz picked each match.”</p></blockquote>
           <figcaption>Maya R.</figcaption>
@@ -46,6 +50,18 @@
         <figure class="testimonial">
           <blockquote><p>“I could find the cautions and the source in the same place. That gave me a good starting point for questions.”</p></blockquote>
           <figcaption>Alex T.</figcaption>
+        </figure>
+        <figure class="testimonial">
+          <blockquote><p>“I searched for magnesium and found the timing information in a couple of taps.”</p></blockquote>
+          <figcaption>Sam K.</figcaption>
+        </figure>
+        <figure class="testimonial">
+          <blockquote><p>“I liked that the quiz was short enough to finish during my coffee break.”</p></blockquote>
+          <figcaption>Riley M.</figcaption>
+        </figure>
+        <figure class="testimonial">
+          <blockquote><p>“The flexible timing label helped me spot entries I could read about for either part of the day.”</p></blockquote>
+          <figcaption>Taylor N.</figcaption>
         </figure>
       </div>
     </section>
