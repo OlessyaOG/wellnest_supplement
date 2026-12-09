@@ -39,7 +39,13 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .secondary:hover, .nav-quiz:hover { background: #f2eaf9; }
 .hero-image { position: relative; min-height: 100%; background: #d8c9e4; }
 .hero-image img { display: block; width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
-.library { scroll-margin-top: 24px; }
+.library { margin-top: clamp(24px, 6vw, 64px); }
+.library h1 { margin: 0; font-size: clamp(2.25rem, 5.5vw, 4rem); }
+.nav-actions [aria-current="page"] {
+  color: var(--purple);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
 .library-heading { gap: 18px; align-items: end; }
 .library-heading p { color: var(--muted); margin-top: 8px; }
 .search { display: flex; align-items: center; gap: 10px; width: min(100%, 295px); padding: 10px 14px; border-radius: 999px; background: white; border: 1px solid var(--line); color: var(--muted); }
@@ -82,6 +88,42 @@ dialog::backdrop { background: #29243791; }
 .result h3 { margin-bottom: 5px; }
 .source { color: var(--purple); font-weight: 650; }
 .dialog-actions { flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+
+.primary, .secondary, .nav-quiz, .filter, .close, .option, .text-button {
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.text-button { border-radius: 6px; }
+.card { transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+.tile { transition: box-shadow 180ms ease; }
+
+.primary:focus-visible { background: #70548f; box-shadow: 0 0 16px #9f7bc766; }
+.secondary:focus-visible, .nav-quiz:focus-visible, .filter:focus-visible,
+.close:focus-visible, .text-button:focus-visible, .option:focus-within {
+  background-color: #f2e7fb;
+  box-shadow: 0 0 14px #b794d944;
+}
+.card:focus-within { border-color: #d6bce8; box-shadow: 0 4px 22px #a77dc736; }
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover { background: #70548f; box-shadow: 0 0 16px #9f7bc766; }
+  .secondary:hover, .nav-quiz:hover, .filter:hover, .close:hover, .text-button:hover, .option:hover {
+    background-color: #f2e7fb;
+    box-shadow: 0 0 14px #b794d944;
+  }
+  .card:hover {
+    position: relative;
+    z-index: 1;
+    transform: translateY(-3px) scale(1.015);
+    border-color: #d6bce8;
+    box-shadow: 0 8px 24px #a77dc740;
+  }
+  .card:hover .tile { box-shadow: 0 0 15px #c5a5df66; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary, .secondary, .nav-quiz, .filter, .close, .option, .text-button, .card, .tile { transition: none; }
+  .card:hover { transform: none; }
+}
 
 @media (max-width: 720px) {
   .hero { grid-template-columns: 1fr; margin-block: 22px 38px; }

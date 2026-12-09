@@ -27,47 +27,51 @@ const entries = [
 ];
 
 const badge = entry => `<span class="badge ${entry.timing.toLowerCase()}">${icon(timing[entry.timing])}${entry.timing}</span>`;
-const search = document.querySelector('#search');
-const cards = document.querySelector('#cards');
-const filterButtons = document.querySelector('#filter-buttons');
-let filter = 'All';
+function initializeLibrary() {
+  const search = document.querySelector('#search');
+  const cards = document.querySelector('#cards');
+  const filterButtons = document.querySelector('#filter-buttons');
+  let filter = 'All';
 
-filterButtons.innerHTML = Object.entries(timing).map(([label, symbol]) =>
-  `<button class="filter" data-filter="${label}" aria-pressed="${label === filter}">${icon(symbol)}${label === 'All' ? 'All supplements' : label}</button>`
-).join('');
+  function renderLibrary() {
+    const query = search.value.trim().toLowerCase();
+    const matches = entries.filter(entry =>
+      (filter === 'All' || filter === entry.timing) &&
+      `${entry.name} ${entry.category} ${entry.blurb}`.toLowerCase().includes(query)
+    );
+    document.querySelector('#count').textContent = `${matches.length} supplement${matches.length === 1 ? '' : 's'}`;
+    cards.innerHTML = matches.length ? matches.map(entry => `
+      <article class="card">
+        <div class="card-top"><span class="tile ${entry.color}">${icon(entry.icon)}</span>${badge(entry)}</div>
+        <h3>${entry.name}</h3><p>${entry.blurb}</p>
+        <div class="card-bottom"><small>${entry.category}</small><button class="text-button" data-entry="${entries.indexOf(entry)}" aria-label="View details for ${entry.name}">View details →</button></div>
+      </article>`).join('') : '<div class="empty"><p>No supplements match your search.</p><button class="text-button" data-reset>Clear filters</button></div>';
+    filterButtons.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === filter));
+  }
 
-function renderLibrary() {
-  const query = search.value.trim().toLowerCase();
-  const matches = entries.filter(entry =>
-    (filter === 'All' || filter === entry.timing) &&
-    `${entry.name} ${entry.category} ${entry.blurb}`.toLowerCase().includes(query)
-  );
-  document.querySelector('#count').textContent = `${matches.length} supplement${matches.length === 1 ? '' : 's'}`;
-  cards.innerHTML = matches.length ? matches.map(entry => `
-    <article class="card">
-      <div class="card-top"><span class="tile ${entry.color}">${icon(entry.icon)}</span>${badge(entry)}</div>
-      <h3>${entry.name}</h3><p>${entry.blurb}</p>
-      <div class="card-bottom"><small>${entry.category}</small><button class="text-button" data-entry="${entries.indexOf(entry)}" aria-label="View details for ${entry.name}">View details →</button></div>
-    </article>`).join('') : '<div class="empty"><p>No supplements match your search.</p><button class="text-button" data-reset>Clear filters</button></div>';
-  filterButtons.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === filter));
+  filterButtons.innerHTML = Object.entries(timing).map(([label, symbol]) =>
+    `<button class="filter" data-filter="${label}" aria-pressed="${label === filter}">${icon(symbol)}${label === 'All' ? 'All supplements' : label}</button>`
+  ).join('');
+
+  search.addEventListener('input', renderLibrary);
+  filterButtons.addEventListener('click', event => {
+    const button = event.target.closest('[data-filter]');
+    if (!button) return;
+    filter = button.dataset.filter;
+    renderLibrary();
+  });
+  cards.addEventListener('click', event => {
+    if (event.target.closest('[data-reset]')) {
+      search.value = '';
+      filter = 'All';
+      renderLibrary();
+      search.focus();
+    }
+  });
+  renderLibrary();
 }
 
-search.addEventListener('input', renderLibrary);
-filterButtons.addEventListener('click', event => {
-  const button = event.target.closest('[data-filter]');
-  if (!button) return;
-  filter = button.dataset.filter;
-  renderLibrary();
-});
-cards.addEventListener('click', event => {
-  if (event.target.closest('[data-reset]')) {
-    search.value = '';
-    filter = 'All';
-    renderLibrary();
-    search.focus();
-  }
-});
-renderLibrary();
+if (document.querySelector('#library')) initializeLibrary();
 
 const questions = [
   {title:'What are you trying to achieve?', description:'Choose the goal that matters most to you right now.', options:[
@@ -132,7 +136,7 @@ function showResults() {
        ${matches.map(entry => `<article class="result"><h3>${entry.name}</h3>${badge(entry)}<p>${entry.reason}</p><button class="text-button" data-entry="${entries.indexOf(entry)}" aria-label="View details for ${entry.name}">View details →</button></article>`).join('')}
        <p class="dialog-copy">${exerciseNotes[exercise]}</p>`;
   showDialog('QUICK QUIZ RESULTS', needsReview === 'yes' ? 'Check with a professional' : 'Your supplement matches', `
-    ${body}<div class="dialog-actions"><button class="text-button" data-restart>Retake quiz</button><a class="primary" data-library href="#library">Browse library →</a></div>`);
+    ${body}<div class="dialog-actions"><button class="text-button" data-restart>Retake quiz</button><a class="primary" data-library href="library.html">Browse library →</a></div>`);
 }
 
 document.addEventListener('click', event => {
