@@ -195,12 +195,18 @@ dialog::backdrop { background: #29243791; }
 }
 
 @media (max-width: 720px) {
+  .home .nav { min-height: 58px; }
+  .home .nav-actions { display: none; }
   .vitamin-guide { grid-template-columns: 1fr; }
   .testimonial-track { grid-auto-columns: calc((100% - var(--gap)) / 2); }
   .hero { grid-template-columns: 1fr; margin-block: 22px 38px; }
   .hero-image { min-height: 0; aspect-ratio: 2 / 1; }
 }
 @media (max-width: 520px) {
+  .home .hero { margin-block: 14px 24px; }
+  .home .hero-image { aspect-ratio: 5 / 2; }
+  .vitamin-guide { margin-bottom: 28px; }
+  .testimonial-slider:has(.testimonial-controls:not([hidden])) { padding-inline: 48px; }
   .testimonial-track { grid-auto-columns: 100%; }
   .shell { width: calc(100% - 28px); }
   .nav-actions { gap: 10px; }
