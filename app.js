@@ -148,7 +148,7 @@ function showDetails(entry, returnToResults) {
 
 function showSuggestion() {
   showDialog('CONTACT US', 'Suggest a supplement', `
-    <p class="dialog-copy">This SheCodes demo saves your suggestion in this browser.</p>
+    <p class="dialog-copy">Save your suggestion here and come back to it anytime in this browser.</p>
     <form id="suggestion-form" class="suggestion-form">
       <label>Vitamin or supplement <input name="supplement" required maxlength="80" pattern=".*\\S.*"></label>
       <label>What would you like to learn? <textarea name="details" rows="3" maxlength="500" placeholder="For example, when is a good time to take it?"></textarea></label>
