@@ -1,0 +1,164 @@
+const icons = {
+  sprout:'<path d="M12 22v-9m0 2C5 15 3 11 3 5c5 0 9 3 9 8m0 4c0-6 3-10 9-10 0 6-3 9-9 9"/>',
+  sparkles:'<path d="M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3zm7 0v4m-2-2h4"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+  moon:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',
+  grid:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+  drop:'<path d="M12 2c-2 4-7 8-7 13a7 7 0 0 0 14 0c0-5-5-9-7-13z"/>',
+  bolt:'<path d="m13 2-8 12h6l-1 8 9-12h-6l1-8z"/>',
+  shield:'<path d="M12 22s7-4 7-10V5l-7-3-7 3v7c0 6 7 10 7 10zm-3-10 2 2 4-4"/>'
+};
+const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
+document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
+
+const timing = { All:'grid', Morning:'sun', Evening:'moon', Flexible:'clock' };
+const ods = 'https://ods.od.nih.gov/factsheets/';
+const entries = [
+  {name:'Vitamin D', timing:'Morning', icon:'sun', color:'peach', category:'Vitamin', blurb:'Helps your body absorb calcium and supports bone health.', when:'Breakfast is a convenient option if it contains some fat, which helps absorption. Another meal with fat works too.', caution:'Check the amount in any multivitamin before adding more. Excess vitamin D can be harmful.', source:ods+'VitaminD-Consumer/', goals:['bones'], reason:'Vitamin D helps your body absorb calcium.'},
+  {name:'Magnesium', timing:'Flexible', icon:'sparkles', color:'lilac', category:'Mineral', blurb:'Supports normal muscle and nerve function.', when:'Choose a time you can stick with. Ask a pharmacist about spacing it from your medicines.', caution:'Supplemental magnesium can cause diarrhea and can interfere with some antibiotics. Ask a clinician first if you have kidney disease.', source:ods+'Magnesium-Consumer/', goals:['muscles'], reason:'Magnesium plays a role in normal muscle and nerve function.'},
+  {name:'Omega-3', timing:'Flexible', icon:'drop', color:'green', category:'Fatty acid', blurb:'Provides fats found in fish, seafood, and some algae oils.', when:'Follow the product directions. A regular meal can make it easier to remember.', caution:'Ask a clinician before taking high-dose omega-3s, especially if you use anticoagulants.', source:ods+'Omega3FattyAcids-Consumer/', goals:['omega'], reason:'Fish and algae oils are sources of the omega-3s EPA and DHA.'},
+  {name:'Vitamin B12', timing:'Flexible', icon:'bolt', color:'blue', category:'Vitamin', blurb:'Supports healthy blood cells and normal nerve function.', when:'Pick a consistent time and follow the product directions.', caution:'Persistent fatigue can have many causes. A healthcare professional can help determine whether B12 testing is appropriate.', source:ods+'VitaminB12-Consumer/', goals:['b12'], reason:'People who eat little or no animal food may need a reliable source of B12.'},
+  {name:'Melatonin', timing:'Evening', icon:'moon', color:'lilac', category:'Hormone', blurb:'Involved in the body’s sleep–wake cycle.', when:'Timing depends on the sleep issue. Ask a clinician or pharmacist about whether and when to use it.', caution:'It can cause drowsiness and interact with medicines. Evidence for long-term use and chronic insomnia is limited.', source:'https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know', goals:['sleep'], reason:'Melatonin is involved in sleep timing. Its suitability depends on the sleep issue.'},
+  {name:'Vitamin C', timing:'Flexible', icon:'shield', color:'pink', category:'Vitamin', blurb:'Supports immune function and helps the body make collagen.', when:'Follow the product directions and choose a convenient time.', caution:'High intakes can cause digestive upset. Discuss supplements with your care team if you’re receiving cancer treatment.', source:ods+'VitaminC-Consumer/', goals:['immune'], reason:'Vitamin C contributes to normal immune function.'},
+  {name:'Calcium', timing:'Flexible', icon:'shield', color:'peach', category:'Mineral', blurb:'Helps build and maintain bones and teeth.', when:'Take calcium carbonate with food. Calcium citrate can be taken with or without food.', caution:'Consider calcium from food first. Calcium supplements can interfere with medicines such as levothyroxine.', source:ods+'Calcium-Consumer/', goals:['bones'], reason:'Calcium is a major component of bones.'},
+  {name:'Iron', timing:'Flexible', icon:'drop', color:'pink', category:'Mineral', blurb:'Helps red blood cells carry oxygen around the body.', when:'Follow your clinician’s directions if iron was recommended. Calcium may interfere with absorption.', caution:'Check with a clinician before starting iron. Too much iron can be harmful, especially to children.', source:ods+'Iron-Consumer/', goals:[]}
+];
+
+const badge = entry => `<span class="badge ${entry.timing.toLowerCase()}">${icon(timing[entry.timing])}${entry.timing}</span>`;
+const search = document.querySelector('#search');
+const cards = document.querySelector('#cards');
+const filterButtons = document.querySelector('#filter-buttons');
+let filter = 'All';
+
+filterButtons.innerHTML = Object.entries(timing).map(([label, symbol]) =>
+  `<button class="filter" data-filter="${label}" aria-pressed="${label === filter}">${icon(symbol)}${label === 'All' ? 'All supplements' : label}</button>`
+).join('');
+
+function renderLibrary() {
+  const query = search.value.trim().toLowerCase();
+  const matches = entries.filter(entry =>
+    (filter === 'All' || filter === entry.timing) &&
+    `${entry.name} ${entry.category} ${entry.blurb}`.toLowerCase().includes(query)
+  );
+  document.querySelector('#count').textContent = `${matches.length} supplement${matches.length === 1 ? '' : 's'}`;
+  cards.innerHTML = matches.length ? matches.map(entry => `
+    <article class="card">
+      <div class="card-top"><span class="tile ${entry.color}">${icon(entry.icon)}</span>${badge(entry)}</div>
+      <h3>${entry.name}</h3><p>${entry.blurb}</p>
+      <div class="card-bottom"><small>${entry.category}</small><button class="text-button" data-entry="${entries.indexOf(entry)}" aria-label="View details for ${entry.name}">View details →</button></div>
+    </article>`).join('') : '<div class="empty"><p>No supplements match your search.</p><button class="text-button" data-reset>Clear filters</button></div>';
+  filterButtons.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === filter));
+}
+
+search.addEventListener('input', renderLibrary);
+filterButtons.addEventListener('click', event => {
+  const button = event.target.closest('[data-filter]');
+  if (!button) return;
+  filter = button.dataset.filter;
+  renderLibrary();
+});
+cards.addEventListener('click', event => {
+  if (event.target.closest('[data-reset]')) {
+    search.value = '';
+    filter = 'All';
+    renderLibrary();
+    search.focus();
+  }
+});
+renderLibrary();
+
+const questions = [
+  {title:'What would you like to explore?', description:'Choose the topic that matters most to you right now.', options:[
+    ['sleep','Sleep timing'], ['bones','Bone health'], ['muscles','Muscle function'],
+    ['b12','Vitamin B12 for a plant-based diet'], ['omega','Omega-3 intake'], ['immune','Immune health']
+  ]},
+  {title:'When fits your routine?', description:'This helps order your matches. Timing also depends on the supplement.', options:[
+    ['Morning','Morning'], ['Evening','Evening'], ['Flexible','Either works']
+  ]},
+  {title:'Does any of this apply to you?', description:'You take medication, have a medical condition, are pregnant or breastfeeding, or are under 18.', options:[
+    ['yes','Yes or I’m unsure'], ['no','None of these apply']
+  ]}
+];
+
+const dialog = document.querySelector('#dialog');
+const dialogContent = document.querySelector('#dialog-content');
+let step = 0;
+let answers = [];
+let fromResults = false;
+let opener;
+
+function showDialog(label, title, body) {
+  dialogContent.innerHTML = `<div class="dialog-top"><span class="eyebrow">${label}</span><button class="close" data-close aria-label="Close">×</button></div><h2 id="dialog-title" tabindex="-1">${title}</h2>${body}`;
+  if (!dialog.open) dialog.showModal();
+  dialog.querySelector('h2').focus();
+}
+
+function showDetails(entry, returnToResults) {
+  fromResults = returnToResults;
+  showDialog(entry.category, entry.name, `
+    <p class="dialog-copy">${entry.blurb}</p>${badge(entry)}
+    <div class="detail-block"><strong>When to take it</strong><p>${entry.when}</p></div>
+    <div class="detail-block"><strong>What to watch for</strong><p>${entry.caution}</p></div>
+    <a class="source" href="${entry.source}" target="_blank" rel="noopener noreferrer">Read the NIH guide ↗</a>
+    ${fromResults ? '<div class="dialog-actions"><button class="text-button" data-results>← Back to results</button></div>' : ''}`);
+}
+
+function showQuestion() {
+  const question = questions[step];
+  showDialog(`QUICK QUIZ · ${step + 1} OF ${questions.length}`, question.title, `
+    <p class="dialog-copy">${question.description}</p>
+    <form id="quiz-form"><div class="options" role="radiogroup" aria-labelledby="dialog-title">
+      ${question.options.map(([value,label]) => `<label class="option"><input type="radio" name="answer" value="${value}" ${answers[step] === value ? 'checked' : ''} required>${label}</label>`).join('')}
+    </div><div class="dialog-actions">
+      <button type="button" class="text-button" ${step ? 'data-back' : 'data-close'}>${step ? '← Back' : 'Cancel'}</button>
+      <button class="primary" type="submit">${step === questions.length - 1 ? 'See my matches' : 'Continue'} →</button>
+    </div></form>`);
+}
+
+function showResults() {
+  fromResults = false;
+  const [goal, preferred, needsReview] = answers;
+  const suitability = entry => entry.timing === preferred ? 0 : entry.timing === 'Flexible' || preferred === 'Flexible' ? 1 : 2;
+  const matches = entries.filter(entry => entry.goals.includes(goal)).sort((a,b) => suitability(a) - suitability(b));
+  const timingNote = preferred !== 'Flexible' && matches.every(entry => suitability(entry) === 2)
+    ? ` This topic’s match falls outside your preferred ${preferred.toLowerCase()} routine.` : '';
+  const body = needsReview === 'yes'
+    ? '<p class="dialog-copy">A healthcare professional can check which supplements and timing are appropriate for you given your answer. You can still look up general information in the library.</p>'
+    : `<p class="dialog-copy">These entries match your goal. Review their timing and cautions, and check with a healthcare professional before starting.${timingNote}</p>
+       ${matches.map(entry => `<article class="result"><h3>${entry.name}</h3>${badge(entry)}<p>${entry.reason}</p><button class="text-button" data-entry="${entries.indexOf(entry)}">View details →</button></article>`).join('')}`;
+  showDialog('QUICK QUIZ RESULTS', needsReview === 'yes' ? 'Check with a professional' : 'Your supplement matches', `
+    ${body}<div class="dialog-actions"><button class="text-button" data-restart>Retake quiz</button><a class="primary" data-library href="#library">Browse library →</a></div>`);
+}
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('button, a[data-library]');
+  if (!button) return;
+  if (button.matches('.quiz-open, [data-restart]')) {
+    if (!dialog.open) opener = button;
+    step = 0;
+    answers = [];
+    showQuestion();
+  }
+  if (button.hasAttribute('data-entry')) {
+    const isResult = dialog.open;
+    if (!isResult) opener = button;
+    showDetails(entries[Number(button.dataset.entry)], isResult);
+  }
+  if (button.matches('[data-close], [data-library]')) dialog.close();
+  if (button.hasAttribute('data-back')) {
+    step -= 1;
+    showQuestion();
+  }
+  if (button.hasAttribute('data-results') && fromResults) showResults();
+});
+dialog.addEventListener('submit', event => {
+  if (event.target.id !== 'quiz-form') return;
+  event.preventDefault();
+  answers[step] = new FormData(event.target).get('answer');
+  step += 1;
+  if (step === questions.length) showResults();
+  else showQuestion();
+});
+dialog.addEventListener('close', () => opener?.focus({preventScroll:true}));

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f4">
+  <title>Wellnest | Supplement Guide</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Main navigation">
+      <a class="brand" href="#top"><span class="brand-icon" data-icon="sprout"></span>Wellnest</a>
+      <div class="nav-actions">
+        <a href="#library">Library</a>
+        <button class="quiz-open nav-quiz">Take the quiz <span aria-hidden="true">↗</span></button>
+      </div>
+    </nav>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span data-icon="sparkles"></span> A guide to supplement timing</p>
+        <h1 id="hero-title">Find your daily <em>rhythm.</em></h1>
+        <p class="intro">Explore supplements for your goals and see what might fit your morning or evening routine.</p>
+        <div class="hero-actions">
+          <button class="quiz-open primary">Find my supplements <span aria-hidden="true">→</span></button>
+          <a href="#library" class="secondary">Browse library <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-image"><img src="hero.jpg" alt="" width="900" height="600"></div>
+    </section>
+    <section class="library" id="library" aria-labelledby="library-title">
+      <div class="library-heading">
+        <div>
+          <h2 id="library-title">Supplement library</h2>
+          <p>Find timing, benefits, and cautions at a glance.</p>
+        </div>
+        <label class="search"><span data-icon="search"></span><input type="search" id="search" aria-label="Search supplements" placeholder="Search supplements…"></label>
+      </div>
+      <div class="filters">
+        <div id="filter-buttons" role="group" aria-label="Filter by timing"></div>
+        <p id="count" role="status"></p>
+      </div>
+      <div id="cards" class="cards"></div>
+    </section>
+  </main>
+  <footer class="shell footer"><a class="brand" href="#top"><span data-icon="sprout"></span> Wellnest</a><p>Quiz matches are for learning. A healthcare professional can help you decide what to take.</p></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+</body>
+</html>
