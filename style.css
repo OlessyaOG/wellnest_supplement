@@ -140,6 +140,20 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .testimonial:nth-child(3n) { background: #f9e7d3; }
 .testimonial blockquote { margin: 0; }
 .testimonial figcaption { font-size: .85rem; font-weight: 700; }
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: clamp(28px, 5vw, 48px);
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #f7f2fa;
+}
+.contact h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+.contact p { margin-top: 6px; color: var(--muted); }
 .footer { margin-top: 46px; padding-block: 22px; border-top: 1px solid var(--line); }
 .footer p { color: var(--muted); font-size: .85rem; }
 dialog { width: min(540px, calc(100% - 28px)); max-height: calc(100% - 32px); padding: clamp(16px, 4vw, 30px); color: inherit; background: #fffdfb; border: 1px solid #e4dbed; border-radius: 22px; }
