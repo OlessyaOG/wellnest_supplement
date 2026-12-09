@@ -29,7 +29,14 @@
           <a href="library.html" class="secondary">Browse library <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <div class="hero-image"><img src="hero.jpg" alt="" width="900" height="600"></div>
+      <div class="hero-image">
+        <picture>
+          <source type="image/webp"
+            srcset="hero-480.webp 480w, hero-800.webp 800w, hero-1050.webp 1050w"
+            sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 720px) calc(100vw - 48px), (max-width: 1168px) calc(47.62vw - 22.86px), 533px">
+          <img src="hero.jpg" alt="" width="1050" height="700" fetchpriority="high">
+        </picture>
+      </div>
     </section>
     <section class="vitamin-guide" aria-labelledby="vitamin-guide-title">
       <div>
