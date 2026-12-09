@@ -72,6 +72,19 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .text-button { border: 0; background: none; padding: 6px 0; color: var(--purple); font-size: .86rem; font-weight: 700; }
 .text-button:hover, .source:hover { text-decoration: underline; }
 .empty { grid-column: 1 / -1; text-align: center; border: 1px dashed #d6c6e5; border-radius: 16px; padding: 32px 12px; }
+.vitamin-guide {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  align-items: center;
+  gap: clamp(16px, 4vw, 48px);
+  margin-bottom: clamp(38px, 6vw, 56px);
+  padding: clamp(20px, 4vw, 44px);
+  border: 1px solid #dce5d4;
+  border-radius: 28px;
+  background: #f0f4eb;
+}
+.vitamin-guide h2 { margin-block: 10px 14px; }
+.vitamin-guide-copy { display: grid; gap: 10px; color: var(--muted); }
 .testimonials-note { margin-block: 8px 18px; color: var(--muted); }
 .testimonial-slider { position: relative; }
 .testimonial-slider:has(.testimonial-controls:not([hidden])) { padding-inline: clamp(50px, 6vw, 62px); }
@@ -182,6 +195,7 @@ dialog::backdrop { background: #29243791; }
 }
 
 @media (max-width: 720px) {
+  .vitamin-guide { grid-template-columns: 1fr; }
   .testimonial-track { grid-auto-columns: calc((100% - var(--gap)) / 2); }
   .hero { grid-template-columns: 1fr; margin-block: 22px 38px; }
   .hero-image { min-height: 0; aspect-ratio: 2 / 1; }
