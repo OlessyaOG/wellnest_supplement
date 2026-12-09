@@ -128,6 +128,7 @@ let step = 0;
 let answers = [];
 let fromResults = false;
 let opener;
+const suggestionKey = 'wellnest-supplement-suggestion';
 
 function showDialog(label, title, body) {
   dialogContent.innerHTML = `<div class="dialog-top"><span class="eyebrow">${label}</span><button class="close" data-close aria-label="Close">×</button></div><h2 id="dialog-title" tabindex="-1">${title}</h2>${body}`;
@@ -143,6 +144,30 @@ function showDetails(entry, returnToResults) {
     <div class="detail-block"><strong>What to watch for</strong><p>${entry.caution}</p></div>
     <a class="source" href="${entry.source}" target="_blank" rel="noopener noreferrer">Read the NIH guide ↗</a>
     ${fromResults ? '<div class="dialog-actions"><button class="text-button" data-results>← Back to results</button></div>' : ''}`);
+}
+
+function showSuggestion() {
+  showDialog('CONTACT US', 'Suggest a supplement', `
+    <p class="dialog-copy">This SheCodes demo saves your suggestion in this browser.</p>
+    <form id="suggestion-form" class="suggestion-form">
+      <label>Vitamin or supplement <input name="supplement" required maxlength="80" pattern=".*\\S.*"></label>
+      <label>What would you like to learn? <textarea name="details" rows="3" maxlength="500" placeholder="For example, when is a good time to take it?"></textarea></label>
+      <p class="dialog-copy" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button class="text-button" type="button" data-close>Cancel</button>
+        <button class="primary" type="submit">Save suggestion</button>
+      </div>
+    </form>`);
+  const form = dialogContent.querySelector('#suggestion-form');
+  try {
+    const saved = JSON.parse(localStorage.getItem(suggestionKey));
+    if (saved) {
+      form.elements.supplement.value = saved.supplement ?? '';
+      form.elements.details.value = saved.details ?? '';
+    }
+  } catch {
+    // The form can still open when browser storage is unavailable.
+  }
 }
 
 function showQuestion() {
@@ -173,6 +198,10 @@ function showResults() {
 document.addEventListener('click', event => {
   const button = event.target.closest('button, a[data-library]');
   if (!button) return;
+  if (button.hasAttribute('data-suggest')) {
+    opener = button;
+    showSuggestion();
+  }
   if (button.matches('.quiz-open, [data-restart]')) {
     if (!dialog.open) opener = button;
     step = 0;
@@ -192,6 +221,23 @@ document.addEventListener('click', event => {
   if (button.hasAttribute('data-results') && fromResults) showResults();
 });
 dialog.addEventListener('submit', event => {
+  if (event.target.id === 'suggestion-form') {
+    event.preventDefault();
+    const form = event.target;
+    const data = new FormData(form);
+    const status = form.querySelector('[role="status"]');
+    status.hidden = false;
+    try {
+      localStorage.setItem(suggestionKey, JSON.stringify({
+        supplement: data.get('supplement').trim(),
+        details: data.get('details').trim()
+      }));
+      status.textContent = 'Your suggestion is saved in this browser.';
+    } catch {
+      status.textContent = 'This browser could not save your suggestion.';
+    }
+    return;
+  }
   if (event.target.id !== 'quiz-form') return;
   event.preventDefault();
   answers[step] = new FormData(event.target).get('answer');

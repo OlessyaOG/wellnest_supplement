@@ -10,10 +10,10 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p { margin: 0; }
-button, input { font: inherit; }
+button, input, textarea { font: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
-button:focus-visible, a:focus-visible, input:focus-visible, .testimonial-track:focus-visible { outline: 3px solid #8367ae; outline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, .testimonial-track:focus-visible { outline: 3px solid #8367ae; outline-offset: 3px; }
 svg { display: block; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .shell { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 .site-header { border-bottom: 1px solid var(--line); }
@@ -170,6 +170,17 @@ dialog::backdrop { background: #29243791; }
 .result h3 { margin-bottom: 5px; }
 .source { color: var(--purple); font-weight: 650; }
 .dialog-actions { flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+.suggestion-form label { display: grid; gap: 6px; margin-top: 12px; font-weight: 650; }
+.suggestion-form input, .suggestion-form textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #dcd1e8;
+  border-radius: 10px;
+  background: white;
+  color: inherit;
+  font-weight: 400;
+}
+.suggestion-form textarea { resize: vertical; }
 
 .primary, .secondary, .nav-quiz, .filter, .close, .option, .text-button {
   transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
