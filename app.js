@@ -16,14 +16,14 @@ document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.
 const timing = { All:'grid', Morning:'sun', Evening:'moon', Flexible:'clock' };
 const ods = 'https://ods.od.nih.gov/factsheets/';
 const entries = [
-  {name:'Vitamin D', timing:'Morning', icon:'sun', color:'peach', category:'Vitamin', blurb:'Helps your body absorb calcium and supports bone health.', when:'Breakfast is a convenient option if it contains some fat, which helps absorption. Another meal with fat works too.', caution:'Check the amount in any multivitamin before adding more. Excess vitamin D can be harmful.', source:ods+'VitaminD-Consumer/', goals:['bones'], reason:'Vitamin D helps your body absorb calcium.'},
+  {name:'Vitamin D', timing:'Morning', icon:'sun', color:'peach', category:'Vitamin', blurb:'Helps your body absorb calcium and supports bone health.', when:'Breakfast is a convenient option if it contains some fat, which helps absorption. Another meal with fat works too.', caution:'Check the amount in any multivitamin before adding more. Excess vitamin D can be harmful.', source:ods+'VitaminD-Consumer/', goals:['immune'], reason:'Vitamin D plays a role in normal immune function. Breakfast with some fat is one timing option.'},
   {name:'Magnesium', timing:'Flexible', icon:'sparkles', color:'lilac', category:'Mineral', blurb:'Supports normal muscle and nerve function.', when:'Choose a time you can stick with. Ask a pharmacist about spacing it from your medicines.', caution:'Supplemental magnesium can cause diarrhea and can interfere with some antibiotics. Ask a clinician first if you have kidney disease.', source:ods+'Magnesium-Consumer/', goals:['muscles'], reason:'Magnesium plays a role in normal muscle and nerve function.'},
-  {name:'Omega-3', timing:'Flexible', icon:'drop', color:'green', category:'Fatty acid', blurb:'Provides fats found in fish, seafood, and some algae oils.', when:'Follow the product directions. A regular meal can make it easier to remember.', caution:'Ask a clinician before taking high-dose omega-3s, especially if you use anticoagulants.', source:ods+'Omega3FattyAcids-Consumer/', goals:['omega'], reason:'Fish and algae oils are sources of the omega-3s EPA and DHA.'},
-  {name:'Vitamin B12', timing:'Flexible', icon:'bolt', color:'blue', category:'Vitamin', blurb:'Supports healthy blood cells and normal nerve function.', when:'Pick a consistent time and follow the product directions.', caution:'Persistent fatigue can have many causes. A healthcare professional can help determine whether B12 testing is appropriate.', source:ods+'VitaminB12-Consumer/', goals:['b12'], reason:'People who eat little or no animal food may need a reliable source of B12.'},
+  {name:'Omega-3', timing:'Flexible', icon:'drop', color:'green', category:'Fatty acid', blurb:'Provides fats found in fish, seafood, and some algae oils.', when:'Follow the product directions. A regular meal can make it easier to remember.', caution:'Ask a clinician before taking high-dose omega-3s, especially if you use anticoagulants.', source:ods+'Omega3FattyAcids-Consumer/'},
+  {name:'Vitamin B12', timing:'Flexible', icon:'bolt', color:'blue', category:'Vitamin', blurb:'Supports healthy blood cells and normal nerve function.', when:'Pick a consistent time and follow the product directions.', caution:'Persistent fatigue can have many causes. A healthcare professional can help determine whether B12 testing is appropriate.', source:ods+'VitaminB12-Consumer/', goals:['energy'], reason:'Low B12 can contribute to fatigue. Extra B12 offers no energy benefit when your intake is already adequate.'},
   {name:'Melatonin', timing:'Evening', icon:'moon', color:'lilac', category:'Hormone', blurb:'Involved in the body’s sleep–wake cycle.', when:'Timing depends on the sleep issue. Ask a clinician or pharmacist about whether and when to use it.', caution:'It can cause drowsiness and interact with medicines. Evidence for long-term use and chronic insomnia is limited.', source:'https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know', goals:['sleep'], reason:'Melatonin is involved in sleep timing. Its suitability depends on the sleep issue.'},
   {name:'Vitamin C', timing:'Flexible', icon:'shield', color:'pink', category:'Vitamin', blurb:'Supports immune function and helps the body make collagen.', when:'Follow the product directions and choose a convenient time.', caution:'High intakes can cause digestive upset. Discuss supplements with your care team if you’re receiving cancer treatment.', source:ods+'VitaminC-Consumer/', goals:['immune'], reason:'Vitamin C contributes to normal immune function.'},
-  {name:'Calcium', timing:'Flexible', icon:'shield', color:'peach', category:'Mineral', blurb:'Helps build and maintain bones and teeth.', when:'Take calcium carbonate with food. Calcium citrate can be taken with or without food.', caution:'Consider calcium from food first. Calcium supplements can interfere with medicines such as levothyroxine.', source:ods+'Calcium-Consumer/', goals:['bones'], reason:'Calcium is a major component of bones.'},
-  {name:'Iron', timing:'Flexible', icon:'drop', color:'pink', category:'Mineral', blurb:'Helps red blood cells carry oxygen around the body.', when:'Follow your clinician’s directions if iron was recommended. Calcium may interfere with absorption.', caution:'Check with a clinician before starting iron. Too much iron can be harmful, especially to children.', source:ods+'Iron-Consumer/', goals:[]}
+  {name:'Calcium', timing:'Flexible', icon:'shield', color:'peach', category:'Mineral', blurb:'Helps build and maintain bones and teeth.', when:'Take calcium carbonate with food. Calcium citrate can be taken with or without food.', caution:'Consider calcium from food first. Calcium supplements can interfere with medicines such as levothyroxine.', source:ods+'Calcium-Consumer/'},
+  {name:'Iron', timing:'Flexible', icon:'drop', color:'pink', category:'Mineral', blurb:'Helps red blood cells carry oxygen around the body.', when:'Follow your clinician’s directions if iron was recommended. Calcium may interfere with absorption.', caution:'Check with a clinician before starting iron. Too much iron can be harmful, especially to children.', source:ods+'Iron-Consumer/'}
 ];
 
 const badge = entry => `<span class="badge ${entry.timing.toLowerCase()}">${icon(timing[entry.timing])}${entry.timing}</span>`;
@@ -70,17 +70,22 @@ cards.addEventListener('click', event => {
 renderLibrary();
 
 const questions = [
-  {title:'What would you like to explore?', description:'Choose the topic that matters most to you right now.', options:[
-    ['sleep','Sleep timing'], ['bones','Bone health'], ['muscles','Muscle function'],
-    ['b12','Vitamin B12 for a plant-based diet'], ['omega','Omega-3 intake'], ['immune','Immune health']
+  {title:'What are you trying to achieve?', description:'Choose the goal that matters most to you right now.', options:[
+    ['energy','More energy'], ['muscles','Build muscle'], ['sleep','Better sleep'], ['immune','Support my immune system']
   ]},
-  {title:'When fits your routine?', description:'This helps order your matches. Timing also depends on the supplement.', options:[
-    ['Morning','Morning'], ['Evening','Evening'], ['Flexible','Either works']
+  {title:'How often do you exercise?', description:'Think about a typical week.', options:[
+    ['none','0 days a week'], ['some','1–2 days a week'], ['regular','3 or more days a week']
   ]},
   {title:'Does any of this apply to you?', description:'You take medication, have a medical condition, are pregnant or breastfeeding, or are under 18.', options:[
     ['yes','Yes or I’m unsure'], ['no','None of these apply']
   ]}
 ];
+
+const exerciseNotes = {
+  none: 'If a healthcare professional recommends a supplement, look for a timing option that fits your daily routine.',
+  some: 'If a healthcare professional recommends a supplement, look for a timing option you can follow on rest days too.',
+  regular: 'If a healthcare professional recommends a supplement, use its timing guidance when planning around workouts.'
+};
 
 const dialog = document.querySelector('#dialog');
 const dialogContent = document.querySelector('#dialog-content');
@@ -119,15 +124,13 @@ function showQuestion() {
 
 function showResults() {
   fromResults = false;
-  const [goal, preferred, needsReview] = answers;
-  const suitability = entry => entry.timing === preferred ? 0 : entry.timing === 'Flexible' || preferred === 'Flexible' ? 1 : 2;
-  const matches = entries.filter(entry => entry.goals.includes(goal)).sort((a,b) => suitability(a) - suitability(b));
-  const timingNote = preferred !== 'Flexible' && matches.every(entry => suitability(entry) === 2)
-    ? ` This topic’s match falls outside your preferred ${preferred.toLowerCase()} routine.` : '';
+  const [goal, exercise, needsReview] = answers;
+  const matches = entries.filter(entry => entry.goals?.includes(goal));
   const body = needsReview === 'yes'
     ? '<p class="dialog-copy">A healthcare professional can check which supplements and timing are appropriate for you given your answer. You can still look up general information in the library.</p>'
-    : `<p class="dialog-copy">These entries match your goal. Review their timing and cautions, and check with a healthcare professional before starting.${timingNote}</p>
-       ${matches.map(entry => `<article class="result"><h3>${entry.name}</h3>${badge(entry)}<p>${entry.reason}</p><button class="text-button" data-entry="${entries.indexOf(entry)}">View details →</button></article>`).join('')}`;
+    : `<p class="dialog-copy">Explore these entries for your goal. Check with a healthcare professional before starting a supplement.</p>
+       ${matches.map(entry => `<article class="result"><h3>${entry.name}</h3>${badge(entry)}<p>${entry.reason}</p><button class="text-button" data-entry="${entries.indexOf(entry)}" aria-label="View details for ${entry.name}">View details →</button></article>`).join('')}
+       <p class="dialog-copy">${exerciseNotes[exercise]}</p>`;
   showDialog('QUICK QUIZ RESULTS', needsReview === 'yes' ? 'Check with a professional' : 'Your supplement matches', `
     ${body}<div class="dialog-actions"><button class="text-button" data-restart>Retake quiz</button><a class="primary" data-library href="#library">Browse library →</a></div>`);
 }
