@@ -17,8 +17,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, .testimonial-track:f
 svg { display: block; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .shell { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 .site-header { border-bottom: 1px solid var(--line); }
-.nav, .nav-actions, .brand, .hero-actions, .library-heading, .filters, .card-top, .card-bottom, .dialog-top, .dialog-actions, .footer { display: flex; align-items: center; }
-.nav, .library-heading, .filters, .card-top, .card-bottom, .dialog-top, .dialog-actions, .footer { justify-content: space-between; }
+.nav, .nav-actions, .brand, .hero-actions, .library-heading, .filters, .card-top, .card-bottom, .dialog-top, .dialog-actions { display: flex; align-items: center; }
+.nav, .library-heading, .filters, .card-top, .card-bottom, .dialog-top, .dialog-actions { justify-content: space-between; }
 .nav { min-height: 74px; gap: 12px; }
 .nav-actions { gap: 24px; font-size: .9rem; font-weight: 600; }
 .brand { gap: 8px; font-family: Georgia, serif; font-size: 1.5rem; font-weight: 700; }
@@ -127,7 +127,7 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .testimonial:nth-child(3n) { background: #f9e7d3; }
 .testimonial blockquote { margin: 0; }
 .testimonial figcaption { font-size: .85rem; font-weight: 700; }
-.footer { gap: 16px; margin-top: 46px; padding-block: 22px; border-top: 1px solid var(--line); }
+.footer { margin-top: 46px; padding-block: 22px; border-top: 1px solid var(--line); }
 .footer p { color: var(--muted); font-size: .85rem; }
 dialog { width: min(540px, calc(100% - 28px)); max-height: calc(100% - 32px); padding: clamp(16px, 4vw, 30px); color: inherit; background: #fffdfb; border: 1px solid #e4dbed; border-radius: 22px; }
 dialog::backdrop { background: #29243791; }
@@ -193,6 +193,6 @@ dialog::backdrop { background: #29243791; }
   .brand { font-size: 1.3rem; }
   .brand-icon { padding: 6px; }
   .nav-quiz { padding-inline: 9px; }
-  .library-heading, .footer { flex-direction: column; align-items: start; }
+  .library-heading { flex-direction: column; align-items: start; }
   .search { width: 100%; }
 }
