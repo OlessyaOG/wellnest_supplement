@@ -132,6 +132,7 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .goal-reading { max-width: 68ch; margin-top: clamp(28px, 5vw, 52px); }
 .goal-reading h2 { font-size: clamp(1.65rem, 4vw, 2.6rem); }
 .goal-reading p { margin-block: 12px; color: var(--muted); }
+.missing-page { padding-block: clamp(32px, 7vw, 88px); }
 .vitamin-guide {
   display: grid;
   grid-template-columns: 1fr 1.25fr;

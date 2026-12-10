@@ -4,10 +4,16 @@
   "buildCommand": "",
   "outputDirectory": ".",
   "cleanUrls": false,
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
-      "destination": "/Wellnest.html"
+      "src": "^/$",
+      "dest": "/Wellnest.html"
+    },
+    { "handle": "filesystem" },
+    {
+      "src": "^/.*$",
+      "status": 404,
+      "dest": "/404.html"
     }
   ]
 }
