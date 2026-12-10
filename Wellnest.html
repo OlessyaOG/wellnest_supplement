@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf8f4">
+  <meta name="theme-color" content="#f8f7ef">
   <title>Wellnest | Supplement Guide</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
@@ -13,6 +13,7 @@
     <nav class="shell nav" aria-label="Main navigation">
       <a class="brand" href="#top"><span class="brand-icon" data-icon="sprout"></span>Wellnest</a>
       <div class="nav-actions">
+        <a href="#vitamin-guide-title">Vitamin guide</a>
         <a href="library.html">Library</a>
         <button class="quiz-open nav-quiz">Take the quiz <span aria-hidden="true">↗</span></button>
       </div>
@@ -22,31 +23,28 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span data-icon="sparkles"></span> A guide to supplement timing</p>
-        <h1 id="hero-title">Find your daily <em>rhythm.</em></h1>
-        <p class="intro">Explore supplements for your goals and see what might fit your morning or evening routine.</p>
+        <h1 id="hero-title">Find your<br>daily <em>rhythm.</em></h1>
+        <p class="intro">Explore which supplements are relevant to your goals and how they might fit into your morning or evening.</p>
         <div class="hero-actions">
           <button class="quiz-open primary">Find my supplements <span aria-hidden="true">→</span></button>
           <a href="library.html" class="secondary">Browse library <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <div class="hero-image">
-        <picture>
-          <source type="image/webp"
-            srcset="hero-480.webp 480w, hero-800.webp 800w, hero-1050.webp 1050w"
-            sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 720px) calc(100vw - 48px), (max-width: 1168px) calc(47.62vw - 22.86px), 533px">
-          <img src="hero.jpg" alt="" width="1050" height="700" fetchpriority="high">
-        </picture>
+        <img src="meadow-hero-1200.webp"
+          srcset="meadow-hero-560.webp 560w, meadow-hero-1200.webp 1200w"
+          sizes="(max-width: 520px) calc(100vw - 28px), (max-width: 720px) calc(100vw - 48px), (max-width: 1288px) calc(50vw - 24px), 620px"
+          alt="" width="1200" height="800" fetchpriority="high">
       </div>
     </section>
     <section class="vitamin-guide" aria-labelledby="vitamin-guide-title">
       <div>
-        <span class="tile green" data-icon="sprout"></span>
         <h2 id="vitamin-guide-title">Why the right vitamins matter</h2>
-        <a class="source" href="https://ods.od.nih.gov/factsheets/WYNTK-Consumer/" target="_blank" rel="noopener noreferrer">Read the NIH supplement guide ↗</a>
       </div>
       <div class="vitamin-guide-copy">
         <p>Vitamins help your body work normally, and a varied diet provides many of the nutrients you need. A supplement can help fill a specific gap when you aren’t getting enough.</p>
         <p>Dose matters, too. Taking too much of some vitamins can be harmful, and some supplements interact with medicines. A healthcare professional can help you decide whether you need a supplement and how much to take.</p>
+        <a class="source" href="https://ods.od.nih.gov/factsheets/WYNTK-Consumer/" target="_blank" rel="noopener noreferrer">Read the NIH supplement guide ↗</a>
       </div>
     </section>
     <section class="testimonials" aria-labelledby="testimonials-title">
