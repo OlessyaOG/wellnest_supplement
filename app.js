@@ -136,7 +136,7 @@ function initializeLibrary() {
     cards.innerHTML = matches.length ? matches.map(entry => `
       <article class="card">
         <div class="card-top"><span class="tile ${entry.color}">${icon(entry.icon)}</span>${badge(entry)}</div>
-        <h3>${entry.name}</h3><p>${entry.blurb}</p>
+        <h2>${entry.name}</h2><p>${entry.blurb}</p>
         <div class="card-bottom"><small>${entry.category}</small><button class="text-button" data-entry="${entries.indexOf(entry)}" aria-label="View details for ${entry.name}">View details →</button></div>
       </article>`).join('') : '<div class="empty"><p>No supplements match your search.</p><button class="text-button" data-reset>Clear filters</button></div>';
     filterButtons.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === filter));
