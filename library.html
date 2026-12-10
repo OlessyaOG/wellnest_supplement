@@ -12,10 +12,22 @@
   <header class="site-header">
     <nav class="shell nav" aria-label="Main navigation">
       <a class="brand" href="Wellnest.html"><span class="brand-icon" data-icon="sprout"></span>Wellnest</a>
-      <div class="nav-actions">
-        <a href="Wellnest.html#vitamin-guide-title" class="guide-link">Vitamin guide</a>
+      <button class="nav-toggle" type="button" aria-controls="header-navigation" aria-expanded="false" hidden>
+        <span class="nav-toggle-icon" data-icon="menu"></span><span class="nav-toggle-label">Open menu</span>
+      </button>
+      <div class="nav-actions" id="header-navigation">
+        <details class="nav-goals">
+          <summary>Explore goals <span aria-hidden="true"></span></summary>
+          <ul class="nav-goal-links">
+            <li><a href="goal-energy.html">More energy</a></li>
+            <li><a href="goal-muscles.html">Build muscle</a></li>
+            <li><a href="goal-sleep.html">Better sleep</a></li>
+            <li><a href="goal-immune.html">Support my immune system</a></li>
+          </ul>
+        </details>
+        <a href="Wellnest.html#vitamin-guide-title">Vitamin guide</a>
         <a href="library.html" aria-current="page">Library</a>
-        <button class="quiz-open nav-quiz">Take the quiz <span aria-hidden="true">↗</span></button>
+        <button class="quiz-open nav-quiz" type="button">Take the quiz <span aria-hidden="true">↗</span></button>
       </div>
     </nav>
   </header>

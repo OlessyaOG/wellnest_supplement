@@ -18,11 +18,41 @@ a { color: inherit; text-decoration: none; }
 button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, .testimonial-track:focus-visible { outline: 3px solid #667d49; outline-offset: 3px; }
 svg { display: block; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .shell { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
-.site-header { border-bottom: 1px solid var(--line); }
+.site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: #f8f7ef; }
+.home #vitamin-guide-title { scroll-margin-top: 92px; }
 .nav, .nav-actions, .brand, .hero-actions, .library-heading, .filters, .card-top, .card-bottom, .dialog-top, .dialog-actions { display: flex; align-items: center; }
 .nav, .library-heading, .filters, .card-top, .card-bottom, .dialog-top, .dialog-actions { justify-content: space-between; }
-.nav { min-height: 74px; gap: 12px; }
+.nav { position: relative; min-height: 74px; gap: 12px; }
 .nav-actions { gap: 24px; font-size: .9rem; font-weight: 600; }
+.nav-toggle { display: none; }
+.nav-goals { position: relative; }
+.nav-goals summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+.nav-goals summary::-webkit-details-marker { display: none; }
+.nav-goals summary:focus-visible { outline: 3px solid #667d49; outline-offset: 4px; border-radius: 4px; }
+.nav-goals summary span { width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.nav-goals[open] summary span { transform: translateY(2px) rotate(225deg); }
+.nav-goal-links {
+  position: absolute;
+  top: 100%;
+  left: -12px;
+  width: max-content;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fffdf6;
+  box-shadow: 0 8px 24px #232a1c1f;
+  list-style: none;
+}
+.nav-goal-links a { display: block; min-height: 44px; padding: 11px 12px; border-radius: 8px; }
+.nav-goal-links a:hover, .nav-goal-links a:focus-visible { background: #e9eddf; }
 .brand { gap: 8px; font-size: 1.6rem; font-weight: 770; letter-spacing: -.055em; }
 .brand-icon { padding: 8px; background: #e0e8d3; border-radius: 11px; color: #34452a; }
 .nav-quiz, .secondary { border: 1px solid #cdd4c1; border-radius: 999px; background: #fffdf6; color: var(--olive); padding: 8px 14px; font-weight: 650; }
@@ -290,8 +320,36 @@ dialog::backdrop { background: #29243791; }
 
 @media (max-width: 720px) {
   .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home .nav { min-height: 58px; }
-  .home .nav-actions { display: none; }
+  .nav { min-height: 58px; flex-wrap: wrap; }
+  .nav-toggle:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fffdf6;
+    color: var(--olive);
+  }
+  .nav-toggle-icon svg { width: 23px; height: 23px; }
+  .nav-toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nav-toggle:not([hidden]) + .nav-actions {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    max-height: calc(100vh - 66px);
+    overflow: auto;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fffdf6;
+    box-shadow: 0 8px 24px #232a1c1f;
+  }
+  .nav-toggle[aria-expanded="true"] + .nav-actions { display: grid; gap: 2px; }
+  .nav-actions > a, .nav-goals summary { display: flex; align-items: center; min-height: 44px; padding-inline: 10px; }
+  .nav-goal-links { position: static; width: auto; margin-bottom: 5px; background: #eff1e7; box-shadow: none; }
+  .nav-actions .nav-quiz { justify-self: start; min-height: 44px; margin-top: 5px; }
   .vitamin-guide { grid-template-columns: 1fr; }
   .testimonial-track { grid-auto-columns: calc((100% - var(--gap)) / 2); }
   .hero { grid-template-columns: 1fr; margin-block: 22px 38px; }
@@ -301,7 +359,6 @@ dialog::backdrop { background: #29243791; }
   .home .hero { margin-block: 14px 24px; }
   .home .hero-image { aspect-ratio: 4 / 3; }
   .hero-copy { padding: 26px 20px; }
-  .guide-link { display: none; }
   .vitamin-guide { margin-bottom: 28px; }
   .testimonial-slider:has(.testimonial-controls:not([hidden])) { padding-inline: 48px; }
   .testimonial-track { grid-auto-columns: 100%; }

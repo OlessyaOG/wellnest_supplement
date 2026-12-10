@@ -1,4 +1,5 @@
 const icons = {
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
   sprout:'<path d="M12 22v-9m0 2C5 15 3 11 3 5c5 0 9 3 9 8m0 4c0-6 3-10 9-10 0 6-3 9-9 9"/>',
   sparkles:'<path d="M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3zm7 0v4m-2-2h4"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
@@ -13,6 +14,40 @@ const icons = {
 };
 const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
 document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
+
+const navToggle = document.querySelector('.nav-toggle');
+if (navToggle) {
+  const navigation = navToggle.closest('nav');
+  const goalMenu = navigation.querySelector('.nav-goals');
+  const menuLabel = navToggle.querySelector('.nav-toggle-label');
+  const mobile = matchMedia('(max-width: 720px)');
+
+  function setMenuOpen(open) {
+    navToggle.setAttribute('aria-expanded', String(open));
+    menuLabel.textContent = open ? 'Close menu' : 'Open menu';
+    if (!open) goalMenu.open = false;
+  }
+
+  navToggle.hidden = false;
+  navToggle.addEventListener('click', () => setMenuOpen(navToggle.getAttribute('aria-expanded') === 'false'));
+  mobile.addEventListener('change', () => setMenuOpen(false));
+  document.addEventListener('click', event => {
+    if (event.target.closest('dialog')) return;
+    if (!navigation.contains(event.target)) setMenuOpen(false);
+    else if (!goalMenu.contains(event.target)) goalMenu.open = false;
+    if (mobile.matches && event.target.closest('.nav-actions a')) setMenuOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+    if (goalMenu.open) {
+      goalMenu.open = false;
+      goalMenu.querySelector('summary').focus();
+    } else if (navToggle.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      navToggle.focus();
+    }
+  });
+}
 
 const timing = { All:'grid', Morning:'sun', Evening:'moon', Flexible:'clock' };
 const ods = 'https://ods.od.nih.gov/factsheets/';
