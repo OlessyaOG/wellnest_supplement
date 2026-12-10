@@ -19,7 +19,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 svg { display: block; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .shell { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
 .site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: #f8f7ef; }
-.home #vitamin-guide-title { scroll-margin-top: 92px; }
+.home :is(#goals-title, #vitamin-guide-title, #testimonials-title, #faq-title) { scroll-margin-top: 92px; }
 .nav, .nav-actions, .brand, .hero-actions, .library-heading, .filters, .card-top, .card-bottom, .dialog-top, .dialog-actions { display: flex; align-items: center; }
 .nav, .library-heading, .filters, .card-top, .card-bottom, .dialog-top, .dialog-actions { justify-content: space-between; }
 .nav { position: relative; min-height: 74px; gap: 12px; }
@@ -172,7 +172,7 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
   padding-block: clamp(24px, 4vw, 48px);
   border-block: 1px solid var(--line);
 }
-.vitamin-guide h2 { max-width: 14ch; scroll-margin-top: 24px; }
+.vitamin-guide h2 { max-width: 14ch; }
 .vitamin-guide-copy .source { justify-self: start; }
 .vitamin-guide-copy { display: grid; gap: 10px; color: var(--muted); }
 .testimonials-note { margin-block: 8px 18px; color: var(--muted); }
@@ -251,10 +251,30 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .faq details[open] summary span { transform: translateY(2px) rotate(225deg); }
 .faq details p { padding: 12px clamp(14px, 3vw, 24px) 16px; color: var(--muted); }
 .faq .source { text-decoration: underline; }
-.footer { margin-top: 46px; padding-block: 22px; border-top: 1px solid var(--line); }
-.footer p { color: var(--muted); font-size: .85rem; }
-.home .footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; }
-.footer .footer-contact { min-height: 44px; padding-inline: 2px; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
+.site-footer {
+  margin-top: clamp(42px, 7vw, 84px);
+  background: var(--forest);
+  color: #fffdf3;
+}
+.footer { padding-block: clamp(24px, 4vw, 46px) 18px; }
+.footer-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; max-width: 760px; }
+.footer-nav h2 { color: var(--amber); font-size: .92rem; letter-spacing: normal; }
+.footer-nav ul { display: grid; margin: 10px 0 0; padding: 0; list-style: none; }
+.footer-nav a, .footer-nav .text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  padding: 6px 0;
+  color: inherit;
+  font-size: .875rem;
+  font-weight: 500;
+  text-align: start;
+}
+.footer-nav :is(a, button):hover { color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
+.footer-nav .text-button:hover, .footer-nav .text-button:focus-visible { background: transparent; box-shadow: none; }
+.footer-nav :is(a, button):focus-visible { outline-color: var(--amber); }
+.footer-note { margin-top: 24px; padding-top: 15px; border-top: 1px solid #ffffff33; color: #dfd9c3; font-size: .8rem; }
 dialog { width: min(540px, calc(100% - 28px)); max-height: calc(100% - 32px); padding: clamp(16px, 4vw, 30px); color: inherit; background: #fffdf6; border: 1px solid #d9dfce; border-radius: 22px; }
 dialog::backdrop { background: #29243791; }
 .dialog-top { gap: 10px; margin-bottom: 12px; }
@@ -356,6 +376,7 @@ dialog::backdrop { background: #29243791; }
   .hero-image { min-height: 0; aspect-ratio: 2 / 1; }
 }
 @media (max-width: 520px) {
+  .footer-nav { gap: 10px; }
   .home .hero { margin-block: 14px 24px; }
   .home .hero-image { aspect-ratio: 4 / 3; }
   .hero-copy { padding: 26px 20px; }
