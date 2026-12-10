@@ -200,20 +200,6 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .testimonial:nth-child(3n) { background: #fae9ce; }
 .testimonial blockquote { margin: 0; }
 .testimonial figcaption { font-size: .85rem; font-weight: 700; }
-.contact {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 24px;
-  margin-top: clamp(28px, 5vw, 48px);
-  padding: clamp(18px, 3vw, 28px);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: #f3e5cc;
-}
-.contact h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
-.contact p { margin-top: 6px; color: var(--muted); }
 .faq { margin-top: clamp(36px, 6vw, 72px); }
 .faq-items { display: grid; gap: 10px; margin-top: 20px; }
 .faq details { border: 1px solid var(--line); border-radius: 14px; background: #fffdf6; }
@@ -237,6 +223,8 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .faq .source { text-decoration: underline; }
 .footer { margin-top: 46px; padding-block: 22px; border-top: 1px solid var(--line); }
 .footer p { color: var(--muted); font-size: .85rem; }
+.home .footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; }
+.footer .footer-contact { min-height: 44px; padding-inline: 2px; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
 dialog { width: min(540px, calc(100% - 28px)); max-height: calc(100% - 32px); padding: clamp(16px, 4vw, 30px); color: inherit; background: #fffdf6; border: 1px solid #d9dfce; border-radius: 22px; }
 dialog::backdrop { background: #29243791; }
 .dialog-top { gap: 10px; margin-bottom: 12px; }

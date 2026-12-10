@@ -92,13 +92,6 @@
         </div>
       </div>
     </section>
-    <section class="contact" aria-labelledby="contact-title">
-      <div>
-        <h2 id="contact-title">Contact us</h2>
-        <p>Is there a vitamin or supplement you’d like to see in the library? Tell us what you’d like to learn about it.</p>
-      </div>
-      <button class="secondary" type="button" data-suggest>Suggest a supplement <span aria-hidden="true">→</span></button>
-    </section>
     <section class="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Frequently asked questions</h2>
       <div class="faq-items">
@@ -121,7 +114,10 @@
       </div>
     </section>
   </main>
-  <footer class="shell footer"><p>Quiz matches are for learning. A healthcare professional can help you decide what to take.</p></footer>
+  <footer class="shell footer">
+    <p>Quiz matches are for learning. A healthcare professional can help you decide what to take.</p>
+    <button class="text-button footer-contact" type="button" data-suggest aria-haspopup="dialog">Contact us</button>
+  </footer>
   <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
 </body>
 </html>
