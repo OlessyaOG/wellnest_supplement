@@ -166,36 +166,47 @@ function initializeLibrary() {
 
 if (document.querySelector('#library')) initializeLibrary();
 
-const testimonialTrack = document.querySelector('#testimonial-track');
-if (testimonialTrack) {
-  const controls = document.querySelector('.testimonial-controls');
+function initializeCarousel(carousel) {
+  const track = carousel.querySelector('[data-carousel-track]');
+  const controls = carousel.querySelector('.carousel-controls');
   const [previous, next] = controls.querySelectorAll('button');
-  const [firstCard, secondCard] = testimonialTrack.children;
+  const [firstCard, secondCard] = track.children;
+  const mobileOnly = carousel.dataset.carousel === 'mobile';
+  const mobile = matchMedia('(max-width: 720px)');
 
   function updateControls() {
-    previous.disabled = testimonialTrack.scrollLeft <= 1;
-    next.disabled = testimonialTrack.scrollLeft + testimonialTrack.clientWidth >= testimonialTrack.scrollWidth - 1;
+    previous.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
   }
 
-  function moveTestimonial(direction) {
+  function moveCard(direction) {
     const distance = secondCard.offsetLeft - firstCard.offsetLeft;
-    testimonialTrack.scrollBy({left: direction * distance});
+    track.scrollBy({left: direction * distance});
+  }
+
+  function syncLayout() {
+    controls.hidden = mobileOnly && !mobile.matches;
+    if (controls.hidden) track.removeAttribute('tabindex');
+    else track.tabIndex = 0;
+    updateControls();
   }
 
   controls.addEventListener('click', event => {
-    const button = event.target.closest('[data-testimonial-step]');
-    if (button) moveTestimonial(Number(button.dataset.testimonialStep));
+    const button = event.target.closest('[data-carousel-step]');
+    if (button) moveCard(Number(button.dataset.carouselStep));
   });
-  testimonialTrack.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  track.addEventListener('keydown', event => {
+    if (controls.hidden || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
     event.preventDefault();
-    moveTestimonial(event.key === 'ArrowRight' ? 1 : -1);
+    moveCard(event.key === 'ArrowRight' ? 1 : -1);
   });
-  testimonialTrack.addEventListener('scroll', updateControls);
-  new ResizeObserver(updateControls).observe(testimonialTrack);
-  controls.hidden = false;
-  updateControls();
+  track.addEventListener('scroll', updateControls);
+  new ResizeObserver(updateControls).observe(track);
+  if (mobileOnly) mobile.addEventListener('change', syncLayout);
+  syncLayout();
 }
+
+document.querySelectorAll('[data-carousel]').forEach(initializeCarousel);
 
 const questions = [
   {title:'What are you trying to achieve?', description:'Choose the goal that matters most to you right now.', options:[

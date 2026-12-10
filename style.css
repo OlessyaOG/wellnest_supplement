@@ -85,7 +85,7 @@ body, h1, h2, h3, p { margin: 0; }
 button, input, textarea { font: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
-button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, .testimonial-track:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, [data-carousel-track]:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .skip-link {
   position: fixed;
   top: 8px;
@@ -268,7 +268,7 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 }
 .vitamin-guide-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 16px 24px; margin-bottom: 24px; }
 .vitamin-guide-heading p { max-width: 62ch; margin-top: 10px; color: var(--muted); }
-.vitamin-guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.vitamin-guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; scroll-behavior: smooth; }
 .vitamin-guide-card { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--soft); }
 .vitamin-guide-card:nth-child(2) { grid-template-rows: 1fr auto; background: var(--gold-panel); }
 .vitamin-guide-card:nth-child(2) img { order: 1; }
@@ -278,9 +278,9 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .vitamin-guide-card p { color: var(--muted); }
 .vitamin-guide-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 20px; }
 .testimonials-note { margin-block: 8px 18px; color: var(--muted); }
-.testimonial-slider { position: relative; }
-.testimonial-slider:has(.testimonial-controls:not([hidden])) { padding-inline: clamp(50px, 6vw, 62px); }
-.testimonial-arrow {
+.carousel { position: relative; }
+.carousel:has(.carousel-controls:not([hidden])) { padding-inline: clamp(50px, 6vw, 62px); }
+.carousel-arrow {
   position: absolute;
   top: calc(50% - 22px);
   display: grid;
@@ -289,9 +289,9 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
   height: 44px;
   padding: 0;
 }
-.testimonial-arrow:first-child { inset-inline-start: 0; }
-.testimonial-arrow:last-child { inset-inline-end: 0; }
-.testimonial-arrow::before {
+.carousel-arrow:first-child { inset-inline-start: 0; }
+.carousel-arrow:last-child { inset-inline-end: 0; }
+.carousel-arrow::before {
   content: "";
   width: 9px;
   height: 9px;
@@ -299,8 +299,8 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
   border-width: 2px 2px 0 0;
   transform: translateX(-2px) rotate(45deg);
 }
-.testimonial-arrow:first-child::before { transform: translateX(2px) rotate(-135deg); }
-.testimonial-arrow:disabled { cursor: default; opacity: .5; box-shadow: none; }
+.carousel-arrow:first-child::before { transform: translateX(2px) rotate(-135deg); }
+.carousel-arrow:disabled { cursor: default; opacity: .5; box-shadow: none; }
 .testimonial-track {
   display: grid;
   grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
@@ -511,7 +511,7 @@ button, .primary, .secondary, .option, .nav-goals summary, .faq summary {
   .scroll-reveal-pending { translate: none; }
   .scroll-reveal { animation: none; }
   .newsletter-notice.is-success { animation: none; }
-  .testimonial-track { scroll-behavior: auto; }
+  .testimonial-track, .vitamin-guide-grid { scroll-behavior: auto; }
   button, .primary, .secondary, .option, .nav-goals summary, .faq summary, .card, .tile { transition: none; }
   :is(button, .primary, .secondary):not(:disabled):hover { translate: none; }
   .card:hover { transform: none; }
@@ -552,10 +552,20 @@ button, .primary, .secondary, .option, .nav-goals summary, .faq summary {
   .nav-actions > a, .nav-goals summary { display: flex; align-items: center; min-height: 44px; padding-inline: 10px; }
   .nav-goal-links { position: static; width: auto; margin-bottom: 5px; background: var(--raised); box-shadow: none; }
   .nav-actions .nav-quiz { justify-self: start; min-height: 44px; margin-top: 5px; }
-  .vitamin-guide-grid { grid-template-columns: 1fr; }
-  .vitamin-guide-card, .vitamin-guide-card:nth-child(2) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: 1fr; }
+  .vitamin-guide-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+  }
+  .vitamin-guide-card, .vitamin-guide-card:nth-child(2) {
+    grid-template-rows: auto 1fr;
+    scroll-snap-align: start;
+  }
   .vitamin-guide-card:nth-child(2) img { order: 0; }
-  .vitamin-guide-card img { height: 100%; }
+  .vitamin-guide-card img { aspect-ratio: 2 / 1; }
   .testimonial-track { grid-auto-columns: calc((100% - var(--gap)) / 2); }
   .hero { grid-template-columns: 1fr; margin-block: 22px 38px; }
   .hero-image { min-height: 0; aspect-ratio: 2 / 1; }
@@ -566,9 +576,7 @@ button, .primary, .secondary, .option, .nav-goals summary, .faq summary {
   .home .hero-image { aspect-ratio: 4 / 3; }
   .hero-copy { padding: 26px 20px; }
   .vitamin-guide { margin-bottom: 28px; }
-  .vitamin-guide-card, .vitamin-guide-card:nth-child(2) { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .vitamin-guide-card img { height: auto; }
-  .testimonial-slider:has(.testimonial-controls:not([hidden])) { padding-inline: 48px; }
+  .carousel:has(.carousel-controls:not([hidden])) { padding-inline: 48px; }
   .testimonial-track { grid-auto-columns: 100%; }
   .shell { width: calc(100% - 28px); }
   .nav-actions { gap: 10px; }
