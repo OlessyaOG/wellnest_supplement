@@ -68,8 +68,10 @@ if (newsletterForm) {
     event.preventDefault();
     try {
       localStorage.setItem(newsletterKey, email.value.trim());
-      status.textContent = 'Your email is saved for this preview.';
+      status.textContent = 'Thanks for signing up! Your email was saved in this browser for the preview.';
+      status.classList.add('is-success');
     } catch {
+      status.classList.remove('is-success');
       status.textContent = 'Your browser couldn’t save this sign-up.';
     }
   });

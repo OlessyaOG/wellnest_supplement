@@ -281,7 +281,20 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 }
 .newsletter input, .newsletter .primary { min-height: 44px; }
 .newsletter form p { font-size: .85rem; }
-.newsletter .newsletter-status:empty { margin: 0; }
+.newsletter .newsletter-status { margin: 0; }
+.newsletter .newsletter-status:not(:empty) {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e1c3a3;
+  border-radius: 10px;
+  background: #fff4e6;
+  color: #663a20;
+}
+.newsletter .newsletter-status.is-success {
+  border-color: #a6b895;
+  background: #f4f8ed;
+  color: var(--olive);
+}
 .site-footer {
   margin-top: clamp(42px, 7vw, 84px);
   background: var(--forest);
