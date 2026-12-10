@@ -97,6 +97,25 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .text-button { border: 0; background: none; padding: 6px 0; color: var(--olive); font-size: .86rem; font-weight: 700; }
 .text-button:hover, .source:hover { text-decoration: underline; }
 .empty { grid-column: 1 / -1; text-align: center; border: 1px dashed #c8d1bb; border-radius: 16px; padding: 32px 12px; }
+.goals { margin-bottom: clamp(38px, 6vw, 76px); }
+.goal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.goal {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: clamp(13px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fffdf6;
+}
+.goal h3 { font-size: clamp(.95rem, 1.5vw, 1.2rem); line-height: 1.25; }
 .vitamin-guide {
   display: grid;
   grid-template-columns: 1fr 1.25fr;
@@ -244,6 +263,7 @@ dialog::backdrop { background: #29243791; }
 }
 
 @media (max-width: 720px) {
+  .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home .nav { min-height: 58px; }
   .home .nav-actions { display: none; }
   .vitamin-guide { grid-template-columns: 1fr; }

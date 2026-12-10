@@ -8,6 +8,7 @@ const icons = {
   grid:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
   drop:'<path d="M12 2c-2 4-7 8-7 13a7 7 0 0 0 14 0c0-5-5-9-7-13z"/>',
   bolt:'<path d="m13 2-8 12h6l-1 8 9-12h-6l1-8z"/>',
+  dumbbell:'<path d="M7 5v14m10-14v14M3 8v8m18-8v8M7 12h10M3 12h4m10 0h4"/>',
   shield:'<path d="M12 22s7-4 7-10V5l-7-3-7 3v7c0 6 7 10 7 10zm-3-10 2 2 4-4"/>'
 };
 const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
