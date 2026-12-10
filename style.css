@@ -255,6 +255,33 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .faq details[open] summary span { transform: translateY(2px) rotate(225deg); }
 .faq details p { padding: 12px clamp(14px, 3vw, 24px) 16px; color: var(--muted); }
 .faq .source { text-decoration: underline; }
+.newsletter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 20px clamp(20px, 5vw, 60px);
+  margin-top: clamp(36px, 6vw, 72px);
+  padding: clamp(18px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #e9eddf;
+}
+.newsletter h2 { font-size: clamp(1.85rem, 4vw, 3rem); }
+.newsletter p { margin-top: 8px; color: var(--muted); }
+.newsletter label { display: block; margin-bottom: 6px; font-weight: 650; }
+.newsletter-fields { display: flex; flex-wrap: wrap; gap: 8px; }
+.newsletter input {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid #cdd4c1;
+  border-radius: 10px;
+  background: #fffdf6;
+  color: inherit;
+}
+.newsletter input, .newsletter .primary { min-height: 44px; }
+.newsletter form p { font-size: .85rem; }
+.newsletter .newsletter-status:empty { margin: 0; }
 .site-footer {
   margin-top: clamp(42px, 7vw, 84px);
   background: var(--forest);
@@ -343,6 +370,7 @@ dialog::backdrop { background: #29243791; }
 }
 
 @media (max-width: 720px) {
+  .newsletter { grid-template-columns: 1fr; }
   .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav { min-height: 58px; flex-wrap: wrap; }
   .nav-toggle:not([hidden]) {

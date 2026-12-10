@@ -50,6 +50,31 @@ if (navToggle) {
 }
 
 const timing = { All:'grid', Morning:'sun', Evening:'moon', Flexible:'clock' };
+const newsletterForm = document.querySelector('#newsletter-form');
+if (newsletterForm) {
+  const newsletterKey = 'wellnest-newsletter-email';
+  const email = newsletterForm.elements.email;
+  const status = newsletterForm.querySelector('[role="status"]');
+  newsletterForm.querySelector('[type="submit"]').disabled = false;
+
+  try {
+    email.value = localStorage.getItem(newsletterKey) ?? '';
+  } catch {
+    // Saving below will report when browser storage is unavailable.
+  }
+
+  email.addEventListener('input', () => { status.textContent = ''; });
+  newsletterForm.addEventListener('submit', event => {
+    event.preventDefault();
+    try {
+      localStorage.setItem(newsletterKey, email.value.trim());
+      status.textContent = 'Your email is saved for this preview.';
+    } catch {
+      status.textContent = 'Your browser couldn’t save this sign-up.';
+    }
+  });
+}
+
 const ods = 'https://ods.od.nih.gov/factsheets/';
 const entries = [
   {name:'Vitamin D', timing:'Morning', icon:'sun', color:'peach', category:'Vitamin', blurb:'Helps your body absorb calcium and supports bone health.', when:'Breakfast is a convenient option if it contains some fat, which helps absorption. Another meal with fat works too.', caution:'Check the amount in any multivitamin before adding more. Excess vitamin D can be harmful.', source:ods+'VitaminD-Consumer/', goals:['immune'], reason:'Vitamin D plays a role in normal immune function. Breakfast with some fat is one timing option.'},

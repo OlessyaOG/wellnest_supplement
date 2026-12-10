@@ -154,6 +154,21 @@
         </details>
       </div>
     </section>
+    <section class="newsletter" aria-labelledby="newsletter-title">
+      <div>
+        <h2 id="newsletter-title">The Wellnest newsletter</h2>
+        <p>Get updates on new supplement guides, library additions, and tips for exploring your routine.</p>
+      </div>
+      <form id="newsletter-form" method="post" aria-describedby="newsletter-note">
+        <label for="newsletter-email">Email address</label>
+        <div class="newsletter-fields">
+          <input id="newsletter-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          <button class="primary" type="submit" disabled>Sign up</button>
+        </div>
+        <p id="newsletter-note">Preview sign-ups are saved in this browser.</p>
+        <p class="newsletter-status" role="status"></p>
+      </form>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="shell footer">
