@@ -206,7 +206,8 @@ document.addEventListener('click', event => {
   if (button.matches('.quiz-open, [data-restart]')) {
     if (!dialog.open) opener = button;
     step = 0;
-    answers = [];
+    const goal = button.dataset.quizGoal ?? opener?.dataset.quizGoal;
+    answers = goal ? [goal] : [];
     showQuestion();
   }
   if (button.hasAttribute('data-entry')) {
