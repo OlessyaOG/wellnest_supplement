@@ -15,17 +15,20 @@ const icons = {
 const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
 document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
 
-const scrollSections = document.querySelectorAll('.goal-grid, .vitamin-guide-grid');
-if (scrollSections.length && 'IntersectionObserver' in window) {
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const scrollCards = document.querySelectorAll('.goal-grid > li, .vitamin-guide-card');
+if (scrollCards.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const visibleFraction = 0.2;
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      if (!reducedMotion.matches) entry.target.classList.add('scroll-reveal');
+      if (entry.intersectionRatio < visibleFraction) continue;
+      entry.target.classList.replace('scroll-reveal-pending', 'scroll-reveal');
       reveal.unobserve(entry.target);
     }
-  }, {rootMargin: '0px 0px -24px 0px'});
-  scrollSections.forEach(section => reveal.observe(section));
+  }, {rootMargin: '0px 0px -36px 0px', threshold: visibleFraction});
+  scrollCards.forEach(card => {
+    card.classList.add('scroll-reveal-pending');
+    reveal.observe(card);
+  });
 }
 
 const navToggle = document.querySelector('.nav-toggle');

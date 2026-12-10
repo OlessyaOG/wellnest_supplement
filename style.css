@@ -401,13 +401,19 @@ button, .primary, .secondary, .option, .nav-goals summary, .faq summary {
   .card:hover .tile { box-shadow: 0 0 15px #a8bd8d66; }
 }
 
-.scroll-reveal { animation: scroll-reveal 480ms ease-out both; }
+.scroll-reveal-pending { opacity: .44; translate: 0 26px; }
+.scroll-reveal { animation: scroll-reveal 760ms cubic-bezier(.22, 1, .36, 1) both; }
+.scroll-reveal:nth-child(2) { animation-delay: 85ms; }
+.scroll-reveal:nth-child(3) { animation-delay: 170ms; }
+.scroll-reveal:nth-child(4) { animation-delay: 255ms; }
+.scroll-reveal-pending:focus-within, .scroll-reveal:focus-within { opacity: 1; translate: none; animation: none; }
 @keyframes scroll-reveal {
-  from { opacity: .65; translate: 0 12px; }
+  from { opacity: .44; translate: 0 26px; }
   to { opacity: 1; translate: 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-pending { opacity: 1; translate: none; }
   .scroll-reveal { animation: none; }
   .newsletter-notice.is-success { animation: none; }
   .testimonial-track { scroll-behavior: auto; }
