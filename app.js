@@ -55,7 +55,10 @@ if (newsletterForm) {
   const newsletterKey = 'wellnest-newsletter-email';
   const email = newsletterForm.elements.email;
   const status = newsletterForm.querySelector('[role="status"]');
-  newsletterForm.querySelector('[type="submit"]').disabled = false;
+  const notice = status.parentElement;
+  const dismiss = notice.querySelector('.newsletter-dismiss');
+  const signup = newsletterForm.querySelector('[type="submit"]');
+  signup.disabled = false;
 
   try {
     email.value = localStorage.getItem(newsletterKey) ?? '';
@@ -63,17 +66,28 @@ if (newsletterForm) {
     // Saving below will report when browser storage is unavailable.
   }
 
-  email.addEventListener('input', () => { status.textContent = ''; });
+  function clearNewsletterNotice() {
+    status.textContent = '';
+    notice.classList.remove('is-success');
+    dismiss.hidden = true;
+  }
+
+  email.addEventListener('input', clearNewsletterNotice);
+  dismiss.addEventListener('click', () => {
+    clearNewsletterNotice();
+    signup.focus({preventScroll: true});
+  });
   newsletterForm.addEventListener('submit', event => {
     event.preventDefault();
+    clearNewsletterNotice();
     try {
       localStorage.setItem(newsletterKey, email.value.trim());
       status.textContent = 'Thanks for signing up! Your email was saved in this browser for the preview.';
-      status.classList.add('is-success');
+      notice.classList.add('is-success');
     } catch {
-      status.classList.remove('is-success');
       status.textContent = 'Your browser couldn’t save this sign-up.';
     }
+    dismiss.hidden = false;
   });
 }
 
