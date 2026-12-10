@@ -15,6 +15,19 @@ const icons = {
 const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
 document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
 
+const scrollSections = document.querySelectorAll('.goal-grid, .vitamin-guide-grid');
+if (scrollSections.length && 'IntersectionObserver' in window) {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      if (!reducedMotion.matches) entry.target.classList.add('scroll-reveal');
+      reveal.unobserve(entry.target);
+    }
+  }, {rootMargin: '0px 0px -24px 0px'});
+  scrollSections.forEach(section => reveal.observe(section));
+}
+
 const navToggle = document.querySelector('.nav-toggle');
 if (navToggle) {
   const navigation = navToggle.closest('nav');
