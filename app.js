@@ -66,21 +66,30 @@ if (navToggle) {
 }
 
 const timing = { All:'grid', Morning:'sun', Evening:'moon', Flexible:'clock' };
+const supabaseUrl = 'https://bsmkzeptgjgqgxirenax.supabase.co';
+const supabasePublishableKey = 'sb_publishable_RCCqipe1Z0eRfeS--M7d4g_YQhfcbWs';
+
+async function submitToSupabase(path, payload) {
+  const response = await fetch(`${supabaseUrl}/rest/v1/${path}`, {
+    method: 'POST',
+    headers: {
+      apikey: supabasePublishableKey,
+      'Content-Type': 'application/json',
+      Prefer: 'return=minimal'
+    },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!response.ok) throw new Error('Supabase rejected the submission');
+}
+
 const newsletterForm = document.querySelector('#newsletter-form');
 if (newsletterForm) {
-  const newsletterKey = 'wellnest-newsletter-email';
-  const email = newsletterForm.elements.email;
   const status = newsletterForm.querySelector('[role="status"]');
   const notice = status.parentElement;
   const dismiss = notice.querySelector('.newsletter-dismiss');
   const signup = newsletterForm.querySelector('[type="submit"]');
   signup.disabled = false;
-
-  try {
-    email.value = localStorage.getItem(newsletterKey) ?? '';
-  } catch {
-    // Saving below will report when browser storage is unavailable.
-  }
 
   function clearNewsletterNotice() {
     status.textContent = '';
@@ -88,22 +97,30 @@ if (newsletterForm) {
     dismiss.hidden = true;
   }
 
-  email.addEventListener('input', clearNewsletterNotice);
+  newsletterForm.elements.email.addEventListener('input', clearNewsletterNotice);
   dismiss.addEventListener('click', () => {
     clearNewsletterNotice();
     signup.focus({preventScroll: true});
   });
-  newsletterForm.addEventListener('submit', event => {
+  newsletterForm.addEventListener('submit', async event => {
     event.preventDefault();
+    if (signup.disabled) return;
     clearNewsletterNotice();
+    signup.disabled = true;
+    signup.textContent = 'Signing up…';
     try {
-      localStorage.setItem(newsletterKey, email.value.trim());
-      status.textContent = 'Thanks for signing up! Your email was saved in this browser for the preview.';
+      const email = new FormData(newsletterForm).get('email').trim();
+      await submitToSupabase('rpc/subscribe_to_newsletter', {subscriber_email: email});
+      newsletterForm.reset();
+      status.textContent = 'Thanks for signing up!';
       notice.classList.add('is-success');
     } catch {
-      status.textContent = 'Your browser couldn’t save this sign-up.';
+      status.textContent = 'We couldn’t complete your sign-up. Please try again.';
+    } finally {
+      signup.disabled = false;
+      signup.textContent = 'Sign up';
+      dismiss.hidden = false;
     }
-    dismiss.hidden = false;
   });
 }
 
@@ -232,7 +249,6 @@ let step = 0;
 let answers = [];
 let fromResults = false;
 let opener;
-const suggestionKey = 'wellnest-supplement-suggestion';
 
 function showDialog(label, title, body) {
   dialogContent.innerHTML = `<div class="dialog-top"><span class="eyebrow">${label}</span><button class="close" data-close aria-label="Close">×</button></div><h2 id="dialog-title" tabindex="-1">${title}</h2>${body}`;
@@ -252,26 +268,16 @@ function showDetails(entry, returnToResults) {
 
 function showSuggestion() {
   showDialog('CONTACT US', 'Suggest a supplement', `
-    <p class="dialog-copy">Save your suggestion here and come back to it anytime in this browser.</p>
+    <p class="dialog-copy">Tell us what you’d like to see in the library. Please keep your suggestion general and leave out personal health details.</p>
     <form id="suggestion-form" class="suggestion-form">
       <label>Vitamin or supplement <input name="supplement" required maxlength="80" pattern=".*\\S.*"></label>
       <label>What would you like to learn? <textarea name="details" rows="3" maxlength="500" placeholder="For example, when is a good time to take it?"></textarea></label>
-      <p class="dialog-copy" role="status" hidden></p>
+      <p class="dialog-copy" role="status"></p>
       <div class="dialog-actions">
         <button class="text-button" type="button" data-close>Cancel</button>
-        <button class="primary" type="submit">Save suggestion</button>
+        <button class="primary" type="submit">Send suggestion</button>
       </div>
     </form>`);
-  const form = dialogContent.querySelector('#suggestion-form');
-  try {
-    const saved = JSON.parse(localStorage.getItem(suggestionKey));
-    if (saved) {
-      form.elements.supplement.value = saved.supplement ?? '';
-      form.elements.details.value = saved.details ?? '';
-    }
-  } catch {
-    // The form can still open when browser storage is unavailable.
-  }
 }
 
 function showQuestion() {
@@ -325,21 +331,29 @@ document.addEventListener('click', event => {
   }
   if (button.hasAttribute('data-results') && fromResults) showResults();
 });
-dialog.addEventListener('submit', event => {
+dialog.addEventListener('submit', async event => {
   if (event.target.id === 'suggestion-form') {
     event.preventDefault();
     const form = event.target;
+    const submit = form.querySelector('[type="submit"]');
+    if (submit.disabled) return;
     const data = new FormData(form);
     const status = form.querySelector('[role="status"]');
-    status.hidden = false;
+    submit.disabled = true;
+    submit.textContent = 'Sending…';
+    status.textContent = '';
     try {
-      localStorage.setItem(suggestionKey, JSON.stringify({
+      await submitToSupabase('supplement_suggestions', {
         supplement: data.get('supplement').trim(),
         details: data.get('details').trim()
-      }));
-      status.textContent = 'Your suggestion is saved in this browser.';
+      });
+      form.reset();
+      status.textContent = 'Thanks! We received your supplement suggestion.';
     } catch {
-      status.textContent = 'This browser could not save your suggestion.';
+      status.textContent = 'We couldn’t send your suggestion. Please try again.';
+    } finally {
+      submit.disabled = false;
+      submit.textContent = 'Send suggestion';
     }
     return;
   }
