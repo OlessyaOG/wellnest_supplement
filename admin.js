@@ -19,12 +19,26 @@ let collection = 'supplements';
 let offset = 0;
 let edited;
 
-const ods = 'https://ods.od.nih.gov/factsheets/';
-const sampleSupplements = [
-  {name:'Vitamin D', timing:'Morning', icon:'sun', color:'peach', category:'Vitamin', blurb:'Helps your body absorb calcium and supports bone health.', timing_notes:'Breakfast is a convenient option if it contains some fat, which helps absorption. Another meal with fat works too.', caution:'Check the amount in any multivitamin before adding more. Excess vitamin D can be harmful.', source:ods+'VitaminD-Consumer/', goals:['immune'], reason:'Vitamin D plays a role in normal immune function. Breakfast with some fat is one timing option.'},
-  {name:'Magnesium', timing:'Flexible', icon:'sparkles', color:'lilac', category:'Mineral', blurb:'Supports normal muscle and nerve function.', timing_notes:'Choose a time you can stick with. Ask a pharmacist about spacing it from your medicines.', caution:'Supplemental magnesium can cause diarrhea and can interfere with some antibiotics. Ask a clinician first if you have kidney disease.', source:ods+'Magnesium-Consumer/', goals:['muscles'], reason:'Magnesium plays a role in normal muscle and nerve function.'},
-  {name:'Melatonin', timing:'Evening', icon:'moon', color:'lilac', category:'Hormone', blurb:'Involved in the body’s sleep–wake cycle.', timing_notes:'Timing depends on the sleep issue. Ask a clinician or pharmacist about whether and when to use it.', caution:'It can cause drowsiness and interact with medicines. Evidence for long-term use and chronic insomnia is limited.', source:'https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know', goals:['sleep'], reason:'Melatonin is involved in sleep timing. Its suitability depends on the sleep issue.'},
-].map((row, index) => ({...row, sort_order: index + 1}));
+const sampleSupplements = bundledSupplements.map(({when, ...row}, index) => ({
+  ...row,
+  timing_notes: when,
+  sort_order: index + 1
+}));
+const supplementSeedVersion = 2;
+
+function expandDemoSupplements(saved) {
+  if (saved.supplementSeedVersion === supplementSeedVersion) return saved.supplements;
+
+  const existingNames = new Set(saved.supplements.map(row => row.name.toLowerCase()));
+  const originalNames = new Set(['vitamin d', 'magnesium', 'melatonin']);
+  const additions = sampleSupplements.filter(row => {
+    const name = row.name.toLowerCase();
+    return !existingNames.has(name) && !originalNames.has(name);
+  });
+  const lastOrder = Math.max(0, ...saved.supplements.map(row => row.sort_order));
+  return [...saved.supplements, ...additions.map((row, index) => ({...row, sort_order: lastOrder + index + 1}))];
+}
+
 const sampleSubscribers = Array.from({length: 7}, (_, index) => ({
   first_name: 'Olessya',
   last_name: `Test ${index + 1}`,
@@ -36,6 +50,8 @@ function loadDemo() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
     if (Array.isArray(saved?.supplements) && Array.isArray(saved?.newsletter_subscribers)) {
+      saved.supplements = expandDemoSupplements(saved);
+      saved.supplementSeedVersion = supplementSeedVersion;
       if (saved.subscriberSeedVersion === subscriberSeedVersion) return saved;
 
       const subscribers = saved.newsletter_subscribers.filter(row =>
@@ -54,7 +70,7 @@ function loadDemo() {
   } catch {
     // This demo can still be opened if storage is unavailable.
   }
-  return {supplements: sampleSupplements, newsletter_subscribers: sampleSubscribers, subscriberSeedVersion};
+  return {supplements: sampleSupplements, newsletter_subscribers: sampleSubscribers, subscriberSeedVersion, supplementSeedVersion};
 }
 let demo = loadDemo();
 
