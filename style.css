@@ -109,7 +109,7 @@ svg { display: block; width: 1.1em; height: 1.1em; fill: none; stroke: currentCo
 .nav { position: relative; min-height: 74px; gap: 12px; }
 .nav-actions { margin-inline-start: auto; gap: 24px; font-size: .9rem; font-weight: 600; }
 .nav-toggle { display: none; }
-.theme-toggle:not([hidden]) {
+.theme-toggle:not([hidden]), .site-search-toggle {
   display: grid;
   place-items: center;
   flex: 0 0 44px;
@@ -121,9 +121,10 @@ svg { display: block; width: 1.1em; height: 1.1em; fill: none; stroke: currentCo
   background: var(--surface);
   color: var(--olive);
 }
-.theme-toggle svg { width: 23px; height: 23px; stroke-width: 1.4; }
+.theme-toggle svg, .site-search-toggle svg { width: 23px; height: 23px; stroke-width: 1.4; }
 .theme-toggle[aria-pressed="true"] { background: var(--selected); border-color: var(--selected-border); color: var(--amber); }
-.theme-toggle:not([hidden]):hover, .theme-toggle:not([hidden]):focus-visible { background: var(--hover); }
+.theme-toggle:not([hidden]):hover, .theme-toggle:not([hidden]):focus-visible,
+.site-search-toggle:hover, .site-search-toggle:focus-visible { background: var(--hover); }
 
 .nav-goals { position: relative; }
 .nav-goals summary {
@@ -440,6 +441,17 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .footer-note { margin-top: 24px; padding-top: 15px; border-top: 1px solid #ffffff33; color: #dfd9c3; font-size: .8rem; }
 dialog { width: min(540px, calc(100% - 28px)); max-height: calc(100% - 32px); padding: clamp(16px, 4vw, 30px); color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
 dialog::backdrop { background: #29243791; }
+.site-search-dialog .search { width: 100%; }
+.site-search-status { color: var(--muted); margin-block: 12px 6px; }
+.site-search-results { list-style: none; margin: 0; padding: 0; }
+.site-search-results a {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.site-search-results a:hover, .site-search-results a:focus-visible { background: var(--hover); }
+.site-search-results span { color: var(--muted); font-size: .875rem; }
 .dialog-top { gap: 10px; margin-bottom: 12px; }
 .close { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: var(--control); color: var(--olive); font-size: 1.3rem; }
 .dialog-copy, .detail-block p, .result p { color: var(--muted); margin-block: 10px; }

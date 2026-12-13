@@ -1,4 +1,5 @@
 const icons = {
+  x:'<path d="m6 6 12 12M18 6 6 18"/>',
   menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
   sprout:'<path d="M12 22v-9m0 2C5 15 3 11 3 5c5 0 9 3 9 8m0 4c0-6 3-10 9-10 0 6-3 9-9 9"/>',
   sparkles:'<path d="M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3zm7 0v4m-2-2h4"/>',
@@ -129,12 +130,85 @@ function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, character => entities[character]);
 }
 
+const siteSearchPages = [
+  ['Supplement library', 'Browse vitamins, minerals, and supplements by timing', 'library.html'],
+  ['More energy', 'Goal guide · fatigue and energy', 'goal-energy.html'],
+  ['Build muscle', 'Goal guide · strength, training, and recovery', 'goal-muscles.html'],
+  ['Better sleep', 'Goal guide · rest and sleep habits', 'goal-sleep.html'],
+  ['Immune support', 'Goal guide · immune system and daily habits', 'goal-immune.html'],
+  ['Why the right vitamins matter', 'Vitamin guide', 'Wellnest.html#vitamin-guide-title'],
+  ['Frequently asked questions', 'Quiz, supplement timing, and sources', 'Wellnest.html#faq-title'],
+  ['Newsletter', 'Updates from Wellnest', 'Wellnest.html#newsletter-title']
+];
+
+function initializeSiteSearch(navigation) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'site-search-toggle';
+  button.setAttribute('aria-label', 'Search Wellnest');
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.innerHTML = icon('search');
+  navigation.querySelector('.theme-toggle').before(button);
+
+  const popup = document.createElement('dialog');
+  popup.className = 'site-search-dialog';
+  popup.setAttribute('aria-labelledby', 'site-search-title');
+  popup.innerHTML = `
+    <div class="dialog-top">
+      <h2 id="site-search-title">Search Wellnest</h2>
+      <button class="close" type="button" aria-label="Close search">${icon('x')}</button>
+    </div>
+    <label class="search">${icon('search')}<input type="search" aria-label="Search supplements and pages" placeholder="Search supplements and pages" autofocus></label>
+    <p class="site-search-status" role="status"></p>
+    <ul class="site-search-results"></ul>`;
+  document.body.append(popup);
+
+  const input = popup.querySelector('input');
+  const status = popup.querySelector('[role="status"]');
+  const results = popup.querySelector('ul');
+  function renderResults() {
+    const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const supplements = entries.map(entry => [
+      entry.name,
+      `Supplement · ${entry.category} · ${entry.timing}`,
+      `library.html?q=${encodeURIComponent(entry.name)}`,
+      entry.blurb
+    ]);
+    const matches = terms.length ? [...siteSearchPages, ...supplements].filter(([title, label, , description]) => {
+      const text = `${title} ${label} ${description ?? ''}`.toLowerCase();
+      return terms.every(term => text.includes(term));
+    }) : [];
+    status.textContent = terms.length
+      ? (matches.length ? `${matches.length} result${matches.length === 1 ? '' : 's'}` : 'No matches. Try a supplement name or a goal.')
+      : 'Try magnesium, sleep, or vitamin guide.';
+    results.innerHTML = matches.map(([title, label, href]) => `
+      <li><a href="${escapeHtml(href)}"><strong>${escapeHtml(title)}</strong><span>${escapeHtml(label)}</span></a></li>`
+    ).join('');
+  }
+
+  button.addEventListener('click', () => {
+    renderResults();
+    popup.showModal();
+    loadCatalog().then(() => {
+      if (popup.open && !results.contains(document.activeElement)) renderResults();
+    });
+  });
+  input.addEventListener('input', renderResults);
+  popup.querySelector('.close').addEventListener('click', () => popup.close());
+  popup.addEventListener('click', event => {
+    if (event.target.closest('a')) popup.close();
+  });
+}
+
+if (navToggle) initializeSiteSearch(navToggle.closest('nav'));
+
 const badge = entry => `<span class="badge ${entry.timing.toLowerCase()}">${icon(timing[entry.timing])}${entry.timing}</span>`;
 function initializeLibrary() {
   const search = document.querySelector('#search');
   const cards = document.querySelector('#cards');
   const filterButtons = document.querySelector('#filter-buttons');
   let filter = 'All';
+  search.value = new URLSearchParams(location.search).get('q') ?? '';
 
   function renderLibrary() {
     const query = search.value.trim().toLowerCase();
