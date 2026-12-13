@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin | Wellnest</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Main navigation">
+      <a class="brand" href="Wellnest.html">Wellnest</a>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.7 13.7a7.7 7.7 0 0 1-7.4-9.9A8.8 8.8 0 1 0 21 13a7.6 7.6 0 0 1-3.3.7Z"/><path d="M16 11V6.5m0 1.2c-2.8 0-4.1-1.5-4.1-3.6 2.5 0 4.1 1.2 4.1 3.6Zm0 1.2c2.8 0 4.1-1.5 4.1-3.6-2.5 0-4.1 1.2-4.1 3.6Z"/></svg>
+      </button>
+    </nav>
+  </header>
+  <main class="shell admin-main" id="main-content" tabindex="-1">
+    <h1>Wellnest admin</h1>
+    <form class="admin-panel admin-login" id="admin-login" method="post">
+      <h2>Sign in</h2>
+      <label for="admin-email">Email</label>
+      <input id="admin-email" name="email" type="email" autocomplete="username" required>
+      <label for="admin-password">Password</label>
+      <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+      <button class="primary" type="submit" disabled>Sign in</button>
+      <p id="login-status" role="status"></p>
+    </form>
+    <section id="admin-workspace" hidden aria-labelledby="admin-title">
+      <div class="admin-toolbar">
+        <h2 id="admin-title" tabindex="-1">Manage Wellnest</h2>
+        <button type="button" id="admin-sign-out" class="secondary">Sign out</button>
+      </div>
+      <div class="admin-toolbar">
+        <div class="admin-switcher" role="group" aria-label="Record type">
+          <button type="button" class="filter" data-collection="supplements" aria-pressed="true">Supplements</button>
+          <button type="button" class="filter" data-collection="newsletter_subscribers" aria-pressed="false">Subscribers</button>
+        </div>
+        <button type="button" class="primary" id="admin-add">Add supplement</button>
+      </div>
+      <p id="admin-status" role="status"></p>
+      <ul class="admin-records" id="admin-records" aria-label="Records"></ul>
+      <div class="admin-toolbar" id="admin-pagination" aria-label="Pagination">
+        <button type="button" class="secondary" id="admin-previous">Previous</button>
+        <button type="button" class="secondary" id="admin-next">Next</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="admin-editor" aria-labelledby="editor-title">
+    <form class="admin-fields" id="admin-record-form">
+      <h2 id="editor-title" tabindex="-1"></h2>
+      <div id="editor-fields"></div>
+      <p id="editor-status" role="status"></p>
+      <div class="dialog-actions">
+        <button type="button" class="secondary" id="editor-cancel">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
