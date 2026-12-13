@@ -25,19 +25,36 @@ const sampleSupplements = [
   {name:'Magnesium', timing:'Flexible', icon:'sparkles', color:'lilac', category:'Mineral', blurb:'Supports normal muscle and nerve function.', timing_notes:'Choose a time you can stick with. Ask a pharmacist about spacing it from your medicines.', caution:'Supplemental magnesium can cause diarrhea and can interfere with some antibiotics. Ask a clinician first if you have kidney disease.', source:ods+'Magnesium-Consumer/', goals:['muscles'], reason:'Magnesium plays a role in normal muscle and nerve function.'},
   {name:'Melatonin', timing:'Evening', icon:'moon', color:'lilac', category:'Hormone', blurb:'Involved in the body’s sleep–wake cycle.', timing_notes:'Timing depends on the sleep issue. Ask a clinician or pharmacist about whether and when to use it.', caution:'It can cause drowsiness and interact with medicines. Evidence for long-term use and chronic insomnia is limited.', source:'https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know', goals:['sleep'], reason:'Melatonin is involved in sleep timing. Its suitability depends on the sleep issue.'},
 ].map((row, index) => ({...row, sort_order: index + 1}));
-const sampleSubscribers = [
-  {first_name: 'Alex', last_name: 'Example', email: 'alex@example.test'},
-  {first_name: 'Jordan', last_name: 'Example', email: 'jordan@example.test'}
-];
+const sampleSubscribers = Array.from({length: 7}, (_, index) => ({
+  first_name: 'Olessya',
+  last_name: `Test ${index + 1}`,
+  email: `olessya+test+${index + 1}@example.test`
+}));
+const subscriberSeedVersion = 2;
 const storageKey = 'wellnest-admin-demo';
 function loadDemo() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (Array.isArray(saved?.supplements) && Array.isArray(saved?.newsletter_subscribers)) return saved;
+    if (Array.isArray(saved?.supplements) && Array.isArray(saved?.newsletter_subscribers)) {
+      if (saved.subscriberSeedVersion === subscriberSeedVersion) return saved;
+
+      const subscribers = saved.newsletter_subscribers.filter(row =>
+        !(row.last_name === 'Example' && (
+          (row.first_name === 'Alex' && row.email === 'alex@example.test') ||
+          (row.first_name === 'Jordan' && row.email === 'jordan@example.test')
+        ))
+      );
+      const existingEmails = new Set(subscribers.map(row => row.email.toLowerCase()));
+      return {
+        ...saved,
+        subscriberSeedVersion,
+        newsletter_subscribers: [...subscribers, ...sampleSubscribers.filter(row => !existingEmails.has(row.email))]
+      };
+    }
   } catch {
     // This demo can still be opened if storage is unavailable.
   }
-  return {supplements: sampleSupplements, newsletter_subscribers: sampleSubscribers};
+  return {supplements: sampleSupplements, newsletter_subscribers: sampleSubscribers, subscriberSeedVersion};
 }
 let demo = loadDemo();
 
