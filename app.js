@@ -97,7 +97,7 @@ if (newsletterForm) {
     dismiss.hidden = true;
   }
 
-  newsletterForm.elements.email.addEventListener('input', clearNewsletterNotice);
+  newsletterForm.addEventListener('input', clearNewsletterNotice);
   dismiss.addEventListener('click', () => {
     clearNewsletterNotice();
     signup.focus({preventScroll: true});
@@ -109,8 +109,12 @@ if (newsletterForm) {
     signup.disabled = true;
     signup.textContent = 'Signing up…';
     try {
-      const email = new FormData(newsletterForm).get('email').trim();
-      await submitToSupabase('rpc/subscribe_to_newsletter', {subscriber_email: email});
+      const data = new FormData(newsletterForm);
+      await submitToSupabase('rpc/subscribe_to_newsletter', {
+        subscriber_email: data.get('email').trim(),
+        subscriber_first_name: data.get('first_name').trim(),
+        subscriber_last_name: data.get('last_name').trim()
+      });
       newsletterForm.reset();
       status.textContent = 'Thanks for signing up!';
       notice.classList.add('is-success');

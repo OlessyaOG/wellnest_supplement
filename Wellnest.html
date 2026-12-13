@@ -171,6 +171,14 @@
         <p>Get updates on new supplement guides, library additions, and tips for exploring your routine.</p>
       </div>
       <form id="newsletter-form" method="post" aria-describedby="newsletter-note">
+        <div class="newsletter-names">
+          <label for="newsletter-first-name">First name
+            <input id="newsletter-first-name" name="first_name" autocomplete="given-name" maxlength="80" pattern=".*\S.*" required>
+          </label>
+          <label for="newsletter-last-name">Last name
+            <input id="newsletter-last-name" name="last_name" autocomplete="family-name" maxlength="80" pattern=".*\S.*" required>
+          </label>
+        </div>
         <label for="newsletter-email">Email address</label>
         <div class="newsletter-fields">
           <input id="newsletter-email" name="email" type="email" autocomplete="email" maxlength="254" required>

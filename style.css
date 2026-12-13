@@ -362,6 +362,8 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .newsletter h2 { font-size: clamp(1.85rem, 4vw, 3rem); }
 .newsletter p { margin-top: 8px; color: var(--muted); }
 .newsletter label { display: block; margin-bottom: 6px; font-weight: 650; }
+.newsletter-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+.newsletter-names input { display: block; width: 100%; margin-top: 6px; }
 .newsletter-fields { display: flex; flex-wrap: wrap; gap: 8px; }
 .newsletter input {
   flex: 1 1 180px;
