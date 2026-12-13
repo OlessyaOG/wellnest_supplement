@@ -125,7 +125,7 @@ if (newsletterForm) {
 }
 
 const ods = 'https://ods.od.nih.gov/factsheets/';
-const entries = [
+const bundledSupplements = [
   {name:'Vitamin D', timing:'Morning', icon:'sun', color:'peach', category:'Vitamin', blurb:'Helps your body absorb calcium and supports bone health.', when:'Breakfast is a convenient option if it contains some fat, which helps absorption. Another meal with fat works too.', caution:'Check the amount in any multivitamin before adding more. Excess vitamin D can be harmful.', source:ods+'VitaminD-Consumer/', goals:['immune'], reason:'Vitamin D plays a role in normal immune function. Breakfast with some fat is one timing option.'},
   {name:'Magnesium', timing:'Flexible', icon:'sparkles', color:'lilac', category:'Mineral', blurb:'Supports normal muscle and nerve function.', when:'Choose a time you can stick with. Ask a pharmacist about spacing it from your medicines.', caution:'Supplemental magnesium can cause diarrhea and can interfere with some antibiotics. Ask a clinician first if you have kidney disease.', source:ods+'Magnesium-Consumer/', goals:['muscles'], reason:'Magnesium plays a role in normal muscle and nerve function.'},
   {name:'Omega-3', timing:'Flexible', icon:'drop', color:'green', category:'Fatty acid', blurb:'Provides fats found in fish, seafood, and some algae oils.', when:'Follow the product directions. A regular meal can make it easier to remember.', caution:'Ask a clinician before taking high-dose omega-3s, especially if you use anticoagulants.', source:ods+'Omega3FattyAcids-Consumer/'},
@@ -135,6 +135,37 @@ const entries = [
   {name:'Calcium', timing:'Flexible', icon:'shield', color:'peach', category:'Mineral', blurb:'Helps build and maintain bones and teeth.', when:'Take calcium carbonate with food. Calcium citrate can be taken with or without food.', caution:'Consider calcium from food first. Calcium supplements can interfere with medicines such as levothyroxine.', source:ods+'Calcium-Consumer/'},
   {name:'Iron', timing:'Flexible', icon:'drop', color:'pink', category:'Mineral', blurb:'Helps red blood cells carry oxygen around the body.', when:'Follow your clinician’s directions if iron was recommended. Calcium may interfere with absorption.', caution:'Check with a clinician before starting iron. Too much iron can be harmful, especially to children.', source:ods+'Iron-Consumer/'}
 ];
+
+let entries = bundledSupplements;
+let catalogRequest;
+
+function loadCatalog() {
+  catalogRequest ??= (async () => {
+    try {
+      const response = await fetch(
+        `${supabaseUrl}/rest/v1/supplements?select=name,timing,icon,color,category,blurb,timing_notes,caution,source,goals,reason&order=sort_order.asc`,
+        {headers: {apikey: supabasePublishableKey}, signal: AbortSignal.timeout(4000)}
+      );
+      if (!response.ok) return;
+      const rows = await response.json();
+      if (!Array.isArray(rows)) return;
+      entries = rows.map(row => ({
+        ...row,
+        when: row.timing_notes,
+        icon: Object.hasOwn(icons, row.icon) ? row.icon : 'sprout',
+        color: ['peach', 'lilac', 'green', 'blue', 'pink'].includes(row.color) ? row.color : 'green'
+      }));
+    } catch {
+      // Keep the bundled catalog available offline.
+    }
+  })();
+  return catalogRequest;
+}
+
+function escapeHtml(value) {
+  const entities = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'};
+  return String(value ?? '').replace(/[&<>"']/g, character => entities[character]);
+}
 
 const badge = entry => `<span class="badge ${entry.timing.toLowerCase()}">${icon(timing[entry.timing])}${entry.timing}</span>`;
 function initializeLibrary() {
@@ -153,8 +184,8 @@ function initializeLibrary() {
     cards.innerHTML = matches.length ? matches.map(entry => `
       <article class="card">
         <div class="card-top"><span class="tile ${entry.color}">${icon(entry.icon)}</span>${badge(entry)}</div>
-        <h2>${entry.name}</h2><p>${entry.blurb}</p>
-        <div class="card-bottom"><small>${entry.category}</small><button class="text-button" data-entry="${entries.indexOf(entry)}" aria-label="View details for ${entry.name}">View details →</button></div>
+        <h2>${escapeHtml(entry.name)}</h2><p>${escapeHtml(entry.blurb)}</p>
+        <div class="card-bottom"><small>${escapeHtml(entry.category)}</small><button class="text-button" data-entry="${entries.indexOf(entry)}" aria-label="View details for ${escapeHtml(entry.name)}">View details →</button></div>
       </article>`).join('') : '<div class="empty"><p>No supplements match your search.</p><button class="text-button" data-reset>Clear filters</button></div>';
     filterButtons.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === filter));
   }
@@ -181,7 +212,7 @@ function initializeLibrary() {
   renderLibrary();
 }
 
-if (document.querySelector('#library')) initializeLibrary();
+if (document.querySelector('#library')) loadCatalog().then(initializeLibrary);
 
 function initializeCarousel(carousel) {
   const track = carousel.querySelector('[data-carousel-track]');
@@ -249,6 +280,7 @@ let step = 0;
 let answers = [];
 let fromResults = false;
 let opener;
+const suggestionKey = 'wellnest-supplement-suggestion';
 
 function showDialog(label, title, body) {
   dialogContent.innerHTML = `<div class="dialog-top"><span class="eyebrow">${label}</span><button class="close" data-close aria-label="Close">×</button></div><h2 id="dialog-title" tabindex="-1">${title}</h2>${body}`;
@@ -258,26 +290,36 @@ function showDialog(label, title, body) {
 
 function showDetails(entry, returnToResults) {
   fromResults = returnToResults;
-  showDialog(entry.category, entry.name, `
-    <p class="dialog-copy">${entry.blurb}</p>${badge(entry)}
-    <div class="detail-block"><strong>When to take it</strong><p>${entry.when}</p></div>
-    <div class="detail-block"><strong>What to watch for</strong><p>${entry.caution}</p></div>
-    <a class="source" href="${entry.source}" target="_blank" rel="noopener noreferrer">Read the NIH guide ↗</a>
+  showDialog(escapeHtml(entry.category), escapeHtml(entry.name), `
+    <p class="dialog-copy">${escapeHtml(entry.blurb)}</p>${badge(entry)}
+    <div class="detail-block"><strong>When to take it</strong><p>${escapeHtml(entry.when)}</p></div>
+    <div class="detail-block"><strong>What to watch for</strong><p>${escapeHtml(entry.caution)}</p></div>
+    <a class="source" href="${escapeHtml(entry.source)}" target="_blank" rel="noopener noreferrer">Read the NIH guide ↗</a>
     ${fromResults ? '<div class="dialog-actions"><button class="text-button" data-results>← Back to results</button></div>' : ''}`);
 }
 
 function showSuggestion() {
   showDialog('CONTACT US', 'Suggest a supplement', `
-    <p class="dialog-copy">Tell us what you’d like to see in the library. Please keep your suggestion general and leave out personal health details.</p>
+    <p class="dialog-copy">Save your suggestion here and come back to it anytime in this browser.</p>
     <form id="suggestion-form" class="suggestion-form">
       <label>Vitamin or supplement <input name="supplement" required maxlength="80" pattern=".*\\S.*"></label>
       <label>What would you like to learn? <textarea name="details" rows="3" maxlength="500" placeholder="For example, when is a good time to take it?"></textarea></label>
-      <p class="dialog-copy" role="status"></p>
+      <p class="dialog-copy" role="status" hidden></p>
       <div class="dialog-actions">
         <button class="text-button" type="button" data-close>Cancel</button>
-        <button class="primary" type="submit">Send suggestion</button>
+        <button class="primary" type="submit">Save suggestion</button>
       </div>
     </form>`);
+  const form = dialogContent.querySelector('#suggestion-form');
+  try {
+    const saved = JSON.parse(localStorage.getItem(suggestionKey));
+    if (saved) {
+      form.elements.supplement.value = saved.supplement ?? '';
+      form.elements.details.value = saved.details ?? '';
+    }
+  } catch {
+    // The form can still open when browser storage is unavailable.
+  }
 }
 
 function showQuestion() {
@@ -299,7 +341,7 @@ function showResults() {
   const body = needsReview === 'yes'
     ? '<p class="dialog-copy">A healthcare professional can check which supplements and timing are appropriate for you given your answer. You can still look up general information in the library.</p>'
     : `<p class="dialog-copy">Explore these entries for your goal. Check with a healthcare professional before starting a supplement.</p>
-       ${matches.map(entry => `<article class="result"><h3>${entry.name}</h3>${badge(entry)}<p>${entry.reason}</p><button class="text-button" data-entry="${entries.indexOf(entry)}" aria-label="View details for ${entry.name}">View details →</button></article>`).join('')}
+       ${matches.map(entry => `<article class="result"><h3>${escapeHtml(entry.name)}</h3>${badge(entry)}<p>${escapeHtml(entry.reason)}</p><button class="text-button" data-entry="${entries.indexOf(entry)}" aria-label="View details for ${escapeHtml(entry.name)}">View details →</button></article>`).join('') || '<p class="dialog-copy">There are no catalog matches for this goal right now.</p>'}
        <p class="dialog-copy">${exerciseNotes[exercise]}</p>`;
   showDialog('QUICK QUIZ RESULTS', needsReview === 'yes' ? 'Check with a professional' : 'Your supplement matches', `
     ${body}<div class="dialog-actions"><button class="text-button" data-restart>Retake quiz</button><a class="primary" data-library href="library.html">Browse library →</a></div>`);
@@ -313,6 +355,7 @@ document.addEventListener('click', event => {
     showSuggestion();
   }
   if (button.matches('.quiz-open, [data-restart]')) {
+    loadCatalog();
     if (!dialog.open) opener = button;
     step = 0;
     const goal = button.dataset.quizGoal ?? opener?.dataset.quizGoal;
@@ -335,33 +378,32 @@ dialog.addEventListener('submit', async event => {
   if (event.target.id === 'suggestion-form') {
     event.preventDefault();
     const form = event.target;
-    const submit = form.querySelector('[type="submit"]');
-    if (submit.disabled) return;
     const data = new FormData(form);
     const status = form.querySelector('[role="status"]');
-    submit.disabled = true;
-    submit.textContent = 'Sending…';
-    status.textContent = '';
+    status.hidden = false;
     try {
-      await submitToSupabase('supplement_suggestions', {
+      localStorage.setItem(suggestionKey, JSON.stringify({
         supplement: data.get('supplement').trim(),
         details: data.get('details').trim()
-      });
-      form.reset();
-      status.textContent = 'Thanks! We received your supplement suggestion.';
+      }));
+      status.textContent = 'Your suggestion is saved in this browser.';
     } catch {
-      status.textContent = 'We couldn’t send your suggestion. Please try again.';
-    } finally {
-      submit.disabled = false;
-      submit.textContent = 'Send suggestion';
+      status.textContent = 'This browser could not save your suggestion.';
     }
     return;
   }
   if (event.target.id !== 'quiz-form') return;
   event.preventDefault();
   answers[step] = new FormData(event.target).get('answer');
-  step += 1;
-  if (step === questions.length) showResults();
-  else showQuestion();
+  if (step === questions.length - 1) {
+    const form = event.target;
+    const submit = form.querySelector('[type="submit"]');
+    submit.disabled = true;
+    await loadCatalog();
+    if (dialog.open && form.isConnected) showResults();
+  } else {
+    step += 1;
+    showQuestion();
+  }
 });
 dialog.addEventListener('close', () => opener?.focus({preventScroll:true}));
