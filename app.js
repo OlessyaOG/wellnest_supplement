@@ -69,19 +69,6 @@ const timing = { All:'grid', Morning:'sun', Evening:'moon', Flexible:'clock' };
 const supabaseUrl = 'https://bsmkzeptgjgqgxirenax.supabase.co';
 const supabasePublishableKey = 'sb_publishable_RCCqipe1Z0eRfeS--M7d4g_YQhfcbWs';
 
-async function submitToSupabase(path, payload) {
-  const response = await fetch(`${supabaseUrl}/rest/v1/${path}`, {
-    method: 'POST',
-    headers: {
-      apikey: supabasePublishableKey,
-      'Content-Type': 'application/json',
-      Prefer: 'return=minimal'
-    },
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(12000)
-  });
-  if (!response.ok) throw new Error('Supabase rejected the submission');
-}
 
 const newsletterForm = document.querySelector('#newsletter-form');
 if (newsletterForm) {
@@ -102,29 +89,12 @@ if (newsletterForm) {
     clearNewsletterNotice();
     signup.focus({preventScroll: true});
   });
-  newsletterForm.addEventListener('submit', async event => {
+  newsletterForm.addEventListener('submit', event => {
     event.preventDefault();
-    if (signup.disabled) return;
-    clearNewsletterNotice();
-    signup.disabled = true;
-    signup.textContent = 'Signing up…';
-    try {
-      const data = new FormData(newsletterForm);
-      await submitToSupabase('rpc/subscribe_to_newsletter', {
-        subscriber_email: data.get('email').trim(),
-        subscriber_first_name: data.get('first_name').trim(),
-        subscriber_last_name: data.get('last_name').trim()
-      });
-      newsletterForm.reset();
-      status.textContent = 'Thanks for signing up!';
-      notice.classList.add('is-success');
-    } catch {
-      status.textContent = 'We couldn’t complete your sign-up. Please try again.';
-    } finally {
-      signup.disabled = false;
-      signup.textContent = 'Sign up';
-      dismiss.hidden = false;
-    }
+    newsletterForm.reset();
+    status.textContent = 'Thanks for trying the newsletter preview!';
+    notice.classList.add('is-success');
+    dismiss.hidden = false;
   });
 }
 

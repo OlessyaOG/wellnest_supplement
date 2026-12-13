@@ -22,19 +22,10 @@
   </header>
   <main class="shell admin-main" id="main-content" tabindex="-1">
     <h1>Wellnest admin</h1>
-    <form class="admin-panel admin-login" id="admin-login" method="post">
-      <h2>Sign in</h2>
-      <label for="admin-email">Email</label>
-      <input id="admin-email" name="email" type="email" autocomplete="username" required>
-      <label for="admin-password">Password</label>
-      <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
-      <button class="primary" type="submit" disabled>Sign in</button>
-      <p id="login-status" role="status"></p>
-    </form>
-    <section id="admin-workspace" hidden aria-labelledby="admin-title">
+    <p class="admin-note">Try managing sample supplements and subscribers. Changes apply only in this browser.</p>
+    <section id="admin-workspace" aria-labelledby="admin-title">
       <div class="admin-toolbar">
         <h2 id="admin-title" tabindex="-1">Manage Wellnest</h2>
-        <button type="button" id="admin-sign-out" class="secondary">Sign out</button>
       </div>
       <div class="admin-toolbar">
         <div class="admin-switcher" role="group" aria-label="Record type">

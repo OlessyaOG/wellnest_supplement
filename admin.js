@@ -1,14 +1,9 @@
-const supabaseUrl = 'https://bsmkzeptgjgqgxirenax.supabase.co';
-const publishableKey = 'sb_publishable_RCCqipe1Z0eRfeS--M7d4g_YQhfcbWs';
 const pageSize = 30;
 const categories = {
-  supplements: {label: 'supplement', key: 'sort_order', columns: 'sort_order,name,timing,icon,color,category,blurb,timing_notes,caution,source,goals,reason'},
-  newsletter_subscribers: {label: 'subscriber', key: 'email', columns: 'email,first_name,last_name,subscribed_at'}
+  supplements: {label: 'supplement', key: 'sort_order'},
+  newsletter_subscribers: {label: 'subscriber', key: 'email'}
 };
 const goalOptions = [['energy','More energy'], ['muscles','Build muscle'], ['sleep','Better sleep'], ['immune','Immune support']];
-const login = document.querySelector('#admin-login');
-const loginStatus = document.querySelector('#login-status');
-const workspace = document.querySelector('#admin-workspace');
 const records = document.querySelector('#admin-records');
 const status = document.querySelector('#admin-status');
 const editor = document.querySelector('#admin-editor');
@@ -20,102 +15,36 @@ const add = document.querySelector('#admin-add');
 const previous = document.querySelector('#admin-previous');
 const next = document.querySelector('#admin-next');
 const switches = document.querySelectorAll('[data-collection]');
-let sessionToken = '';
 let collection = 'supplements';
 let offset = 0;
-let busy = false;
 let edited;
 
-async function request(path, {method = 'GET', data, token = sessionToken, representation = false} = {}) {
-  const headers = {apikey: publishableKey};
-  if (token) headers.Authorization = `Bearer ${token}`;
-  if (data !== undefined) headers['Content-Type'] = 'application/json';
-  if (representation) headers.Prefer = 'return=representation';
-  const response = await fetch(supabaseUrl + path, {
-    method, headers, body: data === undefined ? undefined : JSON.stringify(data),
-    signal: AbortSignal.timeout(12000)
-  });
-  if (!response.ok) {
-    const error = new Error('Request failed');
-    error.status = response.status;
-    throw error;
-  }
-  if (response.status === 204) return null;
-  return response.json();
-}
-
-function showSignIn(message = '') {
-  sessionToken = '';
-  workspace.hidden = true;
-  records.replaceChildren();
-  fields.replaceChildren();
-  edited = undefined;
-  if (editor.open) editor.close();
-  login.hidden = false;
-  loginStatus.textContent = message;
-}
-
-login.querySelector('button').disabled = false;
-login.addEventListener('submit', async event => {
-  event.preventDefault();
-  const button = login.querySelector('button');
-  if (button.disabled) return;
-  button.disabled = true;
-  loginStatus.textContent = 'Signing in…';
-  const {email, password} = Object.fromEntries(new FormData(login));
+const ods = 'https://ods.od.nih.gov/factsheets/';
+const sampleSupplements = [
+  {name:'Vitamin D', timing:'Morning', icon:'sun', color:'peach', category:'Vitamin', blurb:'Helps your body absorb calcium and supports bone health.', timing_notes:'Breakfast is a convenient option if it contains some fat, which helps absorption. Another meal with fat works too.', caution:'Check the amount in any multivitamin before adding more. Excess vitamin D can be harmful.', source:ods+'VitaminD-Consumer/', goals:['immune'], reason:'Vitamin D plays a role in normal immune function. Breakfast with some fat is one timing option.'},
+  {name:'Magnesium', timing:'Flexible', icon:'sparkles', color:'lilac', category:'Mineral', blurb:'Supports normal muscle and nerve function.', timing_notes:'Choose a time you can stick with. Ask a pharmacist about spacing it from your medicines.', caution:'Supplemental magnesium can cause diarrhea and can interfere with some antibiotics. Ask a clinician first if you have kidney disease.', source:ods+'Magnesium-Consumer/', goals:['muscles'], reason:'Magnesium plays a role in normal muscle and nerve function.'},
+  {name:'Melatonin', timing:'Evening', icon:'moon', color:'lilac', category:'Hormone', blurb:'Involved in the body’s sleep–wake cycle.', timing_notes:'Timing depends on the sleep issue. Ask a clinician or pharmacist about whether and when to use it.', caution:'It can cause drowsiness and interact with medicines. Evidence for long-term use and chronic insomnia is limited.', source:'https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know', goals:['sleep'], reason:'Melatonin is involved in sleep timing. Its suitability depends on the sleep issue.'},
+].map((row, index) => ({...row, sort_order: index + 1}));
+const sampleSubscribers = [
+  {first_name: 'Alex', last_name: 'Example', email: 'alex@example.test'},
+  {first_name: 'Jordan', last_name: 'Example', email: 'jordan@example.test'}
+];
+const storageKey = 'wellnest-admin-demo';
+function loadDemo() {
   try {
-    const session = await request('/auth/v1/token?grant_type=password', {
-      method: 'POST', data: {email, password}, token: ''
-    });
-    const authorized = await request('/rest/v1/rpc/is_wellnest_admin', {
-      method: 'POST', data: {}, token: session.access_token
-    });
-    if (authorized !== true) {
-      showSignIn('This account does not have Wellnest admin access.');
-      return;
-    }
-    sessionToken = session.access_token;
-    login.hidden = true;
-    workspace.hidden = false;
-    document.querySelector('#admin-title').focus();
-    switchCollection('supplements');
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(saved?.supplements) && Array.isArray(saved?.newsletter_subscribers)) return saved;
   } catch {
-    showSignIn('Could not sign in. Check your email and password and try again.');
-  } finally {
-    login.elements.password.value = '';
-    button.disabled = false;
+    // This demo can still be opened if storage is unavailable.
   }
-});
-
-document.querySelector('#admin-sign-out').addEventListener('click', () => {
-  if (busy) return;
-  const token = sessionToken;
-  showSignIn('Signed out.');
-  login.elements.email.focus();
-  request('/auth/v1/logout?scope=local', {method: 'POST', token}).catch(() => {});
-});
-
-function operationError(error, message, target = status) {
-  if (error.status === 401 || error.status === 403) {
-    showSignIn('Please sign in again to continue.');
-    login.elements.email.focus();
-  } else {
-    target.textContent = message;
-  }
+  return {supplements: sampleSupplements, newsletter_subscribers: sampleSubscribers};
 }
+let demo = loadDemo();
 
-function setBusy(value) {
-  busy = value;
-  workspace.setAttribute('aria-busy', String(value));
-  add.disabled = value;
-  switches.forEach(button => { button.disabled = value; });
-  records.querySelectorAll('button').forEach(button => { button.disabled = value; });
-}
-
-function recordPath(row) {
-  const key = categories[collection].key;
-  const query = new URLSearchParams({[key]: `eq.${row[key]}`});
-  return `/rest/v1/${collection}?${query}`;
+function saveDemo(rows) {
+  const nextDemo = {...demo, [collection]: rows};
+  localStorage.setItem(storageKey, JSON.stringify(nextDemo));
+  demo = nextDemo;
 }
 
 function renderRecords(rows) {
@@ -147,36 +76,20 @@ function renderRecords(rows) {
   }
 }
 
-async function loadRecords(message = '') {
-  if (busy || !sessionToken) return;
-  setBusy(true);
-  status.textContent = 'Loading records…';
-  let hasMore = false;
-  try {
-    const kind = categories[collection];
-    let rows;
-    do {
-      rows = await request(`/rest/v1/${collection}?select=${kind.columns}&order=${kind.key}.asc&limit=${pageSize + 1}&offset=${offset}`);
-      if (rows.length || offset === 0) break;
-      offset = Math.max(0, offset - pageSize);
-    } while (true);
-    hasMore = rows.length > pageSize;
-    renderRecords(rows.slice(0, pageSize));
-    status.textContent = message || (rows.length
-      ? `Showing ${offset + 1}–${offset + Math.min(rows.length, pageSize)}`
-      : 'No records yet.');
-  } catch (error) {
-    records.replaceChildren();
-    operationError(error, 'Could not load the records. Select the record type again to retry.');
-  } finally {
-    setBusy(false);
-    previous.disabled = offset === 0;
-    next.disabled = !hasMore;
-  }
+function loadRecords(message = '') {
+  const key = categories[collection].key;
+  const rows = [...demo[collection]].sort((a, b) => typeof a[key] === 'number'
+    ? a[key] - b[key] : a[key].localeCompare(b[key]));
+  offset = Math.min(offset, Math.max(0, Math.floor((rows.length - 1) / pageSize) * pageSize));
+  renderRecords(rows.slice(offset, offset + pageSize));
+  previous.disabled = offset === 0;
+  next.disabled = offset + pageSize >= rows.length;
+  status.textContent = message || (rows.length
+    ? `Showing ${offset + 1}–${Math.min(rows.length, offset + pageSize)}`
+    : 'No records yet.');
 }
 
 function switchCollection(name) {
-  if (busy) return;
   collection = name;
   offset = 0;
   records.replaceChildren();
@@ -186,8 +99,8 @@ function switchCollection(name) {
 }
 
 switches.forEach(button => button.addEventListener('click', () => switchCollection(button.dataset.collection)));
-previous.addEventListener('click', () => { if (!busy) { offset -= pageSize; loadRecords(); } });
-next.addEventListener('click', () => { if (!busy) { offset += pageSize; loadRecords(); } });
+previous.addEventListener('click', () => { offset -= pageSize; loadRecords(); });
+next.addEventListener('click', () => { offset += pageSize; loadRecords(); });
 add.addEventListener('click', () => openEditor());
 
 function addField(name, labelText, {type = 'text', options, required = true, maxLength, value = ''} = {}) {
@@ -206,7 +119,6 @@ function addField(name, labelText, {type = 'text', options, required = true, max
 }
 
 function openEditor(row) {
-  if (busy) return;
   edited = row;
   editorTitle.textContent = `${row ? 'Edit' : 'Add'} ${categories[collection].label}`;
   fields.replaceChildren();
@@ -238,7 +150,7 @@ function openEditor(row) {
       checkbox.type = 'checkbox';
       checkbox.name = 'goals';
       checkbox.value = value;
-      checkbox.checked = row?.goals.includes(value) ?? false;
+      checkbox.checked = row?.goals?.includes(value) ?? false;
       label.append(checkbox, title);
       goals.append(label);
     }
@@ -266,54 +178,39 @@ function formPayload() {
   return payload;
 }
 
-document.querySelector('#editor-cancel').addEventListener('click', () => { if (!busy) editor.close(); });
-editor.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
-recordForm.addEventListener('submit', async event => {
+document.querySelector('#editor-cancel').addEventListener('click', () => editor.close());
+
+recordForm.addEventListener('submit', event => {
   event.preventDefault();
-  if (busy) return;
   let data;
   try { data = formPayload(); }
   catch (error) { editorStatus.textContent = error.message; return; }
-  const button = recordForm.querySelector('[type="submit"]');
-  setBusy(true);
-  button.disabled = true;
-  editorStatus.textContent = 'Saving…';
-  let saved = false;
+  const rows = demo[collection];
+  const key = categories[collection].key;
+  const others = rows.filter(row => row !== edited);
+  if (others.some(row => row[key] === data[key] || (collection === 'supplements' && row.name === data.name))) {
+    editorStatus.textContent = 'A record already uses that email, supplement name, or display order.';
+    return;
+  }
   try {
-    const rows = await request(edited ? recordPath(edited) : `/rest/v1/${collection}`, {
-      method: edited ? 'PATCH' : 'POST', data, representation: true
-    });
-    if (rows.length !== 1) throw Error('Record did not change');
-    saved = true;
+    saveDemo([...others, data]);
     editor.close();
     add.focus();
-  } catch (error) {
-    operationError(error, error.status === 409
-      ? 'A record already uses that email, supplement name, or display order.'
-      : 'Could not save this record. Check the details and try again.', editorStatus);
-  } finally {
-    button.disabled = false;
-    setBusy(false);
-    previous.disabled = offset === 0;
+    loadRecords('Record saved in this browser.');
+  } catch {
+    editorStatus.textContent = 'This browser could not save the record.';
   }
-  if (saved) loadRecords('Record saved.');
 });
 
-async function deleteRecord(row, label) {
-  if (busy || !confirm(`Delete ${label}? This cannot be undone.`)) return;
-  setBusy(true);
-  status.textContent = 'Deleting…';
-  let deleted = false;
+function deleteRecord(row, label) {
+  if (!confirm(`Delete ${label} from this demo?`)) return;
   try {
-    const rows = await request(recordPath(row), {method: 'DELETE', representation: true});
-    if (rows.length !== 1) throw Error('Record did not change');
-    deleted = true;
+    saveDemo(demo[collection].filter(item => item !== row));
+    loadRecords('Demo record deleted.');
     add.focus();
-  } catch (error) {
-    operationError(error, 'Could not delete this record. Try again.');
-  } finally {
-    setBusy(false);
-    previous.disabled = offset === 0;
+  } catch {
+    status.textContent = 'This browser could not delete the record.';
   }
-  if (deleted) loadRecords('Record deleted.');
 }
+
+switchCollection('supplements');
