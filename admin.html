@@ -54,6 +54,14 @@
       </div>
       <p id="admin-status" role="status"></p>
       <ul class="admin-records" id="admin-records" aria-label="Records"></ul>
+      <div class="admin-table-scroll" id="subscriber-table-region" role="region" aria-label="Subscribers" tabindex="0" hidden>
+        <table class="admin-subscriber-table" aria-label="Subscriber records">
+          <thead>
+            <tr><th scope="col">First name</th><th scope="col">Last name</th><th scope="col">Email</th><th scope="col">Actions</th></tr>
+          </thead>
+          <tbody id="subscriber-rows"></tbody>
+        </table>
+      </div>
       <div class="admin-toolbar" id="admin-pagination" aria-label="Pagination">
         <button type="button" class="secondary" id="admin-previous">Previous</button>
         <button type="button" class="secondary" id="admin-next">Next</button>

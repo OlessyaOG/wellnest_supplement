@@ -33,10 +33,17 @@
 .admin-toolbar { justify-content: space-between; margin-block: 12px; }
 .admin-switcher .filter { min-height: 44px; }
 .admin-records { display: grid; gap: 8px; margin: 12px 0; padding: 0; list-style: none; }
+.admin-records[hidden] { display: none; }
 .admin-records li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 10px 14px; }
 .admin-records p { color: var(--muted); overflow-wrap: anywhere; }
 .admin-records h3 { overflow-wrap: anywhere; }
 .admin-row-actions button { min-height: 44px; }
+.admin-table-scroll { overflow-x: auto; margin-block: 12px; }
+.admin-subscriber-table { width: 100%; border-collapse: collapse; text-align: start; }
+.admin-subscriber-table :is(th, td) { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: start; }
+.admin-subscriber-table th { background: var(--raised); }
+.admin-subscriber-table td { overflow-wrap: anywhere; }
+.admin-subscriber-table .admin-row-actions { gap: 0 12px; }
 .admin-delete { color: var(--warning-ink); }
 .admin-fields label { display: grid; gap: 4px; margin-block: 12px; font-weight: 650; }
 .admin-fields label :is(input, select, textarea) { font-weight: 400; }

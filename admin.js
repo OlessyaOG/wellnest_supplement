@@ -5,6 +5,8 @@ const categories = {
 };
 const goalOptions = [['energy','More energy'], ['muscles','Build muscle'], ['sleep','Better sleep'], ['immune','Immune support']];
 const records = document.querySelector('#admin-records');
+const subscriberTable = document.querySelector('#subscriber-table-region');
+const subscriberRows = document.querySelector('#subscriber-rows');
 const status = document.querySelector('#admin-status');
 const editor = document.querySelector('#admin-editor');
 const recordForm = document.querySelector('#admin-record-form');
@@ -43,12 +45,15 @@ function expandDemoSupplements(saved) {
   return [...saved.supplements, ...additions.map((row, index) => ({...row, sort_order: lastOrder + index + 1}))];
 }
 
-const sampleSubscribers = Array.from({length: 7}, (_, index) => ({
-  first_name: 'Olessya',
-  last_name: `Test ${index + 1}`,
+const sampleSubscribers = [
+  ['Maya', 'Reed'], ['Daniel', 'Brooks'], ['Sofia', 'Patel'],
+  ['Lucas', 'Bennett'], ['Nina', 'Alvarez'], ['Ethan', 'Chen'], ['Amara', 'Wilson']
+].map(([first_name, last_name], index) => ({
+  first_name,
+  last_name,
   email: `olessya+test+${index + 1}@example.test`
 }));
-const subscriberSeedVersion = 2;
+const subscriberSeedVersion = 3;
 const storageKey = 'wellnest-admin-demo';
 function loadDemo() {
   try {
@@ -57,6 +62,18 @@ function loadDemo() {
       saved.supplements = expandDemoSupplements(saved);
       saved.supplementSeedVersion = supplementSeedVersion;
       if (saved.subscriberSeedVersion === subscriberSeedVersion) return saved;
+
+      if (saved.subscriberSeedVersion === 2) {
+        const renamedSamples = new Map(sampleSubscribers.map((row, index) => [
+          row.email, {row, oldLastName: `Test ${index + 1}`}
+        ]));
+        saved.newsletter_subscribers = saved.newsletter_subscribers.map(row => {
+          const sample = renamedSamples.get(row.email);
+          return sample && row.first_name === 'Olessya' && row.last_name === sample.oldLastName ? sample.row : row;
+        });
+        saved.subscriberSeedVersion = subscriberSeedVersion;
+        return saved;
+      }
 
       const subscribers = saved.newsletter_subscribers.filter(row =>
         !(row.last_name === 'Example' && (
@@ -84,31 +101,42 @@ function saveDemo(rows) {
   demo = nextDemo;
 }
 
+function recordActions(row, label) {
+  const actions = document.createElement('div');
+  actions.className = 'admin-row-actions';
+  for (const [name, handler] of [['Edit', () => openEditor(row)], ['Delete', () => deleteRecord(row, label)]]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = name === 'Delete' ? 'text-button admin-delete' : 'text-button';
+    button.textContent = name;
+    button.setAttribute('aria-label', `${name} ${label}`);
+    button.addEventListener('click', handler);
+    actions.append(button);
+  }
+  return actions;
+}
+
 function renderRecords(rows) {
+  const supplements = collection === 'supplements';
+  records.hidden = !supplements;
+  subscriberTable.hidden = supplements || !rows.length;
   records.replaceChildren();
+  subscriberRows.replaceChildren();
   for (const row of rows) {
+    if (!supplements) {
+      const item = subscriberRows.insertRow();
+      for (const value of [row.first_name, row.last_name, row.email]) item.insertCell().textContent = value;
+      item.insertCell().append(recordActions(row, row.email));
+      continue;
+    }
     const item = document.createElement('li');
     const info = document.createElement('div');
     const title = document.createElement('h3');
     const caption = document.createElement('p');
-    const actions = document.createElement('div');
-    const label = collection === 'supplements' ? row.name : row.email;
-    title.textContent = label;
-    caption.textContent = collection === 'supplements'
-      ? `${row.category} · ${row.timing} · Order ${row.sort_order}`
-      : [row.first_name, row.last_name].filter(Boolean).join(' ');
+    title.textContent = row.name;
+    caption.textContent = `${row.category} · ${row.timing} · Order ${row.sort_order}`;
     info.append(title, caption);
-    actions.className = 'admin-row-actions';
-    for (const [name, handler] of [['Edit', () => openEditor(row)], ['Delete', () => deleteRecord(row, label)]]) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = name === 'Delete' ? 'text-button admin-delete' : 'text-button';
-      button.textContent = name;
-      button.setAttribute('aria-label', `${name} ${label}`);
-      button.addEventListener('click', handler);
-      actions.append(button);
-    }
-    item.append(info, actions);
+    item.append(info, recordActions(row, row.name));
     records.append(item);
   }
 }
