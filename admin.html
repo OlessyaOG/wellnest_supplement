@@ -35,6 +35,23 @@
         </div>
         <button type="button" class="primary" id="admin-add">Add supplement</button>
       </div>
+      <div class="admin-filters" role="group" aria-label="Filter records">
+        <label for="admin-search"><span id="admin-search-label">Search supplements</span>
+          <input id="admin-search" type="search" autocomplete="off" placeholder="Search by supplement name">
+        </label>
+        <label for="admin-category" data-supplement-filter>Category
+          <select id="admin-category"><option value="">All categories</option></select>
+        </label>
+        <label for="admin-timing" data-supplement-filter>Timing
+          <select id="admin-timing">
+            <option value="">Any time</option>
+            <option>Morning</option>
+            <option>Evening</option>
+            <option>Flexible</option>
+          </select>
+        </label>
+        <button type="button" class="secondary" id="admin-clear-filters" disabled>Clear filters</button>
+      </div>
       <p id="admin-status" role="status"></p>
       <ul class="admin-records" id="admin-records" aria-label="Records"></ul>
       <div class="admin-toolbar" id="admin-pagination" aria-label="Pagination">

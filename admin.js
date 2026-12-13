@@ -15,6 +15,10 @@ const add = document.querySelector('#admin-add');
 const previous = document.querySelector('#admin-previous');
 const next = document.querySelector('#admin-next');
 const switches = document.querySelectorAll('[data-collection]');
+const recordSearch = document.querySelector('#admin-search');
+const categoryFilter = document.querySelector('#admin-category');
+const timingFilter = document.querySelector('#admin-timing');
+const clearFilters = document.querySelector('#admin-clear-filters');
 let collection = 'supplements';
 let offset = 0;
 let edited;
@@ -110,21 +114,56 @@ function renderRecords(rows) {
 }
 
 function loadRecords(message = '') {
+  const supplements = collection === 'supplements';
+  const allRows = demo[collection];
+  if (supplements) {
+    const selected = categoryFilter.value;
+    const options = new Map(allRows.map(row => [row.category.toLowerCase(), row.category]));
+    if (selected && !options.has(selected)) {
+      options.set(selected, categoryFilter.selectedOptions[0].text);
+    }
+    categoryFilter.replaceChildren(new Option('All categories', ''), ...[...options]
+      .sort(([, first], [, second]) => first.localeCompare(second))
+      .map(([value, label]) => new Option(label, value)));
+    categoryFilter.value = selected;
+  }
+  const query = recordSearch.value.trim().toLowerCase();
+  const terms = query ? query.split(/\s+/) : [];
+  const category = supplements ? categoryFilter.value : '';
+  const timing = supplements ? timingFilter.value : '';
+  const filtered = Boolean(query || category || timing);
   const key = categories[collection].key;
-  const rows = [...demo[collection]].sort((a, b) => typeof a[key] === 'number'
-    ? a[key] - b[key] : a[key].localeCompare(b[key]));
+  const rows = allRows.filter(row => {
+    const searchable = (supplements ? row.name : [row.first_name, row.last_name, row.email].join(' ')).toLowerCase();
+    return terms.every(term => searchable.includes(term))
+      && (!category || row.category.toLowerCase() === category)
+      && (!timing || row.timing === timing);
+  }).sort((a, b) => typeof a[key] === 'number' ? a[key] - b[key] : a[key].localeCompare(b[key]));
   offset = Math.min(offset, Math.max(0, Math.floor((rows.length - 1) / pageSize) * pageSize));
   renderRecords(rows.slice(offset, offset + pageSize));
+  clearFilters.disabled = !filtered;
   previous.disabled = offset === 0;
   next.disabled = offset + pageSize >= rows.length;
-  status.textContent = message || (rows.length
-    ? `Showing ${offset + 1}–${Math.min(rows.length, offset + pageSize)}`
-    : 'No records yet.');
+  const count = rows.length
+    ? `Showing ${offset + 1}–${Math.min(rows.length, offset + pageSize)} of ${rows.length}`
+    : (filtered ? 'No records match these filters.' : 'No records yet.');
+  status.textContent = [message, count].filter(Boolean).join(' ');
+}
+
+function resetFilters() {
+  recordSearch.value = '';
+  categoryFilter.value = '';
+  timingFilter.value = '';
 }
 
 function switchCollection(name) {
   collection = name;
   offset = 0;
+  resetFilters();
+  const supplements = name === 'supplements';
+  document.querySelector('#admin-search-label').textContent = supplements ? 'Search supplements' : 'Search subscribers';
+  recordSearch.placeholder = supplements ? 'Search by supplement name' : 'Search by name or email';
+  document.querySelectorAll('[data-supplement-filter]').forEach(filter => { filter.hidden = !supplements; });
   records.replaceChildren();
   switches.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.collection === name)));
   add.textContent = `Add ${categories[name].label}`;
@@ -132,6 +171,19 @@ function switchCollection(name) {
 }
 
 switches.forEach(button => button.addEventListener('click', () => switchCollection(button.dataset.collection)));
+recordSearch.addEventListener('input', refreshFilters);
+categoryFilter.addEventListener('change', refreshFilters);
+timingFilter.addEventListener('change', refreshFilters);
+clearFilters.addEventListener('click', () => {
+  resetFilters();
+  refreshFilters();
+  recordSearch.focus();
+});
+
+function refreshFilters() {
+  offset = 0;
+  loadRecords();
+}
 previous.addEventListener('click', () => { offset -= pageSize; loadRecords(); });
 next.addEventListener('click', () => { offset += pageSize; loadRecords(); });
 add.addEventListener('click', () => openEditor());
