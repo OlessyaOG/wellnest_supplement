@@ -108,6 +108,8 @@ svg { display: block; width: 1.1em; height: 1.1em; fill: none; stroke: currentCo
 .nav, .library-heading, .filters, .card-top, .card-bottom, .dialog-top, .dialog-actions { justify-content: space-between; }
 .nav { position: relative; min-height: 74px; gap: 12px; }
 .nav-actions { margin-inline-start: auto; gap: 24px; font-size: .9rem; font-weight: 600; }
+.nav-utilities { display: flex; align-items: center; gap: 8px; }
+.nav-utilities .nav-account, .nav-utilities .account-menu { margin-inline-start: 5px; }
 .nav-toggle { display: none; }
 .favorite-status:not(:empty) { margin-block: 6px 12px; }
 .favorite-toggle {
@@ -180,7 +182,7 @@ svg { display: block; width: 1.1em; height: 1.1em; fill: none; stroke: currentCo
 .theme-toggle[aria-pressed="true"] { background: var(--selected); border-color: var(--selected-border); color: var(--amber); }
 .theme-toggle:not([hidden]):hover, .theme-toggle:not([hidden]):focus-visible,
 .site-search-toggle:hover, .site-search-toggle:focus-visible { background: var(--hover); }
-.site-search-toggle + .theme-toggle:not([hidden]) { margin-inline-start: -5px; }
+.nav-utilities :is(.theme-toggle, .site-search-toggle) { border-radius: 12px; }
 
 .nav-goals { position: relative; }
 .nav-goals summary {
@@ -600,6 +602,8 @@ button, .primary, .secondary, .option, .nav-goals summary, .faq summary {
 }
 
 @media (max-width: 720px) {
+  .nav-utilities { gap: 6px; }
+  .nav-utilities .nav-account, .nav-utilities .account-menu { margin-inline-start: 0; }
   .nav:has(.nav-toggle) { column-gap: 8px; }
   .account-menu summary span { max-width: clamp(4.5rem, 22vw, 8rem); }
   .nav-quiz-desktop { display: none; }

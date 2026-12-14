@@ -36,15 +36,12 @@ const navToggle = document.querySelector('.nav-toggle');
 const mobileNavigation = matchMedia('(max-width: 720px)');
 
 function placeHeaderUtilities(navigation) {
-  const links = navigation.querySelector('.nav-actions');
+  const utilities = navigation.querySelector('.nav-utilities');
   const theme = navigation.querySelector('.theme-toggle');
-  const search = navigation.querySelector('.site-search-toggle');
   if (mobileNavigation.matches) {
-    links.append(theme);
-    if (search) links.after(search);
+    navigation.querySelector('.nav-actions').append(theme);
   } else {
-    if (search) navToggle.before(search);
-    navToggle.before(theme);
+    utilities.prepend(theme);
   }
 }
 
@@ -170,8 +167,7 @@ function initializeSiteSearch(navigation) {
   button.setAttribute('aria-label', 'Search Wellnest');
   button.setAttribute('aria-haspopup', 'dialog');
   button.innerHTML = icon('search');
-  navigation.querySelector('.nav-actions').after(button);
-  placeHeaderUtilities(navigation);
+  navigation.querySelector('.nav-account').before(button);
 
   const popup = document.createElement('dialog');
   popup.className = 'site-search-dialog';
