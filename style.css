@@ -442,6 +442,8 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 dialog { width: min(540px, calc(100% - 28px)); max-height: calc(100% - 32px); padding: clamp(16px, 4vw, 30px); color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
 dialog::backdrop { background: #29243791; }
 .site-search-dialog .search { width: 100%; }
+.site-search-dialog .search:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.site-search-dialog .search input:focus-visible { outline: none; }
 .site-search-status { color: var(--muted); margin-block: 12px 6px; }
 .site-search-results { list-style: none; margin: 0; padding: 0; }
 .site-search-results a {
