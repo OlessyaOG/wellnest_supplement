@@ -377,6 +377,16 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 }
 .newsletter input, .newsletter .primary { min-height: 44px; }
 .newsletter form p { font-size: .85rem; }
+#newsletter-note {
+  padding: 12px 14px;
+  border: 1px solid var(--selected-border);
+  border-radius: 10px;
+  background: var(--selected);
+  color: var(--text);
+  font-size: .95rem;
+}
+#newsletter-note strong { display: block; margin-block-end: 3px; }
+#newsletter-note a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .newsletter .newsletter-status { margin: 0; }
 .newsletter-notice:has(.newsletter-status:not(:empty)) {
   display: flex;
