@@ -1,4 +1,4 @@
-import {accountFirstName, accountSession, checkAdmin, projectUrl, publishableKey, readActivity, writeActivity} from './session.js';
+import {accountFirstName, accountSession, checkAdmin, projectUrl, publishableKey, readActivity} from './session.js';
 import {mountAccountMenu} from './account-menu.js';
 import {initializeAvatar} from './profile-avatar.js';
 import {profileUrl, renderProfileLinks} from './profile-links.js';
@@ -7,9 +7,14 @@ const status = document.querySelector('#account-status');
 const workspace = document.querySelector('#admin-workspace');
 const signIn = document.querySelector('#google-sign-in');
 const profile = document.querySelector('#profile-settings');
+const activity = document.querySelector('#account-activity');
 const form = document.querySelector('#profile-form');
 
 async function initializeAccount() {
+  if (profile && ['#saved-title', '#saved-quiz-title'].includes(location.hash)) {
+    location.replace('my-supplements.html' + location.hash);
+    return;
+  }
   const params = new URLSearchParams(location.search);
   const callbackError = params.has('error');
   const quizRequested = params.get('next') === 'quiz';
@@ -19,6 +24,7 @@ async function initializeAccount() {
     status.textContent = workspace ? 'Sign in with your administrator account to continue.'
       : callbackError ? 'Google sign-in could not be completed. Please try again.'
       : quizRequested ? 'Sign in with Google to take the quiz. Your first sign-in creates an account.'
+      : activity ? 'Sign in with Google to open your saved supplements.'
       : 'Sign in with Google to open your Wellnest profile.';
     if (!signIn) return;
     signIn.hidden = false;
@@ -35,6 +41,7 @@ async function initializeAccount() {
           return;
         }
         if (quizRequested) sessionStorage.setItem('wellnest-quiz-after-login', 'yes');
+        if (activity) sessionStorage.setItem('wellnest-supplements-after-login', 'yes');
         const {error} = await client.auth.signInWithOAuth({
           provider: 'google',
           options: {redirectTo: new URL('profile.html', location.href).href}
@@ -53,6 +60,11 @@ async function initializeAccount() {
     location.replace('Wellnest.html?quiz=1');
     return;
   }
+  if (profile && sessionStorage.getItem('wellnest-supplements-after-login') === 'yes') {
+    sessionStorage.removeItem('wellnest-supplements-after-login');
+    location.replace('my-supplements.html');
+    return;
+  }
 
   client.auth.onAuthStateChange(event => {
     if (event === 'SIGNED_OUT') location.replace('profile.html');
@@ -60,6 +72,15 @@ async function initializeAccount() {
   const adminAccess = checkAdmin(client);
   const setMenuName = mountAccountMenu(client, user, {adminAccess});
   if (profile) initializeProfile(client, user, setMenuName);
+  if (activity) {
+    const {initializeActivity} = await import('./my-supplements.js');
+    initializeActivity(user);
+    activity.hidden = false;
+    status.textContent = '';
+    if (['#saved-title', '#saved-quiz-title'].includes(location.hash)) {
+      document.getElementById(location.hash.slice(1)).scrollIntoView();
+    }
+  }
 
   const {isAdmin, error} = await adminAccess;
   if (workspace) {
@@ -79,81 +100,6 @@ async function initializeAccount() {
   }
 }
 
-function initializeActivity(user) {
-  const section = document.querySelector('#account-activity');
-  const supplements = section.querySelector('#saved-supplements');
-  const quiz = section.querySelector('#saved-quiz');
-  const feedback = section.querySelector('[role="status"]');
-  const copy = section.querySelector('#copy-recommendations');
-
-  copy.addEventListener('click', async () => {
-    const result = readActivity(user).quiz;
-    if (!result?.supplements.length) return;
-    const links = result.supplements.map(name => {
-      const url = new URL('library.html', location.href);
-      url.searchParams.set('q', name);
-      return name + ' — ' + url.href;
-    });
-    try {
-      await navigator.clipboard.writeText(['My Wellnest quiz matches', 'Goal: ' + result.goal, ...links].join('\n'));
-      feedback.textContent = 'Recommendations copied. Paste them wherever you want to share them.';
-    } catch {
-      feedback.textContent = 'Could not copy recommendations. You can still open and share each library link.';
-    }
-  });
-
-  function supplementLink(name) {
-    const link = document.createElement('a');
-    link.href = `library.html?q=${encodeURIComponent(name)}`;
-    link.textContent = name;
-    return link;
-  }
-
-  function render() {
-    const activity = readActivity(user);
-    supplements.replaceChildren();
-    for (const name of activity.supplements) {
-      const item = document.createElement('li');
-      const remove = document.createElement('button');
-      remove.type = 'button';
-      remove.className = 'text-button';
-      remove.textContent = 'Remove';
-      remove.setAttribute('aria-label', `Remove ${name}`);
-      remove.addEventListener('click', () => {
-        try {
-          writeActivity(user, {supplements: readActivity(user).supplements.filter(value => value !== name)});
-          render();
-          section.querySelector('#saved-title').focus();
-          feedback.textContent = `${name} removed.`;
-        } catch {
-          feedback.textContent = 'This browser could not remove the supplement.';
-        }
-      });
-      item.append(supplementLink(name), remove);
-      supplements.append(item);
-    }
-    section.querySelector('#saved-empty').hidden = activity.supplements.length > 0;
-
-    copy.hidden = !activity.quiz?.supplements.length;
-    quiz.replaceChildren();
-    const summary = document.createElement('p');
-    summary.textContent = activity.quiz ? `Goal: ${activity.quiz.goal}` : 'No quiz results saved yet.';
-    quiz.append(summary);
-    if (activity.quiz) {
-      const list = document.createElement('ul');
-      for (const name of activity.quiz.supplements) {
-        const item = document.createElement('li');
-        item.append(supplementLink(name));
-        list.append(item);
-      }
-      if (list.children.length) quiz.append(list);
-      else quiz.append('No supplement matches were returned for this result.');
-    }
-  }
-
-  render();
-}
-
 function initializeProfile(client, user, setMenuName) {
   const metadata = user.user_metadata ?? {};
   const fields = form.elements;
@@ -164,14 +110,10 @@ function initializeProfile(client, user, setMenuName) {
   profile.hidden = false;
   status.textContent = '';
   initializeAvatar(client, user);
-  initializeActivity(user);
   initializeProfileForm(client, user, setMenuName).catch(() => {
     document.querySelector('#profile-save-status').textContent = 'Could not load profile settings. Reload to try again.';
   });
 
-  if (['#saved-title', '#saved-quiz-title'].includes(location.hash)) {
-    document.getElementById(location.hash.slice(1)).scrollIntoView();
-  }
 }
 
 async function initializeProfileForm(client, user, setMenuName) {

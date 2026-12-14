@@ -27,7 +27,10 @@
     <button type="button" class="primary" id="google-sign-in" hidden>Sign in with Google</button>
     <div class="profile-layout" id="profile-settings" hidden>
       <section class="account-card" aria-labelledby="profile-title">
-        <h2 id="profile-title">Profile settings</h2>
+        <div class="profile-settings-heading">
+          <h2 id="profile-title">Profile settings</h2>
+          <a class="source" href="my-supplements.html">My supplements →</a>
+        </div>
         <div class="profile-identity">
           <div class="profile-photo">
             <img id="profile-avatar" alt="Profile photo" referrerpolicy="no-referrer" hidden>
@@ -78,20 +81,6 @@
           </div>
           <p id="profile-save-status" role="status"></p>
         </form>
-      </section>
-      <section class="account-card" id="account-activity" aria-labelledby="activity-title">
-        <h2 id="activity-title">Your supplement activity</h2>
-        <p class="profile-help">Favorites and quiz results are saved in this browser for your account.</p>
-        <h3 id="saved-title" tabindex="-1">Favorite supplements</h3>
-        <ul id="saved-supplements"></ul>
-        <p id="saved-empty">No favorites yet. <a href="library.html">Browse the library</a> and save a supplement to add it here.</p>
-        <h3 id="saved-quiz-title">Saved recommendations</h3>
-        <div id="saved-quiz"></div>
-        <div class="profile-actions">
-          <a class="secondary" href="Wellnest.html?quiz=1">Take the quiz</a>
-          <button class="secondary" type="button" id="copy-recommendations" hidden>Copy recommendations</button>
-        </div>
-        <p role="status"></p>
       </section>
     </div>
   </main>

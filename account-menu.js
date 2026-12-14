@@ -8,8 +8,7 @@ export function mountAccountMenu(client, user, {accountLink, adminAccess} = {}) 
     <summary><span></span><i aria-hidden="true"></i></summary>
     <div class="account-menu-panel">
       <a href="profile.html">My profile</a>
-      <a href="profile.html#saved-title">Favorite supplements</a>
-      <a href="profile.html#saved-quiz-title">Recommendations</a>
+      <a href="my-supplements.html">My supplements</a>
       <a href="admin.html" data-admin-link hidden>Admin Access</a>
       <button type="button">Sign out</button>
       <p role="status"></p>
@@ -17,8 +16,8 @@ export function mountAccountMenu(client, user, {accountLink, adminAccess} = {}) 
   const summary = menu.querySelector('summary');
   const setName = name => { summary.querySelector('span').textContent = accountGreeting(name); };
   setName(accountFirstName(user));
-  nav.querySelector('.theme-toggle').before(menu);
-  accountLink?.remove();
+  if (accountLink) accountLink.replaceWith(menu);
+  else nav.querySelector('.theme-toggle').before(menu);
   const role = adminAccess ?? checkAdmin(client);
   role.then(({isAdmin}) => { menu.querySelector('[data-admin-link]').hidden = !isAdmin; }).catch(() => {});
 

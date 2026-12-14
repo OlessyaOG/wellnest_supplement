@@ -47,12 +47,24 @@ if (navToggle) {
 
   navToggle.hidden = false;
   navToggle.addEventListener('click', () => setMenuOpen(navToggle.getAttribute('aria-expanded') === 'false'));
-  mobile.addEventListener('change', () => setMenuOpen(false));
+  const themeToggle = navigation.querySelector('.theme-toggle');
+  const themeLabel = document.createElement('span');
+  themeLabel.textContent = 'Dark mode';
+  themeToggle.append(themeLabel);
+  function placeThemeToggle() {
+    if (mobile.matches) navigation.querySelector('.nav-actions').append(themeToggle);
+    else navigation.querySelector('.nav-account, .account-menu').before(themeToggle);
+  }
+  placeThemeToggle();
+  mobile.addEventListener('change', () => {
+    setMenuOpen(false);
+    placeThemeToggle();
+  });
   document.addEventListener('click', event => {
     if (event.target.closest('dialog')) return;
     if (!navigation.contains(event.target)) setMenuOpen(false);
     else if (!goalMenu.contains(event.target)) goalMenu.open = false;
-    if (mobile.matches && event.target.closest('.nav-actions a')) setMenuOpen(false);
+    if (mobile.matches && event.target.closest('.nav-actions a, .nav-quiz-mobile')) setMenuOpen(false);
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
@@ -148,7 +160,7 @@ function initializeSiteSearch(navigation) {
   button.setAttribute('aria-label', 'Search Wellnest');
   button.setAttribute('aria-haspopup', 'dialog');
   button.innerHTML = icon('search');
-  navigation.querySelector('.theme-toggle').before(button);
+  navigation.querySelector('.nav-actions').after(button);
 
   const popup = document.createElement('dialog');
   popup.className = 'site-search-dialog';
@@ -324,7 +336,7 @@ function showDialog(label, title, body) {
   dialog.querySelector('h2').focus();
 }
 
-const accountLink = document.querySelector('.nav-actions a[href="profile.html"]');
+const accountLink = document.querySelector('.nav-account');
 const signedInAccount = accountLink && import('./session.js').then(async session => {
   const {client, user} = await session.accountSession;
   if (!user) return null;
@@ -444,7 +456,11 @@ function showResults() {
   if (needsReview !== 'yes') {
     const goalLabel = questions[0].options.find(([value]) => value === goal)?.[1] ?? '';
     bindActivitySave('Quiz result', ({user, writeActivity}) => {
-      writeActivity(user, {quiz: {goal: goalLabel, supplements: matches.map(entry => entry.name)}});
+      writeActivity(user, {quiz: {
+        goal: goalLabel,
+        supplements: matches.map(entry => entry.name),
+        details: matches.map(({name, timing, reason, blurb}) => ({name, timing, reason, blurb}))
+      }});
     });
   }
 }

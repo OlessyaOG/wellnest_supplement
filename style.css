@@ -109,6 +109,11 @@ svg { display: block; width: 1.1em; height: 1.1em; fill: none; stroke: currentCo
 .nav { position: relative; min-height: 74px; gap: 12px; }
 .nav-actions { margin-inline-start: auto; gap: 24px; font-size: .9rem; font-weight: 600; }
 .nav-toggle { display: none; }
+.nav-account { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; font-weight: 650; }
+.nav-account:hover { text-decoration: underline; text-underline-offset: 4px; }
+.nav-quiz-mobile { display: none; }
+.nav-quiz-desktop { min-height: 44px; white-space: nowrap; }
+.theme-toggle span { display: none; }
 .account-menu { position: relative; font-size: .875rem; font-weight: 650; }
 .nav > .brand + .account-menu { margin-inline-start: auto; }
 .account-menu summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; }
@@ -578,8 +583,10 @@ button, .primary, .secondary, .option, .nav-goals summary, .faq summary {
 }
 
 @media (max-width: 720px) {
-  .nav:has(.account-menu) { column-gap: 6px; }
+  .nav:has(.nav-toggle) { column-gap: 8px; }
   .account-menu summary span { max-width: clamp(4.5rem, 22vw, 8rem); }
+  .nav-quiz-desktop { display: none; }
+  .nav-quiz-mobile { display: inline-flex; align-items: center; gap: 4px; }
   .newsletter { grid-template-columns: 1fr; }
   .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav { min-height: 58px; flex-wrap: wrap; }
@@ -614,6 +621,8 @@ button, .primary, .secondary, .option, .nav-goals summary, .faq summary {
   .nav-actions > a, .nav-goals summary { display: flex; align-items: center; min-height: 44px; padding-inline: 10px; }
   .nav-goal-links { position: static; width: auto; margin-bottom: 5px; background: var(--raised); box-shadow: none; }
   .nav-actions .nav-quiz { justify-self: start; min-height: 44px; margin-top: 5px; }
+  .nav-actions .theme-toggle:not([hidden]) { display: inline-flex; gap: 8px; width: auto; padding-inline: 12px; justify-self: start; border-radius: 999px; }
+  .nav-actions .theme-toggle span { display: inline; }
   .vitamin-guide-grid {
     grid-template-columns: none;
     grid-auto-flow: column;

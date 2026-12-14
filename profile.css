@@ -1,8 +1,8 @@
 .profile-main { max-width: 1120px; }
 .profile-main > h1 { margin-bottom: 18px; }
 .profile-main > [role="status"]:not(:empty) { margin-bottom: 12px; }
-.profile-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; align-items: start; }
-.profile-layout .account-card { max-width: none; margin: 0; }
+#profile-settings .account-card { max-width: 720px; margin: 0; }
+.profile-settings-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
 .profile-main h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 12px; }
 .profile-identity, .profile-actions, .profile-socials { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
 .profile-identity { margin: 12px 0 16px; overflow-wrap: anywhere; }
@@ -34,16 +34,21 @@
 .profile-socials a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: underline; }
 .profile-main p[role="status"]:not(:empty) { margin-top: 8px; }
 .profile-main :is(#saved-title, #saved-quiz-title) { scroll-margin-top: 90px; }
-#account-activity :is(ul, p) { margin-block: 6px; }
-#account-activity li a, #saved-empty a { text-decoration: underline; }
+.supplement-collection { margin-block: 20px 28px; }
+.stack-summary.account-card { max-width: none; background: var(--raised); }
+.stack-summary h2 { margin-bottom: 6px; }
+#saved-quiz h3 { margin: 16px 0 8px; color: var(--olive); }
+.saved-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; padding: 0; list-style: none; }
+.saved-card { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.saved-card :is(h3, h4) { font-size: 1.05rem; }
+#saved-quiz .saved-card h4 { margin: 0; }
+.saved-card p { margin: 6px 0; color: var(--muted); }
+.saved-card a, #saved-empty a { text-decoration: underline; }
 .public-profile-card { max-width: 680px; margin: 0 auto; overflow-wrap: anywhere; }
 .public-profile-card h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
 .public-profile-card h2 { margin-top: 20px; }
 .public-profile-card ul a { text-decoration: underline; }
 .public-profile-card #public-bio { white-space: pre-wrap; margin-block: 12px; }
-@media (max-width: 740px) {
-  .profile-layout { grid-template-columns: 1fr; }
-}
 @media (max-width: 440px) {
   .profile-fields-row { grid-template-columns: 1fr; }
 }
