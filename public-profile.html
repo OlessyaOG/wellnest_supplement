@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Wellnest profile</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/admin.css">
+  <link rel="stylesheet" href="/profile.css">
+  <script type="module" src="/public-profile.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Main navigation">
+      <a class="brand" href="/">Wellnest</a>
+      <a href="/profile.html">My account</a>
+    </nav>
+  </header>
+  <main class="shell admin-main profile-main" id="main-content" tabindex="-1">
+    <p id="public-profile-status" role="status">Loading profile…</p>
+    <article class="account-card public-profile-card" id="public-profile" hidden>
+      <header class="profile-identity">
+        <div class="profile-photo">
+          <img id="public-avatar" alt="Profile photo" referrerpolicy="no-referrer" hidden>
+          <span id="public-avatar-fallback" aria-hidden="true">✦</span>
+        </div>
+        <div><h1 id="public-name"></h1><p id="public-username"></p></div>
+      </header>
+      <p id="public-bio" hidden></p>
+      <div class="profile-socials" id="public-socials" aria-label="Profile links" hidden></div>
+      <section id="public-favorite-section" hidden>
+        <h2>Favorite supplements</h2>
+        <ul id="public-favorites"></ul>
+      </section>
+      <section id="public-quiz-section" hidden>
+        <h2>Saved recommendations</h2>
+        <p id="public-quiz-goal"></p>
+        <ul id="public-quiz-matches"></ul>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

@@ -109,9 +109,40 @@ svg { display: block; width: 1.1em; height: 1.1em; fill: none; stroke: currentCo
 .nav { position: relative; min-height: 74px; gap: 12px; }
 .nav-actions { margin-inline-start: auto; gap: 24px; font-size: .9rem; font-weight: 600; }
 .nav-toggle { display: none; }
-.account-session-label:not([hidden]) { margin-inline-start: auto; font-size: .875rem; font-weight: 650; }
-.account-greeting { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mobile-account-status { display: none; }
+.account-menu { position: relative; font-size: .875rem; font-weight: 650; }
+.nav > .brand + .account-menu { margin-inline-start: auto; }
+.account-menu summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; }
+.account-menu summary::-webkit-details-marker { display: none; }
+.account-menu summary:focus-visible { outline: 3px solid var(--focus); border-radius: 6px; }
+.account-menu summary span { max-width: 8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-menu summary i { width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.account-menu[open] summary i { transform: rotate(225deg); }
+.account-menu-panel {
+  position: absolute;
+  inset: 100% 0 auto auto;
+  z-index: 2;
+  width: min(220px, calc(100vw - 28px));
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px #232a1c24;
+}
+.account-menu-panel :is(a, button):not([hidden]) {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+}
+.account-menu-panel :is(a, button):hover { background: var(--hover); }
+.account-menu-panel [role="status"]:not(:empty) { padding: 8px 10px; }
 .theme-toggle:not([hidden]), .site-search-toggle {
   display: grid;
   place-items: center;
@@ -547,8 +578,8 @@ button, .primary, .secondary, .option, .nav-goals summary, .faq summary {
 }
 
 @media (max-width: 720px) {
-  .nav:has(.mobile-account-status) { column-gap: 6px; }
-  .mobile-account-status { display: block; max-width: clamp(4.5rem, 24vw, 9rem); line-height: 44px; font-size: .8rem; font-weight: 650; }
+  .nav:has(.account-menu) { column-gap: 6px; }
+  .account-menu summary span { max-width: clamp(4.5rem, 22vw, 8rem); }
   .newsletter { grid-template-columns: 1fr; }
   .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav { min-height: 58px; flex-wrap: wrap; }

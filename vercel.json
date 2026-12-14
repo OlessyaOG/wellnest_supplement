@@ -9,6 +9,8 @@
       "src": "^/$",
       "dest": "/Wellnest.html"
     },
+    { "src": "^/account$", "dest": "/profile.html" },
+    { "src": "^/u/[A-Za-z0-9_]{3,24}/?$", "dest": "/public-profile.html" },
     { "handle": "filesystem" },
     {
       "src": "^/.*$",

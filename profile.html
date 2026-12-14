@@ -8,6 +8,7 @@
   <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="profile.css">
   <script type="module" src="account.js"></script>
 </head>
 <body>
@@ -15,45 +16,84 @@
   <header class="site-header">
     <nav class="shell nav" aria-label="Main navigation">
       <a class="brand" href="Wellnest.html">Wellnest</a>
-      <span class="account-session-label account-greeting" id="profile-session" hidden></span>
       <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.7 13.7a7.7 7.7 0 0 1-7.4-9.9A8.8 8.8 0 1 0 21 13a7.6 7.6 0 0 1-3.3.7Z"/><path d="M16 11V6.5m0 1.2c-2.8 0-4.1-1.5-4.1-3.6 2.5 0 4.1 1.2 4.1 3.6Zm0 1.2c2.8 0 4.1-1.5 4.1-3.6-2.5 0-4.1 1.2-4.1 3.6Z"/></svg>
       </button>
     </nav>
   </header>
-  <main class="shell admin-main" id="main-content" tabindex="-1">
-    <h1>Your account</h1>
-    <div class="account-card">
-      <p id="account-status" role="status">Checking your sign-in…</p>
-      <button type="button" class="primary" id="google-sign-in" hidden>Sign in with Google</button>
-      <section id="profile-settings" hidden aria-labelledby="profile-title">
+  <main class="shell admin-main profile-main" id="main-content" tabindex="-1">
+    <h1>Your profile</h1>
+    <p id="account-status" role="status">Checking your sign-in…</p>
+    <button type="button" class="primary" id="google-sign-in" hidden>Sign in with Google</button>
+    <div class="profile-layout" id="profile-settings" hidden>
+      <section class="account-card" aria-labelledby="profile-title">
         <h2 id="profile-title">Profile settings</h2>
-        <img class="account-avatar" id="profile-avatar" alt="Profile picture" referrerpolicy="no-referrer" hidden>
-        <p id="profile-email"></p>
-        <p id="account-role" hidden><strong>Administrator</strong></p>
-        <form class="admin-fields" id="profile-form">
-          <label>First name <input name="first_name" autocomplete="given-name" maxlength="80"></label>
-          <label>Last name <input name="last_name" autocomplete="family-name" maxlength="80"></label>
-          <label>Profile picture URL <input name="avatar_url" type="url" maxlength="2048" placeholder="https://…"></label>
-          <button class="primary" type="submit">Save profile</button>
-        </form>
-        <div class="admin-toolbar">
-          <a class="secondary" id="account-admin-link" href="admin.html" hidden>Admin Access</a>
-          <button class="text-button" id="account-sign-out" type="button">Sign out</button>
+        <div class="profile-identity">
+          <div class="profile-photo">
+            <img id="profile-avatar" alt="Profile photo" referrerpolicy="no-referrer" hidden>
+            <span id="avatar-placeholder" aria-hidden="true">✦</span>
+          </div>
+          <div>
+            <p id="profile-email"></p>
+            <p id="account-role" hidden><strong>Administrator</strong></p>
+          </div>
         </div>
+        <form class="avatar-form" id="avatar-form">
+          <label for="avatar-file">Choose a profile photo</label>
+          <input id="avatar-file" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="avatar-help" required>
+          <p class="profile-help" id="avatar-help">JPG, PNG, or WebP, up to 8 MB.</p>
+          <div class="profile-actions">
+            <button class="secondary" type="submit">Upload photo</button>
+            <button class="text-button" type="button" id="avatar-reset" disabled>Use Google photo</button>
+          </div>
+          <p role="status" id="avatar-status"></p>
+        </form>
+        <form class="admin-fields" id="profile-form">
+          <div class="profile-fields-row">
+            <label>First name <input name="first_name" autocomplete="given-name" maxlength="80"></label>
+            <label>Last name <input name="last_name" autocomplete="family-name" maxlength="80"></label>
+          </div>
+          <label>Username <input name="username" autocomplete="username" maxlength="24" autocapitalize="none" spellcheck="false" aria-describedby="username-help username-status"></label>
+          <p class="profile-help" id="username-help">Your public address uses /u/username. Use 3–24 lowercase letters, numbers, or underscores.</p>
+          <button class="text-button" type="button" id="check-username">Check availability</button>
+          <p id="username-status" role="status"></p>
+          <label>Bio <textarea name="bio" rows="3" maxlength="280"></textarea></label>
+          <div class="profile-fields-row">
+            <label>Instagram <input name="instagram" type="url" maxlength="300" placeholder="https://instagram.com/yourname"></label>
+            <label>TikTok <input name="tiktok" type="url" maxlength="300" placeholder="https://tiktok.com/@yourname"></label>
+          </div>
+          <label>Website <input name="website" type="url" maxlength="300" placeholder="https://example.com"></label>
+          <div class="profile-socials" id="profile-socials" aria-label="Your links" hidden></div>
+          <fieldset class="profile-privacy">
+            <legend>Profile visibility</legend>
+            <label class="profile-check"><input type="checkbox" name="is_public"> Make my profile public</label>
+            <p class="profile-help">Anyone with the link can see your public profile. Your email stays private.</p>
+            <label class="profile-check"><input type="checkbox" name="share_favorites" disabled> Include my favorite supplements</label>
+            <label class="profile-check"><input type="checkbox" name="share_quiz" disabled> Include my latest saved recommendations</label>
+            <p class="profile-help">Save your profile again to refresh the items shared from this browser.</p>
+          </fieldset>
+          <div class="profile-actions">
+            <button class="primary" type="submit" disabled>Save profile</button>
+            <a class="secondary" id="public-profile-link" hidden>View public profile</a>
+          </div>
+          <p id="profile-save-status" role="status"></p>
+        </form>
+      </section>
+      <section class="account-card" id="account-activity" aria-labelledby="activity-title">
+        <h2 id="activity-title">Your supplement activity</h2>
+        <p class="profile-help">Favorites and quiz results are saved in this browser for your account.</p>
+        <h3 id="saved-title" tabindex="-1">Favorite supplements</h3>
+        <ul id="saved-supplements"></ul>
+        <p id="saved-empty">No favorites yet. <a href="library.html">Browse the library</a> and save a supplement to add it here.</p>
+        <h3 id="saved-quiz-title">Saved recommendations</h3>
+        <div id="saved-quiz"></div>
+        <div class="profile-actions">
+          <a class="secondary" href="Wellnest.html?quiz=1">Take the quiz</a>
+          <button class="secondary" type="button" id="copy-recommendations" hidden>Copy recommendations</button>
+        </div>
+        <p role="status"></p>
       </section>
     </div>
-    <section class="account-card" id="account-activity" aria-labelledby="activity-title" hidden>
-      <h2 id="activity-title">Your supplement activity</h2>
-      <p class="admin-note">Your saved activity is available in this browser when you sign in.</p>
-      <h3 id="saved-title" tabindex="-1">Saved supplements</h3>
-      <ul id="saved-supplements"></ul>
-      <p id="saved-empty">No supplements saved yet. <a href="library.html">Browse the library</a> and open a supplement to save it.</p>
-      <h3>Latest saved quiz result</h3>
-      <div id="saved-quiz"></div>
-      <a href="Wellnest.html#goals-title">Explore goals and take the quiz</a>
-      <p role="status"></p>
-    </section>
   </main>
 </body>
 </html>

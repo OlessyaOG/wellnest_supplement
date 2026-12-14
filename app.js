@@ -328,13 +328,9 @@ const accountLink = document.querySelector('.nav-actions a[href="profile.html"]'
 const signedInAccount = accountLink && import('./session.js').then(async session => {
   const {client, user} = await session.accountSession;
   if (!user) return null;
-  const greeting = session.accountGreeting(session.accountFirstName(user));
-  accountLink.textContent = greeting;
-  accountLink.classList.add('account-greeting');
-  accountLink.setAttribute('aria-label', `${greeting} Open your account`);
-  const mobileAccount = accountLink.cloneNode(true);
-  mobileAccount.classList.add('mobile-account-status');
-  navToggle.closest('nav').querySelector('.theme-toggle').before(mobileAccount);
+  import('./account-menu.js').then(({mountAccountMenu}) => {
+    mountAccountMenu(client, user, {accountLink});
+  }).catch(() => {});
   client.auth.onAuthStateChange(event => {
     if (event === 'SIGNED_OUT') location.reload();
   });
