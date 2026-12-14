@@ -14,6 +14,17 @@ export async function checkAdmin(client) {
   return {isAdmin: data === true && !error, error};
 }
 
+export function accountFirstName(user) {
+  const metadata = user.user_metadata ?? {};
+  const name = metadata.wellnest_first_name ?? metadata.given_name
+    ?? (metadata.full_name ?? metadata.name ?? '').trim().split(/\s+/)[0];
+  return name.trim();
+}
+
+export function accountGreeting(firstName) {
+  return `Hi ${firstName || 'there'}!`;
+}
+
 function activityKey(user) {
   return `wellnest-activity:${user.id}`;
 }

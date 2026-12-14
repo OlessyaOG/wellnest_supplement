@@ -1,4 +1,4 @@
-import {accountSession, checkAdmin, projectUrl, publishableKey, readActivity, writeActivity} from './session.js';
+import {accountFirstName, accountGreeting, accountSession, checkAdmin, projectUrl, publishableKey, readActivity, writeActivity} from './session.js';
 const status = document.querySelector('#account-status');
 const workspace = document.querySelector('#admin-workspace');
 const signIn = document.querySelector('#google-sign-in');
@@ -153,13 +153,13 @@ function initializeActivity(user) {
 function initializeProfile(client, user) {
   const metadata = user.user_metadata ?? {};
   const fields = form.elements;
-  const [firstName = '', ...lastName] = (metadata.full_name ?? metadata.name ?? '').trim().split(/\s+/);
-  fields.first_name.value = metadata.wellnest_first_name ?? metadata.given_name ?? firstName;
+  const [, ...lastName] = (metadata.full_name ?? metadata.name ?? '').trim().split(/\s+/);
+  fields.first_name.value = accountFirstName(user);
   fields.last_name.value = metadata.wellnest_last_name ?? metadata.family_name ?? lastName.join(' ');
   fields.avatar_url.value = pictureUrl(metadata.wellnest_avatar_url ?? metadata.avatar_url ?? metadata.picture);
   document.querySelector('#profile-email').textContent = user.email ?? '';
   const accountLabel = document.querySelector('#profile-session');
-  accountLabel.textContent = 'Signed in';
+  accountLabel.textContent = accountGreeting(fields.first_name.value);
   accountLabel.hidden = false;
   document.querySelector('#profile-avatar').addEventListener('error', event => { event.target.hidden = true; });
   showPicture(fields.avatar_url.value);
@@ -178,14 +178,16 @@ function initializeProfile(client, user) {
       return;
     }
     submit.disabled = true;
+    const firstName = fields.first_name.value.trim();
     try {
       const {error} = await client.auth.updateUser({data: {
-        wellnest_first_name: fields.first_name.value.trim(),
+        wellnest_first_name: firstName,
         wellnest_last_name: fields.last_name.value.trim(),
         wellnest_avatar_url: avatarUrl
       }});
       if (error) throw error;
       showPicture(avatarUrl);
+      accountLabel.textContent = accountGreeting(firstName);
       status.textContent = 'Profile saved.';
     } catch {
       status.textContent = 'Could not save your profile. Please try again.';

@@ -328,10 +328,12 @@ const accountLink = document.querySelector('.nav-actions a[href="profile.html"]'
 const signedInAccount = accountLink && import('./session.js').then(async session => {
   const {client, user} = await session.accountSession;
   if (!user) return null;
-  accountLink.textContent = 'Signed in';
-  accountLink.setAttribute('aria-label', 'Signed in, open your account');
+  const greeting = session.accountGreeting(session.accountFirstName(user));
+  accountLink.textContent = greeting;
+  accountLink.classList.add('account-greeting');
+  accountLink.setAttribute('aria-label', `${greeting} Open your account`);
   const mobileAccount = accountLink.cloneNode(true);
-  mobileAccount.className = 'mobile-account-status';
+  mobileAccount.classList.add('mobile-account-status');
   navToggle.closest('nav').querySelector('.theme-toggle').before(mobileAccount);
   client.auth.onAuthStateChange(event => {
     if (event === 'SIGNED_OUT') location.reload();

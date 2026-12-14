@@ -110,6 +110,7 @@ svg { display: block; width: 1.1em; height: 1.1em; fill: none; stroke: currentCo
 .nav-actions { margin-inline-start: auto; gap: 24px; font-size: .9rem; font-weight: 600; }
 .nav-toggle { display: none; }
 .account-session-label:not([hidden]) { margin-inline-start: auto; font-size: .875rem; font-weight: 650; }
+.account-greeting { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mobile-account-status { display: none; }
 .theme-toggle:not([hidden]), .site-search-toggle {
   display: grid;
@@ -547,7 +548,7 @@ button, .primary, .secondary, .option, .nav-goals summary, .faq summary {
 
 @media (max-width: 720px) {
   .nav:has(.mobile-account-status) { column-gap: 6px; }
-  .mobile-account-status { display: inline-flex; align-items: center; min-height: 44px; font-size: .8rem; font-weight: 650; }
+  .mobile-account-status { display: block; max-width: clamp(4.5rem, 24vw, 9rem); line-height: 44px; font-size: .8rem; font-weight: 650; }
   .newsletter { grid-template-columns: 1fr; }
   .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav { min-height: 58px; flex-wrap: wrap; }
