@@ -326,4 +326,4 @@ function deleteRecord(row, label) {
   }
 }
 
-switchCollection('supplements');
+switchCollection(location.hash === '#subscribers' ? 'newsletter_subscribers' : 'supplements');
