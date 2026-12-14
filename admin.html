@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="admin.css">
   <script src="supplement-catalog.js" defer></script>
-  <script src="admin.js" defer></script>
+  <script type="module" src="account.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -23,8 +23,10 @@
   </header>
   <main class="shell admin-main" id="main-content" tabindex="-1">
     <h1>Admin Access</h1>
-    <p class="admin-note">Try managing sample supplements and subscribers. Changes apply only in this browser.</p>
-    <section id="admin-workspace" aria-labelledby="admin-title">
+    <p id="account-status" role="status">Checking your access…</p>
+    <a class="secondary" href="profile.html">Your account</a>
+    <section id="admin-workspace" aria-labelledby="admin-title" hidden>
+      <p class="admin-note">Try managing sample supplements and subscribers. Changes apply only in this browser.</p>
       <div class="admin-toolbar">
         <h2 id="admin-title" tabindex="-1">Manage Wellnest</h2>
       </div>
