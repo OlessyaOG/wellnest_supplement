@@ -15,6 +15,7 @@
   <header class="site-header">
     <nav class="shell nav" aria-label="Main navigation">
       <a class="brand" href="Wellnest.html">Wellnest</a>
+      <span class="account-session-label" id="profile-session" hidden>Signed in</span>
       <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.7 13.7a7.7 7.7 0 0 1-7.4-9.9A8.8 8.8 0 1 0 21 13a7.6 7.6 0 0 1-3.3.7Z"/><path d="M16 11V6.5m0 1.2c-2.8 0-4.1-1.5-4.1-3.6 2.5 0 4.1 1.2 4.1 3.6Zm0 1.2c2.8 0 4.1-1.5 4.1-3.6-2.5 0-4.1 1.2-4.1 3.6Z"/></svg>
       </button>
@@ -29,6 +30,7 @@
         <h2 id="profile-title">Profile settings</h2>
         <img class="account-avatar" id="profile-avatar" alt="Profile picture" referrerpolicy="no-referrer" hidden>
         <p id="profile-email"></p>
+        <p id="account-role" hidden><strong>Administrator</strong></p>
         <form class="admin-fields" id="profile-form">
           <label>First name <input name="first_name" autocomplete="given-name" maxlength="80"></label>
           <label>Last name <input name="last_name" autocomplete="family-name" maxlength="80"></label>
@@ -41,6 +43,17 @@
         </div>
       </section>
     </div>
+    <section class="account-card" id="account-activity" aria-labelledby="activity-title" hidden>
+      <h2 id="activity-title">Your supplement activity</h2>
+      <p class="admin-note">Your saved activity is available in this browser when you sign in.</p>
+      <h3 id="saved-title" tabindex="-1">Saved supplements</h3>
+      <ul id="saved-supplements"></ul>
+      <p id="saved-empty">No supplements saved yet. <a href="library.html">Browse the library</a> and open a supplement to save it.</p>
+      <h3>Latest saved quiz result</h3>
+      <div id="saved-quiz"></div>
+      <a href="Wellnest.html#goals-title">Explore goals and take the quiz</a>
+      <p role="status"></p>
+    </section>
   </main>
 </body>
 </html>

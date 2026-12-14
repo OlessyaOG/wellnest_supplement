@@ -324,6 +324,50 @@ function showDialog(label, title, body) {
   dialog.querySelector('h2').focus();
 }
 
+const accountLink = document.querySelector('.nav-actions a[href="profile.html"]');
+const signedInAccount = accountLink && import('./session.js').then(async session => {
+  const {client, user} = await session.accountSession;
+  if (!user) return null;
+  accountLink.textContent = 'Signed in';
+  accountLink.setAttribute('aria-label', 'Signed in, open your account');
+  const mobileAccount = accountLink.cloneNode(true);
+  mobileAccount.className = 'mobile-account-status';
+  navToggle.closest('nav').querySelector('.theme-toggle').before(mobileAccount);
+  client.auth.onAuthStateChange(event => {
+    if (event === 'SIGNED_OUT') location.reload();
+  });
+  const adminLinks = document.querySelectorAll('[data-admin-only]');
+  if (adminLinks.length) {
+    session.checkAdmin(client).then(({isAdmin}) => {
+      if (isAdmin) adminLinks.forEach(link => { link.hidden = false; });
+    }).catch(() => {});
+  }
+  return {user, readActivity: session.readActivity, writeActivity: session.writeActivity};
+}).catch(() => null);
+
+function bindActivitySave(label, save) {
+  const action = dialogContent.querySelector('[data-save-activity]');
+  const feedback = dialogContent.querySelector('[data-activity-status]');
+  action.addEventListener('click', async () => {
+    if (action.disabled) return;
+    action.disabled = true;
+    const account = await signedInAccount;
+    try {
+      if (!account) {
+        feedback.textContent = 'Sign in to save this to your account.';
+        feedback.append(' ', Object.assign(document.createElement('a'), {href: 'profile.html', textContent: 'Open account'}));
+        return;
+      }
+      save(account);
+      feedback.textContent = `${label} saved. View it in your account.`;
+    } catch {
+      feedback.textContent = 'This browser could not save your activity.';
+    } finally {
+      action.disabled = false;
+    }
+  });
+}
+
 function showDetails(entry, returnToResults) {
   fromResults = returnToResults;
   showDialog(escapeHtml(entry.category), escapeHtml(entry.name), `
@@ -331,7 +375,13 @@ function showDetails(entry, returnToResults) {
     <div class="detail-block"><strong>When to take it</strong><p>${escapeHtml(entry.when)}</p></div>
     <div class="detail-block"><strong>What to watch for</strong><p>${escapeHtml(entry.caution)}</p></div>
     <a class="source" href="${escapeHtml(entry.source)}" target="_blank" rel="noopener noreferrer">Read the NIH guide ↗</a>
+    <div class="dialog-actions"><button class="secondary" type="button" data-save-activity>Save supplement</button></div>
+    <p class="dialog-copy" role="status" data-activity-status></p>
     ${fromResults ? '<div class="dialog-actions"><button class="text-button" data-results>← Back to results</button></div>' : ''}`);
+  bindActivitySave(entry.name, ({user, readActivity, writeActivity}) => {
+    const supplements = readActivity(user).supplements;
+    writeActivity(user, {supplements: [...new Set([...supplements, entry.name])]});
+  });
 }
 
 function showSuggestion() {
@@ -380,7 +430,15 @@ function showResults() {
        ${matches.map(entry => `<article class="result"><h3>${escapeHtml(entry.name)}</h3>${badge(entry)}<p>${escapeHtml(entry.reason)}</p><button class="text-button" data-entry="${entries.indexOf(entry)}" aria-label="View details for ${escapeHtml(entry.name)}">View details →</button></article>`).join('') || '<p class="dialog-copy">There are no catalog matches for this goal right now.</p>'}
        <p class="dialog-copy">${exerciseNotes[exercise]}</p>`;
   showDialog('QUICK QUIZ RESULTS', needsReview === 'yes' ? 'Check with a professional' : 'Your supplement matches', `
-    ${body}<div class="dialog-actions"><button class="text-button" data-restart>Retake quiz</button><a class="primary" data-library href="library.html">Browse library →</a></div>`);
+    ${body}<div class="dialog-actions"><button class="text-button" data-restart>Retake quiz</button><a class="primary" data-library href="library.html">Browse library →</a>
+    ${needsReview === 'yes' ? '' : '<button class="secondary" type="button" data-save-activity>Save quiz result</button>'}</div>
+    <p class="dialog-copy" role="status" data-activity-status></p>`);
+  if (needsReview !== 'yes') {
+    const goalLabel = questions[0].options.find(([value]) => value === goal)?.[1] ?? '';
+    bindActivitySave('Quiz result', ({user, writeActivity}) => {
+      writeActivity(user, {quiz: {goal: goalLabel, supplements: matches.map(entry => entry.name)}});
+    });
+  }
 }
 
 document.addEventListener('click', event => {

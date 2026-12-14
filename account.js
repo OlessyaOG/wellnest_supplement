@@ -1,5 +1,4 @@
-const projectUrl = 'https://bsmkzeptgjgqgxirenax.supabase.co';
-const publishableKey = 'sb_publishable_RCCqipe1Z0eRfeS--M7d4g_YQhfcbWs';
+import {accountSession, checkAdmin, projectUrl, publishableKey, readActivity, writeActivity} from './session.js';
 const status = document.querySelector('#account-status');
 const workspace = document.querySelector('#admin-workspace');
 const signIn = document.querySelector('#google-sign-in');
@@ -26,10 +25,7 @@ function showPicture(value) {
 
 async function initializeAccount() {
   const callbackError = new URLSearchParams(location.search).has('error');
-  const {createClient} = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.3/+esm');
-  const client = createClient(projectUrl, publishableKey, {auth: {flowType: 'pkce'}});
-  const {data: {session}} = await client.auth.getSession();
-  const user = session ? (await client.auth.getUser()).data.user : null;
+  const {client, user} = await accountSession;
 
   if (!user) {
     status.textContent = workspace ? 'Sign in with your administrator account to continue.'
@@ -67,7 +63,7 @@ async function initializeAccount() {
   });
   if (profile) initializeProfile(client, user);
 
-  const {data: isAdmin, error} = await client.rpc('is_wellnest_admin');
+  const {isAdmin, error} = await checkAdmin(client);
   if (workspace) {
     if (error || isAdmin !== true) {
       status.textContent = error ? 'Could not verify admin access. Please try again later.'
@@ -77,9 +73,69 @@ async function initializeAccount() {
     await import('./admin.js');
     workspace.hidden = false;
     status.textContent = '';
-  } else if (!error && isAdmin === true) {
-    adminLink.hidden = false;
+  } else if (profile) {
+    adminLink.hidden = !isAdmin;
+    document.querySelector('#account-role').hidden = !isAdmin;
+    if (error) status.textContent = 'Could not verify your admin role right now.';
   }
+}
+
+function initializeActivity(user) {
+  const section = document.querySelector('#account-activity');
+  const supplements = section.querySelector('#saved-supplements');
+  const quiz = section.querySelector('#saved-quiz');
+  const feedback = section.querySelector('[role="status"]');
+
+  function supplementLink(name) {
+    const link = document.createElement('a');
+    link.href = `library.html?q=${encodeURIComponent(name)}`;
+    link.textContent = name;
+    return link;
+  }
+
+  function render() {
+    const activity = readActivity(user);
+    supplements.replaceChildren();
+    for (const name of activity.supplements) {
+      const item = document.createElement('li');
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'text-button';
+      remove.textContent = 'Remove';
+      remove.setAttribute('aria-label', `Remove ${name}`);
+      remove.addEventListener('click', () => {
+        try {
+          writeActivity(user, {supplements: readActivity(user).supplements.filter(value => value !== name)});
+          render();
+          section.querySelector('#saved-title').focus();
+          feedback.textContent = `${name} removed.`;
+        } catch {
+          feedback.textContent = 'This browser could not remove the supplement.';
+        }
+      });
+      item.append(supplementLink(name), remove);
+      supplements.append(item);
+    }
+    section.querySelector('#saved-empty').hidden = activity.supplements.length > 0;
+
+    quiz.replaceChildren();
+    const summary = document.createElement('p');
+    summary.textContent = activity.quiz ? `Goal: ${activity.quiz.goal}` : 'No quiz results saved yet.';
+    quiz.append(summary);
+    if (activity.quiz) {
+      const list = document.createElement('ul');
+      for (const name of activity.quiz.supplements) {
+        const item = document.createElement('li');
+        item.append(supplementLink(name));
+        list.append(item);
+      }
+      if (list.children.length) quiz.append(list);
+      else quiz.append('No supplement matches were returned for this result.');
+    }
+  }
+
+  render();
+  section.hidden = false;
 }
 
 function initializeProfile(client, user) {
@@ -90,10 +146,14 @@ function initializeProfile(client, user) {
   fields.last_name.value = metadata.wellnest_last_name ?? metadata.family_name ?? lastName.join(' ');
   fields.avatar_url.value = pictureUrl(metadata.wellnest_avatar_url ?? metadata.avatar_url ?? metadata.picture);
   document.querySelector('#profile-email').textContent = user.email ?? '';
+  const accountLabel = document.querySelector('#profile-session');
+  accountLabel.textContent = 'Signed in';
+  accountLabel.hidden = false;
   document.querySelector('#profile-avatar').addEventListener('error', event => { event.target.hidden = true; });
   showPicture(fields.avatar_url.value);
   status.textContent = '';
   profile.hidden = false;
+  initializeActivity(user);
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
