@@ -336,12 +336,6 @@ const signedInAccount = accountLink && import('./session.js').then(async session
   client.auth.onAuthStateChange(event => {
     if (event === 'SIGNED_OUT') location.reload();
   });
-  const adminLinks = document.querySelectorAll('[data-admin-only]');
-  if (adminLinks.length) {
-    session.checkAdmin(client).then(({isAdmin}) => {
-      if (isAdmin) adminLinks.forEach(link => { link.hidden = false; });
-    }).catch(() => {});
-  }
   return {user, readActivity: session.readActivity, writeActivity: session.writeActivity};
 }).catch(() => null);
 

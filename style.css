@@ -111,7 +111,6 @@ svg { display: block; width: 1.1em; height: 1.1em; fill: none; stroke: currentCo
 .nav-toggle { display: none; }
 .account-session-label:not([hidden]) { margin-inline-start: auto; font-size: .875rem; font-weight: 650; }
 .mobile-account-status { display: none; }
-[data-admin-only][hidden] { display: none; }
 .theme-toggle:not([hidden]), .site-search-toggle {
   display: grid;
   place-items: center;
