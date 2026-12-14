@@ -45,6 +45,7 @@
 .saved-card p { margin: 6px 0; color: var(--muted); }
 .saved-card a, #saved-empty a { text-decoration: underline; }
 .public-profile-card { max-width: 680px; margin: 0 auto; overflow-wrap: anywhere; }
+.public-profile-card.preview-note { margin-bottom: 14px; background: var(--raised); }
 .public-profile-card h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
 .public-profile-card h2 { margin-top: 20px; }
 .public-profile-card ul a { text-decoration: underline; }

@@ -21,6 +21,14 @@
   </header>
   <main class="shell admin-main profile-main" id="main-content" tabindex="-1">
     <p id="public-profile-status" role="status">Loading profile…</p>
+    <aside class="account-card public-profile-card preview-note" id="profile-preview-note" aria-label="Profile preview" hidden>
+      <strong>Private preview</strong>
+      <p>This shows all your saved sections. Visitors only see what you choose to share.</p>
+      <div class="profile-actions">
+        <a class="secondary" href="/profile.html">Back to editing</a>
+        <a class="source" id="preview-live-link" hidden>View live profile →</a>
+      </div>
+    </aside>
     <article class="account-card public-profile-card" id="public-profile" hidden>
       <header class="profile-identity">
         <div class="profile-photo">
