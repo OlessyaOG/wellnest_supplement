@@ -180,6 +180,7 @@ svg { display: block; width: 1.1em; height: 1.1em; fill: none; stroke: currentCo
 .theme-toggle[aria-pressed="true"] { background: var(--selected); border-color: var(--selected-border); color: var(--amber); }
 .theme-toggle:not([hidden]):hover, .theme-toggle:not([hidden]):focus-visible,
 .site-search-toggle:hover, .site-search-toggle:focus-visible { background: var(--hover); }
+.site-search-toggle + .theme-toggle:not([hidden]) { margin-inline-start: -5px; }
 
 .nav-goals { position: relative; }
 .nav-goals summary {

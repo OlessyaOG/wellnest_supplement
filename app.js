@@ -33,11 +33,25 @@ if (scrollCards.length && 'IntersectionObserver' in window && !matchMedia('(pref
 }
 
 const navToggle = document.querySelector('.nav-toggle');
+const mobileNavigation = matchMedia('(max-width: 720px)');
+
+function placeHeaderUtilities(navigation) {
+  const links = navigation.querySelector('.nav-actions');
+  const theme = navigation.querySelector('.theme-toggle');
+  const search = navigation.querySelector('.site-search-toggle');
+  if (mobileNavigation.matches) {
+    links.append(theme);
+    if (search) links.after(search);
+  } else {
+    if (search) navToggle.before(search);
+    navToggle.before(theme);
+  }
+}
+
 if (navToggle) {
   const navigation = navToggle.closest('nav');
   const goalMenu = navigation.querySelector('.nav-goals');
   const menuLabel = navToggle.querySelector('.nav-toggle-label');
-  const mobile = matchMedia('(max-width: 720px)');
 
   function setMenuOpen(open) {
     navToggle.setAttribute('aria-expanded', String(open));
@@ -51,20 +65,16 @@ if (navToggle) {
   const themeLabel = document.createElement('span');
   themeLabel.textContent = 'Dark mode';
   themeToggle.append(themeLabel);
-  function placeThemeToggle() {
-    if (mobile.matches) navigation.querySelector('.nav-actions').append(themeToggle);
-    else navigation.querySelector('.nav-account, .account-menu').before(themeToggle);
-  }
-  placeThemeToggle();
-  mobile.addEventListener('change', () => {
+  placeHeaderUtilities(navigation);
+  mobileNavigation.addEventListener('change', () => {
     setMenuOpen(false);
-    placeThemeToggle();
+    placeHeaderUtilities(navigation);
   });
   document.addEventListener('click', event => {
     if (event.target.closest('dialog')) return;
     if (!navigation.contains(event.target)) setMenuOpen(false);
     else if (!goalMenu.contains(event.target)) goalMenu.open = false;
-    if (mobile.matches && event.target.closest('.nav-actions a, .nav-quiz-mobile')) setMenuOpen(false);
+    if (mobileNavigation.matches && event.target.closest('.nav-actions a, .nav-quiz-mobile')) setMenuOpen(false);
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
@@ -161,6 +171,7 @@ function initializeSiteSearch(navigation) {
   button.setAttribute('aria-haspopup', 'dialog');
   button.innerHTML = icon('search');
   navigation.querySelector('.nav-actions').after(button);
+  placeHeaderUtilities(navigation);
 
   const popup = document.createElement('dialog');
   popup.className = 'site-search-dialog';
