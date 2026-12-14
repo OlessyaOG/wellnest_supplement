@@ -1,5 +1,6 @@
 import {accountSession} from './session.js';
 import {avatarBucket, profileUrl, renderProfileLinks, showAvatar} from './profile-links.js';
+import {renderStack} from './supplement-stack.js';
 
 const status = document.querySelector('#public-profile-status');
 
@@ -43,6 +44,11 @@ async function renderProfile() {
     renderList('#public-quiz-matches', data.quiz_matches);
     document.querySelector('#public-quiz-section').hidden = false;
   }
+  client.rpc('wellnest_public_stack', {p_username: username}).then(({data: stack, error: stackError}) => {
+    if (!stackError && renderStack(document.querySelector('#public-stack'), stack)) {
+      document.querySelector('#public-stack-section').hidden = false;
+    }
+  }).catch(() => {});
   status.textContent = '';
   document.querySelector('#public-profile').hidden = false;
 

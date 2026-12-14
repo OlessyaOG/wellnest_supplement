@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="admin.css">
   <link rel="stylesheet" href="profile.css">
+  <script src="supplement-catalog.js" defer></script>
   <script type="module" src="account.js"></script>
 </head>
 <body>
@@ -81,6 +82,28 @@
           </div>
           <p id="profile-save-status" role="status"></p>
         </form>
+      </section>
+      <section class="account-card" aria-labelledby="profile-stack-title">
+        <h2 id="profile-stack-title">My supplement stack</h2>
+        <div id="profile-stack"></div>
+        <p id="profile-stack-empty">Your stack is empty.</p>
+        <form class="admin-fields" id="stack-editor" hidden>
+          <div class="profile-fields-row">
+            <label>Supplement <select name="supplement" required><option value="">Choose a supplement</option></select></label>
+            <label>Time of day <select name="period"><option value="morning">Morning</option><option value="day">Day</option><option value="evening">Evening</option></select></label>
+          </div>
+          <button class="secondary" type="submit">Add to stack</button>
+          <label class="stack-sharing"><input type="checkbox" name="share"> Show this stack on my public profile</label>
+          <p class="profile-help">The stack is visible to visitors only while your profile is public.</p>
+          <button class="primary" type="button" id="save-stack">Save stack</button>
+        </form>
+        <p id="stack-status" role="status"></p>
+      </section>
+      <section class="account-card" aria-labelledby="profile-favorites-title">
+        <h2 id="profile-favorites-title">Favorite supplements</h2>
+        <ul class="stack-items" id="profile-favorites"></ul>
+        <p id="profile-favorites-empty">No favorites yet.</p>
+        <a class="source" href="library.html">Browse the library →</a>
       </section>
     </div>
   </main>

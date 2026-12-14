@@ -110,6 +110,9 @@ function initializeProfile(client, user, setMenuName) {
   profile.hidden = false;
   status.textContent = '';
   initializeAvatar(client, user);
+  import('./profile-stack.js').then(({initializeProfileStack}) => initializeProfileStack(client, user)).catch(() => {
+    document.querySelector('#stack-status').textContent = 'Could not load your stack. Reload to try again.';
+  });
   initializeProfileForm(client, user, setMenuName).catch(() => {
     document.querySelector('#profile-save-status').textContent = 'Could not load profile settings. Reload to try again.';
   });

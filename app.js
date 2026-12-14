@@ -219,6 +219,8 @@ function initializeLibrary() {
   const search = document.querySelector('#search');
   const cards = document.querySelector('#cards');
   const filterButtons = document.querySelector('#filter-buttons');
+  const favoriteStatus = document.querySelector('#favorite-status');
+  let favoriteNames = new Set();
   let filter = 'All';
   search.value = new URLSearchParams(location.search).get('q') ?? '';
 
@@ -234,6 +236,7 @@ function initializeLibrary() {
         <div class="card-top"><span class="tile ${entry.color}">${icon(entry.icon)}</span>${badge(entry)}</div>
         <h2>${escapeHtml(entry.name)}</h2><p>${escapeHtml(entry.blurb)}</p>
         <div class="card-bottom"><small>${escapeHtml(entry.category)}</small><button class="text-button" data-entry="${entries.indexOf(entry)}" aria-label="View details for ${escapeHtml(entry.name)}">View details →</button></div>
+        <button class="favorite-toggle" type="button" data-favorite="${entries.indexOf(entry)}" aria-label="Favorite ${escapeHtml(entry.name)}" aria-pressed="${favoriteNames.has(entry.name)}"><span aria-hidden="true">${favoriteNames.has(entry.name) ? '★' : '☆'}</span> Favorite</button>
       </article>`).join('') : '<div class="empty"><p>No supplements match your search.</p><button class="text-button" data-reset>Clear filters</button></div>';
     filterButtons.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === filter));
   }
@@ -249,13 +252,49 @@ function initializeLibrary() {
     filter = button.dataset.filter;
     renderLibrary();
   });
-  cards.addEventListener('click', event => {
+  function updateFavoriteButtons() {
+    cards.querySelectorAll('[data-favorite]').forEach(button => {
+      const pressed = favoriteNames.has(entries[Number(button.dataset.favorite)].name);
+      button.setAttribute('aria-pressed', String(pressed));
+      button.querySelector('span').textContent = pressed ? '★' : '☆';
+    });
+  }
+
+  cards.addEventListener('click', async event => {
     if (event.target.closest('[data-reset]')) {
       search.value = '';
       filter = 'All';
       renderLibrary();
       search.focus();
     }
+    const favorite = event.target.closest('[data-favorite]');
+    if (!favorite || favorite.disabled) return;
+    favorite.disabled = true;
+    try {
+      const account = await signedInAccount;
+      if (!account) {
+        opener = favorite;
+        showDialog('FAVORITES', 'Sign in to save favorites', '<div class="dialog-actions"><a class="primary" href="profile.html">Open account</a></div>');
+        return;
+      }
+      const name = entries[Number(favorite.dataset.favorite)].name;
+      const saved = account.readActivity(account.user).supplements;
+      const wasFavorite = saved.includes(name);
+      const supplements = wasFavorite ? saved.filter(item => item !== name) : [...saved, name];
+      account.writeActivity(account.user, {supplements});
+      favoriteNames = new Set(supplements);
+      updateFavoriteButtons();
+      favoriteStatus.textContent = wasFavorite ? `${name} removed from favorites.` : `${name} added to favorites.`;
+    } catch {
+      favoriteStatus.textContent = 'This browser could not save your favorites.';
+    } finally {
+      favorite.disabled = false;
+    }
+  });
+  signedInAccount?.then(account => {
+    if (!account) return;
+    favoriteNames = new Set(account.readActivity(account.user).supplements);
+    updateFavoriteButtons();
   });
   renderLibrary();
 }

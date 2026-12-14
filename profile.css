@@ -49,6 +49,15 @@
 .public-profile-card h2 { margin-top: 20px; }
 .public-profile-card ul a { text-decoration: underline; }
 .public-profile-card #public-bio { white-space: pre-wrap; margin-block: 12px; }
+.stack-period { margin-block: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.stack-period h3 { margin: 0 0 5px; color: var(--olive); }
+.stack-items { list-style: none; padding: 0; margin: 0; }
+.stack-items li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; }
+.stack-items li + li { border-top: 1px solid var(--line); }
+.stack-items a { text-decoration: underline; }
+.stack-items button { min-height: 44px; }
+#stack-editor .stack-sharing { display: flex; align-items: center; gap: 8px; }
+#stack-editor .stack-sharing input { width: auto; }
 @media (max-width: 440px) {
   .profile-fields-row { grid-template-columns: 1fr; }
 }

@@ -109,6 +109,22 @@ svg { display: block; width: 1.1em; height: 1.1em; fill: none; stroke: currentCo
 .nav { position: relative; min-height: 74px; gap: 12px; }
 .nav-actions { margin-inline-start: auto; gap: 24px; font-size: .9rem; font-weight: 600; }
 .nav-toggle { display: none; }
+.favorite-status:not(:empty) { margin-block: 6px 12px; }
+.favorite-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  width: fit-content;
+  padding: 0 12px;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--olive);
+  font-weight: 650;
+}
+.favorite-toggle span { font-size: 1.2rem; }
+.favorite-toggle:hover, .favorite-toggle[aria-pressed="true"] { background: var(--selected); }
 .nav-account { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; font-weight: 650; }
 .nav-account:hover { text-decoration: underline; text-underline-offset: 4px; }
 .nav-quiz-mobile { display: none; }
