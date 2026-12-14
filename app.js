@@ -425,7 +425,7 @@ function showQuestion() {
 }
 
 async function startQuiz(button) {
-  if (!dialog.open) opener = button;
+  if (!dialog.open) opener = button?.matches('.nav-quiz-mobile') ? navToggle : button;
   const account = await signedInAccount;
   if (!account) {
     showDialog('QUICK QUIZ', 'Sign in to take the quiz', `
@@ -526,5 +526,5 @@ if (launchParams.get('quiz') === '1') {
   const url = new URL(location.href);
   url.searchParams.delete('quiz');
   history.replaceState(history.state, '', url);
-  startQuiz(document.querySelector('.quiz-open'));
+  startQuiz(document.querySelector('.hero .quiz-open') ?? navToggle);
 }

@@ -657,3 +657,8 @@ button, .primary, .secondary, .option, .nav-goals summary, .faq summary {
   .library-heading { flex-direction: column; align-items: start; }
   .search { width: 100%; }
 }
+@media (max-width: 360px) {
+  .nav:has(.nav-toggle) { column-gap: 6px; }
+  .nav:has(.nav-toggle) .brand-icon { display: none; }
+  .nav:has(.nav-toggle) .account-menu summary { gap: 5px; }
+}
