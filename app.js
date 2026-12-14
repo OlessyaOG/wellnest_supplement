@@ -420,6 +420,22 @@ function showQuestion() {
     </div></form>`);
 }
 
+async function startQuiz(button) {
+  if (!dialog.open) opener = button;
+  const account = await signedInAccount;
+  if (!account) {
+    showDialog('QUICK QUIZ', 'Sign in to take the quiz', `
+      <p class="dialog-copy">Sign in or create an account with Google to continue.</p>
+      <div class="dialog-actions"><a class="primary" href="profile.html?next=quiz">Sign in with Google</a></div>`);
+    return;
+  }
+  loadCatalog();
+  step = 0;
+  const goal = button?.dataset.quizGoal ?? opener?.dataset.quizGoal;
+  answers = goal ? [goal] : [];
+  showQuestion();
+}
+
 function showResults() {
   fromResults = false;
   const [goal, exercise, needsReview] = answers;
@@ -449,12 +465,7 @@ document.addEventListener('click', event => {
     showSuggestion();
   }
   if (button.matches('.quiz-open, [data-restart]')) {
-    loadCatalog();
-    if (!dialog.open) opener = button;
-    step = 0;
-    const goal = button.dataset.quizGoal ?? opener?.dataset.quizGoal;
-    answers = goal ? [goal] : [];
-    showQuestion();
+    startQuiz(button);
   }
   if (button.hasAttribute('data-entry')) {
     const isResult = dialog.open;
@@ -501,3 +512,11 @@ dialog.addEventListener('submit', async event => {
   }
 });
 dialog.addEventListener('close', () => opener?.focus({preventScroll:true}));
+
+const launchParams = new URLSearchParams(location.search);
+if (launchParams.get('quiz') === '1') {
+  const url = new URL(location.href);
+  url.searchParams.delete('quiz');
+  history.replaceState(history.state, '', url);
+  startQuiz(document.querySelector('.quiz-open'));
+}

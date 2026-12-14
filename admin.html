@@ -26,6 +26,7 @@
     <p id="account-status" role="status">Checking your access…</p>
     <a class="secondary" href="profile.html">Your account</a>
     <section id="admin-workspace" aria-labelledby="admin-title" hidden>
+      <a class="secondary" href="#user-admin">Manage user profiles</a>
       <p class="admin-note">Try managing sample supplements and subscribers. Changes apply only in this browser.</p>
       <div class="admin-toolbar">
         <h2 id="admin-title" tabindex="-1">Manage Wellnest</h2>
@@ -68,6 +69,24 @@
         <button type="button" class="secondary" id="admin-previous">Previous</button>
         <button type="button" class="secondary" id="admin-next">Next</button>
       </div>
+      <section id="user-admin" aria-labelledby="user-admin-title">
+        <h2 id="user-admin-title">User profiles</h2>
+        <form class="admin-filters" id="user-search">
+          <label>Search by name or email <input type="search" name="q" maxlength="200"></label>
+          <button class="secondary" type="submit">Search users</button>
+        </form>
+        <p id="user-admin-status" role="status"></p>
+        <div class="admin-table-scroll" role="region" aria-label="User profiles" tabindex="0">
+          <table class="admin-subscriber-table">
+            <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Actions</th></tr></thead>
+            <tbody id="user-admin-rows"></tbody>
+          </table>
+        </div>
+        <div class="admin-toolbar">
+          <button class="secondary" type="button" id="user-previous" disabled>Previous users</button>
+          <button class="secondary" type="button" id="user-next" disabled>Next users</button>
+        </div>
+      </section>
     </section>
   </main>
   <dialog id="admin-editor" aria-labelledby="editor-title">
@@ -78,6 +97,21 @@
       <div class="dialog-actions">
         <button type="button" class="secondary" id="editor-cancel">Cancel</button>
         <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="user-editor" aria-labelledby="user-editor-title">
+    <form class="admin-fields" id="user-edit-form">
+      <h2 id="user-editor-title">Edit user profile</h2>
+      <p id="user-editor-email"></p>
+      <label>First name <input name="first_name" maxlength="80"></label>
+      <label>Last name <input name="last_name" maxlength="80"></label>
+      <label>Profile picture URL <input name="avatar_url" type="url" maxlength="2048"></label>
+      <label>Role <select name="role"><option value="user">User</option><option value="admin">Administrator</option></select></label>
+      <p id="user-editor-status" role="status"></p>
+      <div class="dialog-actions">
+        <button type="button" class="secondary" id="user-editor-cancel">Cancel</button>
+        <button type="submit" class="primary">Save profile</button>
       </div>
     </form>
   </dialog>

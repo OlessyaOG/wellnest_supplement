@@ -24,12 +24,15 @@ function showPicture(value) {
 }
 
 async function initializeAccount() {
-  const callbackError = new URLSearchParams(location.search).has('error');
+  const params = new URLSearchParams(location.search);
+  const callbackError = params.has('error');
+  const quizRequested = params.get('next') === 'quiz';
   const {client, user} = await accountSession;
 
   if (!user) {
     status.textContent = workspace ? 'Sign in with your administrator account to continue.'
       : callbackError ? 'Google sign-in could not be completed. Please try again.'
+      : quizRequested ? 'Sign in with Google to take the quiz. Your first sign-in creates an account.'
       : 'Sign in with Google to open your Wellnest profile.';
     if (!signIn) return;
     signIn.hidden = false;
@@ -45,6 +48,7 @@ async function initializeAccount() {
           signIn.disabled = false;
           return;
         }
+        if (quizRequested) sessionStorage.setItem('wellnest-quiz-after-login', 'yes');
         const {error} = await client.auth.signInWithOAuth({
           provider: 'google',
           options: {redirectTo: new URL('profile.html', location.href).href}
@@ -55,6 +59,12 @@ async function initializeAccount() {
         signIn.disabled = false;
       }
     });
+    return;
+  }
+
+  if (profile && (quizRequested || sessionStorage.getItem('wellnest-quiz-after-login') === 'yes')) {
+    sessionStorage.removeItem('wellnest-quiz-after-login');
+    location.replace('Wellnest.html?quiz=1');
     return;
   }
 
@@ -71,6 +81,8 @@ async function initializeAccount() {
       return;
     }
     await import('./admin.js');
+    const {initializeUserAdmin} = await import('./user-admin.js');
+    initializeUserAdmin(client, user.id);
     workspace.hidden = false;
     status.textContent = '';
   } else if (profile) {
