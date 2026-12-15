@@ -33,7 +33,7 @@ if (scrollCards.length && 'IntersectionObserver' in window && !matchMedia('(pref
 }
 
 const navToggle = document.querySelector('.nav-toggle');
-const mobileNavigation = matchMedia('(max-width: 720px)');
+const mobileNavigation = matchMedia('(max-width: 860px)');
 
 function placeHeaderUtilities(navigation) {
   const utilities = navigation.querySelector('.nav-utilities');
@@ -151,6 +151,7 @@ function escapeHtml(value) {
 
 const siteSearchPages = [
   ['Supplement library', 'Browse vitamins, minerals, and supplements by timing', 'library.html'],
+  ['Featured stacks', 'Explore supplement routines for fitness, sleep, stress, energy, and immune support', '/stacks'],
   ['More energy', 'Goal guide · fatigue and energy', 'goal-energy.html'],
   ['Build muscle', 'Goal guide · strength, training, and recovery', 'goal-muscles.html'],
   ['Better sleep', 'Goal guide · rest and sleep habits', 'goal-sleep.html'],

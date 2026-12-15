@@ -23,7 +23,7 @@ const library = fs.readFileSync(libraryPath, 'utf8');
 if (!markers.test(library)) throw new Error('Missing initial catalog markers');
 fs.writeFileSync(libraryPath, library.replace(markers, `$1\n${cards}\n        $2`));
 
-const urls = ['/', '/library.html', '/goal-energy.html', '/goal-muscles.html', '/goal-sleep.html', '/goal-immune.html',
+const urls = ['/', '/library.html', '/stacks', '/goal-energy.html', '/goal-muscles.html', '/goal-sleep.html', '/goal-immune.html',
   ...Object.keys(guides).map(slug => '/supplements/' + slug), ...Object.keys(stacks).map(slug => '/stacks/' + slug)];
 fs.writeFileSync(path.join(root, 'sitemap.xml'), [
   '<?xml version="1.0" encoding="UTF-8"?>',

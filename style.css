@@ -132,6 +132,8 @@ svg { display: block; width: 1.1em; height: 1.1em; fill: none; stroke: currentCo
 .featured-stacks > p { color: var(--muted); margin-block: 8px 16px; }
 .featured-stack-grid, .stack-option-grid { display: grid; gap: 14px; padding: 0; list-style: none; }
 .featured-stack-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.stack-index-grid { margin-top: 20px; }
+.stack-index-intro p { max-width: 65ch; }
 .featured-stack {
   display: flex;
   flex-direction: column;
@@ -666,16 +668,17 @@ button, .primary, .secondary, .option, .nav-goals summary, .faq summary {
   .card:hover { transform: none; }
 }
 
-@media (max-width: 720px) {
+@media (min-width: 861px) and (max-width: 980px) {
+  .nav-actions { gap: 12px; }
+}
+@media (max-width: 860px) {
   .nav-utilities { gap: 6px; }
   .nav-utilities .nav-account, .nav-utilities .account-menu { margin-inline-start: 0; }
   .nav:has(.nav-toggle) { column-gap: 8px; }
   .account-menu summary span { max-width: clamp(4.5rem, 22vw, 8rem); }
   .nav-quiz-desktop { display: none; }
   .nav-quiz-mobile { display: inline-flex; align-items: center; gap: 4px; }
-  .newsletter { grid-template-columns: 1fr; }
-  .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .nav { min-height: 58px; flex-wrap: wrap; }
+  .nav:has(.nav-toggle) { min-height: 58px; flex-wrap: wrap; }
   .nav-toggle:not([hidden]) {
     margin-inline-start: auto;
     display: grid;
@@ -709,6 +712,11 @@ button, .primary, .secondary, .option, .nav-goals summary, .faq summary {
   .nav-actions .nav-quiz { justify-self: start; min-height: 44px; margin-top: 5px; }
   .nav-actions .theme-toggle:not([hidden]) { display: inline-flex; gap: 8px; width: auto; padding-inline: 12px; justify-self: start; border-radius: 999px; }
   .nav-actions .theme-toggle span { display: inline; }
+}
+@media (max-width: 720px) {
+  .newsletter { grid-template-columns: 1fr; }
+  .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav { min-height: 58px; flex-wrap: wrap; }
   .vitamin-guide-grid {
     grid-template-columns: none;
     grid-auto-flow: column;
