@@ -4,6 +4,7 @@ const {createHash} = require('node:crypto');
 
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
+const favicon = '  <link rel="icon" type="image/svg+xml" href="/favicon.svg">';
 const analytics = `  <script defer src="https://cloud.umami.is/script.js"
     data-website-id="da2fe4a2-4382-4270-87e2-2374e36d0abb"
     data-domains="wellnestsupplement-three.vercel.app"
@@ -40,7 +41,7 @@ function writePage(file) {
         source.trim().replace(/^\S+/, assetUrl));
       return `${prefix}${candidates.join(', ')}"`;
     })
-    .replace('</head>', `${analytics}\n</head>`);
+    .replace('</head>', `${favicon}\n${analytics}\n</head>`);
   fs.writeFileSync(path.join(output, file), page);
 }
 
@@ -58,7 +59,7 @@ for (const directory of ['stacks', 'supplements']) {
     writePage(path.join(directory, file));
   }
 }
-for (const file of ['robots.txt', 'sitemap.xml', 'hero.jpg']) {
+for (const file of ['robots.txt', 'sitemap.xml', 'hero.jpg', 'favicon.svg']) {
   fs.copyFileSync(path.join(root, file), path.join(output, file));
 }
 fs.cpSync(path.join(root, 'social'), path.join(output, 'social'), {recursive: true});
