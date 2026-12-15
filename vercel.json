@@ -11,6 +11,7 @@
       "dest": "/Wellnest.html"
     },
     { "src": "^/account$", "dest": "/profile.html" },
+    { "src": "^/500/?$", "status": 500, "dest": "/500.html", "headers": { "Cache-Control": "no-store" } },
     { "src": "^/supplements/(magnesium|vitamin-d|vitamin-b12|vitamin-c|iron|zinc)/?$", "dest": "/supplements/$1.html" },
     { "src": "^/stacks/?$", "dest": "/stacks/index.html" },
     { "src": "^/stacks/(strength-training|sleep-and-bedtime|stress-and-wind-down|energy-and-fatigue|immune-support)/?$", "dest": "/stacks/$1.html" },
