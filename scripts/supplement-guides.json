@@ -43,5 +43,122 @@
       ["benefits", "B12 and fatigue", ["Fatigue can have many causes. Rather than assuming tiredness means you need B12, consider asking a clinician whether your diet, medications, or health history make testing appropriate."]],
       ["safety", "Medicines and absorption", ["Metformin and some medicines that reduce stomach acid can affect B12 levels or absorption. Ask your clinician whether this matters for you, especially if you take one long term."]]
     ]
+  },
+  "vitamin-c": {
+    "name": "Vitamin C",
+    "source": "VitaminC",
+    "goal": "immune",
+    "goalPage": "goal-immune.html",
+    "goalLabel": "Explore immune support",
+    "description": "Learn about vitamin C food sources, what it does for collagen and iron absorption, and what to check before taking a supplement.",
+    "summary": "Vitamin C helps your body make collagen and absorb iron from plant foods. Fruits and vegetables are useful places to look first.",
+    "sections": [
+      [
+        "foods",
+        "Foods and supplement forms",
+        [
+          "Bell peppers, kiwifruit, citrus, and broccoli can contribute vitamin C. Supplement labels may list ascorbic acid or an ascorbate, and some multivitamins already include it."
+        ]
+      ],
+      [
+        "timing",
+        "Timing and meals",
+        [
+          "Follow the product directions if a supplement is appropriate. If you are reviewing how to get more iron from food, try pairing iron-containing plant foods such as beans with a vitamin-C-rich food."
+        ]
+      ],
+      [
+        "evidence",
+        "What the evidence supports",
+        [
+          "Vitamin C supports normal immune function. Regular supplements do not prevent colds for most people, and starting one once symptoms appear has not consistently helped."
+        ]
+      ],
+      [
+        "safety",
+        "What to check first",
+        [
+          "Large supplemental amounts can cause stomach upset. Check with your care team before high-dose use if you have iron overload or are receiving cancer treatment."
+        ]
+      ]
+    ]
+  },
+  "iron": {
+    "name": "Iron",
+    "source": "Iron",
+    "goal": "energy",
+    "goalPage": "goal-energy.html",
+    "goalLabel": "Explore energy and fatigue",
+    "description": "Learn how iron relates to fatigue, where to find it in food, what supplement labels mean, and why testing can matter before starting.",
+    "summary": "Your body uses iron to make hemoglobin, which helps carry oxygen. Fatigue alone doesn’t tell you whether an iron supplement is appropriate.",
+    "sections": [
+      [
+        "foods",
+        "Foods and supplement forms",
+        [
+          "Meat and seafood contain heme iron. Lentils, beans, and fortified cereals provide nonheme iron. Ferrous sulfate and ferrous gluconate are examples of names you might see on a supplement label."
+        ]
+      ],
+      [
+        "timing",
+        "Timing and absorption",
+        [
+          "Vitamin C-rich foods can help with absorption of iron from plant foods. If a clinician recommends an iron supplement, ask how to time it around meals, calcium, and your medicines."
+        ]
+      ],
+      [
+        "evidence",
+        "When testing makes sense",
+        [
+          "Iron deficiency anemia can cause weakness and fatigue, but fatigue has many possible causes. Ask a clinician whether testing is appropriate before taking extra iron."
+        ]
+      ],
+      [
+        "safety",
+        "Side effects and safety",
+        [
+          "Iron supplements can cause constipation or nausea and can interfere with some medicines. Keep iron-containing products away from children because accidental overdose can be dangerous."
+        ]
+      ]
+    ]
+  },
+  "zinc": {
+    "name": "Zinc",
+    "source": "Zinc",
+    "goal": "immune",
+    "goalPage": "goal-immune.html",
+    "goalLabel": "Explore immune support",
+    "description": "Compare zinc food sources and supplement forms, learn what it does for immune function, and check common risks and medicine interactions.",
+    "summary": "Zinc is a mineral involved in normal immune function and wound healing. Review what you already get from meals and multivitamins before adding a separate product.",
+    "sections": [
+      [
+        "foods",
+        "Foods and supplement forms",
+        [
+          "Seafood, meat, and fortified cereals provide zinc. Beans, nuts, and dairy also contribute. Zinc gluconate, acetate, and sulfate are forms you may see on a label."
+        ]
+      ],
+      [
+        "timing",
+        "Timing and medicine interactions",
+        [
+          "Follow the directions for your product. Zinc can interfere with absorption of some antibiotics, so ask a pharmacist whether you need to separate it from a medicine you take."
+        ]
+      ],
+      [
+        "evidence",
+        "Immune support and colds",
+        [
+          "Zinc is essential for normal immune function. Research on some oral zinc products suggests they may shorten a cold, but results vary with the type of product and how it is used."
+        ]
+      ],
+      [
+        "safety",
+        "What to check first",
+        [
+          "Too much zinc can cause nausea. Taking it in high amounts over time can lower copper levels. Compare the zinc across your multivitamin, cold products, and other supplements before combining them."
+        ]
+      ]
+    ]
   }
 }

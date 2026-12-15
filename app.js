@@ -155,15 +155,18 @@ const siteSearchPages = [
   ['Build muscle', 'Goal guide · strength, training, and recovery', 'goal-muscles.html'],
   ['Better sleep', 'Goal guide · rest and sleep habits', 'goal-sleep.html'],
   ['Immune support', 'Goal guide · immune system and daily habits', 'goal-immune.html'],
-  ['Why the right vitamins matter', 'Vitamin guide', 'Wellnest.html#vitamin-guide-title'],
-  ['Frequently asked questions', 'Quiz, supplement timing, and sources', 'Wellnest.html#faq-title'],
-  ['Newsletter', 'Updates from Wellnest', 'Wellnest.html#newsletter-title']
+  ['Why the right vitamins matter', 'Vitamin guide', '/#vitamin-guide-title'],
+  ['Frequently asked questions', 'Quiz, supplement timing, and sources', '/#faq-title'],
+  ['Newsletter', 'Updates from Wellnest', '/#newsletter-title']
 ];
 
 const supplementGuides = new Map([
   ['Magnesium', '/supplements/magnesium'],
   ['Vitamin D', '/supplements/vitamin-d'],
-  ['Vitamin B12', '/supplements/vitamin-b12']
+  ['Vitamin B12', '/supplements/vitamin-b12'],
+  ['Vitamin C', '/supplements/vitamin-c'],
+  ['Iron', '/supplements/iron'],
+  ['Zinc', '/supplements/zinc']
 ]);
 
 function supplementDetailsLink(entry) {

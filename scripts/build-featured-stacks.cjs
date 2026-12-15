@@ -61,6 +61,7 @@ ${header}
           <p class="stack-label">${escape(stack.label)}</p>
           <h1>${escape(stack.name)}</h1>
           <p>${escape(stack.intro)}</p>
+          <p class="guide-editorial">Wellnest · <time datetime="2026-12-14">December 14, 2026</time></p>
           <a href="${route}#stack-options" class="secondary">See what to explore ↓</a>
         </div>
         <img src="/${stack.photo}" alt="" width="560" height="400">

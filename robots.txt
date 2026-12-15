@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wellnestsupplement-three.vercel.app/sitemap.xml

@@ -57,7 +57,7 @@ async function initializeAccount() {
 
   if (profile && (quizRequested || sessionStorage.getItem('wellnest-quiz-after-login') === 'yes')) {
     sessionStorage.removeItem('wellnest-quiz-after-login');
-    location.replace('Wellnest.html?quiz=1');
+    location.replace('/?quiz=1');
     return;
   }
   if (profile && sessionStorage.getItem('wellnest-supplements-after-login') === 'yes') {

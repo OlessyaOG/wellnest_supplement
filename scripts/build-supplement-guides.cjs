@@ -45,6 +45,7 @@ ${header}
       <header class="supplement-guide-intro">
         <h1>${escape(guide.name)} supplements</h1>
         <p>${escape(guide.summary)}</p>
+        <p class="guide-editorial">Wellnest · <time datetime="2026-12-14">December 14, 2026</time></p>
         <a class="source" href="${source}">NIH Office of Dietary Supplements fact sheet →</a>
         <div class="hero-actions">
           <button class="favorite-toggle" type="button" data-guide-favorite="${escape(guide.name)}" aria-pressed="false"><span aria-hidden="true">☆</span> Favorite</button>
@@ -55,6 +56,10 @@ ${header}
       <nav class="guide-jumps" aria-label="On this page">
 ${guide.sections.map(([id, title]) => `        <a href="${route}#${id}">${escape(title)}</a>`).join('\n')}
       </nav>${sections}
+      <section class="supplement-guide-section">
+        <h2>Sources</h2>
+        <p><a class="source" href="${source}">NIH Office of Dietary Supplements · ${escape(guide.name)} consumer fact sheet</a></p>
+      </section>
       <section class="supplement-guide-section">
         <h2>Keep exploring</h2>
         <p><a class="source" href="${guide.goalPage}">${escape(guide.goalLabel)}</a> · <a class="source" href="library.html">Browse the supplement library</a></p>
