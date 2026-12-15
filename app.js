@@ -160,6 +160,20 @@ const siteSearchPages = [
   ['Newsletter', 'Updates from Wellnest', 'Wellnest.html#newsletter-title']
 ];
 
+const supplementGuides = new Map([
+  ['Magnesium', '/supplements/magnesium'],
+  ['Vitamin D', '/supplements/vitamin-d'],
+  ['Vitamin B12', '/supplements/vitamin-b12']
+]);
+
+function supplementDetailsLink(entry) {
+  const guide = supplementGuides.get(entry.name);
+  const name = escapeHtml(entry.name);
+  return guide
+    ? `<a class="source" href="${guide}" aria-label="Read the ${name} guide">Read guide →</a>`
+    : `<button class="text-button" data-entry="${entries.indexOf(entry)}" aria-label="View details for ${name}">View details →</button>`;
+}
+
 function initializeSiteSearch(navigation) {
   const button = document.createElement('button');
   button.type = 'button';
@@ -190,7 +204,7 @@ function initializeSiteSearch(navigation) {
     const supplements = entries.map(entry => [
       entry.name,
       `Supplement · ${entry.category} · ${entry.timing}`,
-      `library.html?q=${encodeURIComponent(entry.name)}`,
+      supplementGuides.get(entry.name) ?? `library.html?q=${encodeURIComponent(entry.name)}`,
       entry.blurb
     ]);
     const matches = terms.length ? [...siteSearchPages, ...supplements].filter(([title, label, , description]) => {
@@ -242,7 +256,7 @@ function initializeLibrary() {
       <article class="card">
         <div class="card-top"><span class="tile ${entry.color}">${icon(entry.icon)}</span>${badge(entry)}</div>
         <h2>${escapeHtml(entry.name)}</h2><p>${escapeHtml(entry.blurb)}</p>
-        <div class="card-bottom"><small>${escapeHtml(entry.category)}</small><button class="text-button" data-entry="${entries.indexOf(entry)}" aria-label="View details for ${escapeHtml(entry.name)}">View details →</button></div>
+        <div class="card-bottom"><small>${escapeHtml(entry.category)}</small>${supplementDetailsLink(entry)}</div>
         <button class="favorite-toggle" type="button" data-favorite="${entries.indexOf(entry)}" aria-label="Favorite ${escapeHtml(entry.name)}" aria-pressed="${favoriteNames.has(entry.name)}"><span aria-hidden="true">${favoriteNames.has(entry.name) ? '★' : '☆'}</span> Favorite</button>
       </article>`).join('') : '<div class="empty"><p>No supplements match your search.</p><button class="text-button" data-reset>Clear filters</button></div>';
     filterButtons.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === filter));
@@ -395,6 +409,39 @@ const signedInAccount = accountLink && import('./session.js').then(async session
   return {user, readActivity: session.readActivity, writeActivity: session.writeActivity};
 }).catch(() => null);
 
+const guideFavorite = document.querySelector('[data-guide-favorite]');
+if (guideFavorite) {
+  const name = guideFavorite.dataset.guideFavorite;
+  const feedback = document.querySelector('[data-guide-favorite-status]');
+  function updateGuideFavorite(saved) {
+    guideFavorite.setAttribute('aria-pressed', String(saved));
+    guideFavorite.querySelector('span').textContent = saved ? '★' : '☆';
+  }
+  signedInAccount?.then(account => {
+    if (account) updateGuideFavorite(account.readActivity(account.user).supplements.includes(name));
+  });
+  guideFavorite.addEventListener('click', async () => {
+    guideFavorite.disabled = true;
+    try {
+      const account = await signedInAccount;
+      if (!account) {
+        opener = guideFavorite;
+        showDialog('FAVORITES', 'Sign in to save favorites', '<div class="dialog-actions"><a class="primary" href="profile.html">Open account</a></div>');
+        return;
+      }
+      const saved = account.readActivity(account.user).supplements;
+      const wasFavorite = saved.includes(name);
+      account.writeActivity(account.user, {supplements: wasFavorite ? saved.filter(item => item !== name) : [...saved, name]});
+      updateGuideFavorite(!wasFavorite);
+      feedback.textContent = wasFavorite ? 'Removed from favorites.' : 'Added to favorites.';
+    } catch {
+      feedback.textContent = 'This browser could not save your favorites.';
+    } finally {
+      guideFavorite.disabled = false;
+    }
+  });
+}
+
 function bindActivitySave(label, save) {
   const action = dialogContent.querySelector('[data-save-activity]');
   const feedback = dialogContent.querySelector('[data-activity-status]');
@@ -493,7 +540,7 @@ function showResults() {
   const body = needsReview === 'yes'
     ? '<p class="dialog-copy">A healthcare professional can check which supplements and timing are appropriate for you given your answer. You can still look up general information in the library.</p>'
     : `<p class="dialog-copy">Explore these entries for your goal. Check with a healthcare professional before starting a supplement.</p>
-       ${matches.map(entry => `<article class="result"><h3>${escapeHtml(entry.name)}</h3>${badge(entry)}<p>${escapeHtml(entry.reason)}</p><button class="text-button" data-entry="${entries.indexOf(entry)}" aria-label="View details for ${escapeHtml(entry.name)}">View details →</button></article>`).join('') || '<p class="dialog-copy">There are no catalog matches for this goal right now.</p>'}
+       ${matches.map(entry => `<article class="result"><h3>${escapeHtml(entry.name)}</h3>${badge(entry)}<p>${escapeHtml(entry.reason)}</p>${supplementDetailsLink(entry)}</article>`).join('') || '<p class="dialog-copy">There are no catalog matches for this goal right now.</p>'}
        <p class="dialog-copy">${exerciseNotes[exercise]}</p>`;
   showDialog('QUICK QUIZ RESULTS', needsReview === 'yes' ? 'Check with a professional' : 'Your supplement matches', `
     ${body}<div class="dialog-actions"><button class="text-button" data-restart>Retake quiz</button><a class="primary" data-library href="library.html">Browse library →</a>

@@ -1,0 +1,47 @@
+{
+  "magnesium": {
+    "name": "Magnesium",
+    "source": "Magnesium",
+    "goal": "muscles",
+    "goalPage": "goal-muscles.html",
+    "goalLabel": "Explore the muscle function guide",
+    "description": "Explore magnesium’s role in muscle and nerve function, foods that contain it, supplement forms, timing, and possible medication interactions.",
+    "summary": "Magnesium is a mineral involved in normal muscle and nerve function. Start by looking at what you get from food, then consider what you would want a supplement to address.",
+    "sections": [
+      ["food-and-forms", "Foods and supplement forms", ["Beans, seeds, nuts, whole grains, and leafy greens are places to look for magnesium in your diet. Supplements include several forms, such as citrate, chloride, and oxide.", "Read the Supplement Facts panel to compare the amount of magnesium per serving. Remember that some laxatives and antacids also contain magnesium."]],
+      ["timing", "When to take magnesium", ["If a supplement is appropriate, follow the product directions and choose a time you can stick with. A pharmacist can help you plan around medicines that need to be taken separately."]],
+      ["benefits", "What the evidence supports", ["Magnesium’s role in normal muscle function does not by itself show that taking extra improves training. If your goal is to build muscle, consider your training and diet before adding a supplement."]],
+      ["safety", "Side effects and interactions", ["Supplemental magnesium can cause diarrhea or stomach cramps. It can also interfere with absorption of some antibiotics and osteoporosis medicines. Ask a pharmacist about spacing if you use one of those medicines."]]
+    ]
+  },
+  "vitamin-d": {
+    "name": "Vitamin D",
+    "source": "VitaminD",
+    "goal": "immune",
+    "goalPage": "goal-immune.html",
+    "goalLabel": "Explore the immune support guide",
+    "description": "Learn where vitamin D comes from, how D2 and D3 compare, why meals matter for absorption, and what to check before supplementing.",
+    "summary": "Vitamin D helps your body absorb calcium and supports bone health. It also plays a role in normal immune function. Check your food and supplement labels before adding more.",
+    "sections": [
+      ["food-and-forms", "Foods and supplement forms", ["Fatty fish and fortified foods, such as some milks, plant-based drinks, and cereals, can contribute vitamin D. Fortification varies by product, so check the Nutrition Facts label.", "Supplement labels commonly list vitamin D2 or D3. Both can raise vitamin D levels, although D3 may keep levels elevated longer."]],
+      ["timing", "When to take vitamin D", ["If you take vitamin D, a meal or snack containing some fat can help with absorption. Breakfast is one option if it includes fat. Pick a meal that fits your routine and follow any directions from your clinician."]],
+      ["benefits", "What the evidence supports", ["Getting enough vitamin D matters for bones. Its role in immune function does not establish that taking more will prevent infections. If you are concerned about low levels, a clinician can help determine whether testing is appropriate."]],
+      ["safety", "Side effects and interactions", ["Excess vitamin D from supplements can be harmful. Compare the amounts on your multivitamin and any standalone vitamin D products before combining them. Ask a clinician or pharmacist about any high-dose product or medication interactions."]]
+    ]
+  },
+  "vitamin-b12": {
+    "name": "Vitamin B12",
+    "source": "VitaminB12",
+    "goal": "energy",
+    "goalPage": "goal-energy.html",
+    "goalLabel": "Explore the energy guide",
+    "description": "Learn how vitamin B12 relates to fatigue, where to find it in food, what supplement forms are available, and when to ask about testing.",
+    "summary": "Vitamin B12 helps maintain healthy blood and nerve cells. Low B12 can contribute to fatigue, but taking extra B12 does not boost energy when you already get enough.",
+    "sections": [
+      ["food-and-forms", "Foods and supplement forms", ["Fish, eggs, meat, and dairy provide B12. If you eat a fully plant-based diet, look for B12-fortified foods, such as some breakfast cereals or nutritional yeasts, and check the label.", "You may see cyanocobalamin or methylcobalamin on labels. NIH notes that research has not established one supplemental form as better than the others."]],
+      ["timing", "When to take vitamin B12", ["Follow the directions for your product and choose a time you can remember. If your clinician has recommended B12 for a deficiency, follow their instructions for the form and schedule."]],
+      ["benefits", "B12 and fatigue", ["Fatigue can have many causes. Rather than assuming tiredness means you need B12, consider asking a clinician whether your diet, medications, or health history make testing appropriate."]],
+      ["safety", "Medicines and absorption", ["Metformin and some medicines that reduce stomach acid can affect B12 levels or absorption. Ask your clinician whether this matters for you, especially if you take one long term."]]
+    ]
+  }
+}

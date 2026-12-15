@@ -10,6 +10,7 @@
       "dest": "/Wellnest.html"
     },
     { "src": "^/account$", "dest": "/profile.html" },
+    { "src": "^/supplements/(magnesium|vitamin-d|vitamin-b12)/?$", "dest": "/supplements/$1.html" },
     { "src": "^/u/[A-Za-z0-9_]{3,24}/?$", "dest": "/public-profile.html" },
     { "handle": "filesystem" },
     {
