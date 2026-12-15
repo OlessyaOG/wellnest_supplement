@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const shareMeta = require('./share-meta.cjs');
 const root = path.resolve(__dirname, '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, 'supplement-guides.json'), 'utf8'));
 const library = fs.readFileSync(path.join(root, 'library.html'), 'utf8');
@@ -13,6 +14,7 @@ fs.mkdirSync(output, {recursive: true});
 for (const [slug, guide] of Object.entries(catalog)) {
   const route = '/supplements/' + slug;
   const source = 'https://ods.od.nih.gov/factsheets/' + guide.source + '-Consumer/';
+  const title = `${guide.name} Supplements: Benefits, Timing & Safety | Wellnest`;
   const sections = guide.sections.map(([id, title, paragraphs]) => `
       <section class="supplement-guide-section" id="${id}" aria-labelledby="${id}-title">
         <h2 id="${id}-title">${escape(title)}</h2>
@@ -25,8 +27,9 @@ ${paragraphs.map(paragraph => `        <p>${escape(paragraph)}</p>`).join('\n')}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
-  <title>${escape(guide.name)} Supplements: Benefits, Timing &amp; Safety | Wellnest</title>
+  <title>${escape(title)}</title>
   <meta name="description" content="${escape(guide.description)}">
+${shareMeta({title, description: guide.description, card: slug, alt: `Wellnest supplement guide for ${guide.name}`, route, type: 'article'})}
   <link rel="canonical" href="https://wellnestsupplement-three.vercel.app${route}">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
