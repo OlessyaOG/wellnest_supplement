@@ -4,6 +4,10 @@ const {createHash} = require('node:crypto');
 
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
+const analytics = `  <script defer src="https://cloud.umami.is/script.js"
+    data-website-id="da2fe4a2-4382-4270-87e2-2374e36d0abb"
+    data-domains="wellnestsupplement-three.vercel.app"
+    data-exclude-search="true" data-exclude-hash="true"></script>`;
 const files = fs.readdirSync(root, {withFileTypes: true})
   .filter(entry => entry.isFile())
   .map(entry => entry.name)
@@ -35,7 +39,8 @@ function writePage(file) {
       const candidates = sources.split(',').map(source =>
         source.trim().replace(/^\S+/, assetUrl));
       return `${prefix}${candidates.join(', ')}"`;
-    });
+    })
+    .replace('</head>', `${analytics}\n</head>`);
   fs.writeFileSync(path.join(output, file), page);
 }
 
