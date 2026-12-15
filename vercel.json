@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "",
-  "outputDirectory": ".",
+  "buildCommand": "node scripts/build-site.cjs",
+  "outputDirectory": "dist",
   "cleanUrls": false,
   "routes": [
     { "src": "^/Wellnest[.]html$", "status": 308, "headers": { "Location": "/" } },
@@ -15,6 +15,11 @@
     { "src": "^/stacks/?$", "dest": "/stacks/index.html" },
     { "src": "^/stacks/(strength-training|sleep-and-bedtime|stress-and-wind-down|energy-and-fatigue|immune-support)/?$", "dest": "/stacks/$1.html" },
     { "src": "^/u/[A-Za-z0-9_]{3,24}/?$", "dest": "/public-profile.html" },
+    {
+      "src": "^/assets/[a-f0-9]{20}/[A-Za-z0-9.-]+$",
+      "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
+      "continue": true
+    },
     { "handle": "filesystem" },
     {
       "src": "^/.*$",
