@@ -18,6 +18,8 @@ async function initializeAccount() {
   const params = new URLSearchParams(location.search);
   const callbackError = params.has('error');
   const quizRequested = params.get('next') === 'quiz';
+  const quizGoal = params.get('goal') ?? '';
+  const quizReturnKey = 'wellnest-quiz-after-login';
   const {client, user} = await accountSession;
 
   if (!user) {
@@ -40,7 +42,7 @@ async function initializeAccount() {
           signIn.disabled = false;
           return;
         }
-        if (quizRequested) sessionStorage.setItem('wellnest-quiz-after-login', 'yes');
+        if (quizRequested) sessionStorage.setItem(quizReturnKey, quizGoal || 'yes');
         if (activity) sessionStorage.setItem('wellnest-supplements-after-login', 'yes');
         const {error} = await client.auth.signInWithOAuth({
           provider: 'google',
@@ -48,6 +50,7 @@ async function initializeAccount() {
         });
         if (error) throw error;
       } catch {
+        if (quizRequested) sessionStorage.removeItem(quizReturnKey);
         status.textContent = 'Google sign-in is unavailable. Please try again later.';
         signIn.disabled = false;
       }
@@ -55,9 +58,13 @@ async function initializeAccount() {
     return;
   }
 
-  if (profile && (quizRequested || sessionStorage.getItem('wellnest-quiz-after-login') === 'yes')) {
-    sessionStorage.removeItem('wellnest-quiz-after-login');
-    location.replace('/?quiz=1');
+  const pendingQuiz = profile && sessionStorage.getItem(quizReturnKey);
+  if (profile && (quizRequested || pendingQuiz)) {
+    const resume = new URLSearchParams({quiz: '1'});
+    const goal = quizRequested ? quizGoal : pendingQuiz;
+    if (['energy', 'muscles', 'sleep', 'immune'].includes(goal)) resume.set('goal', goal);
+    sessionStorage.removeItem(quizReturnKey);
+    location.replace('/?' + resume);
     return;
   }
   if (profile && sessionStorage.getItem('wellnest-supplements-after-login') === 'yes') {

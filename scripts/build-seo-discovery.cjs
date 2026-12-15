@@ -13,10 +13,11 @@ const escape = value => value.replace(/[&<>"']/g, character => ({
 }[character]));
 const guideRoutes = new Map(Object.entries(guides).map(([slug, guide]) => [guide.name, '/supplements/' + slug]));
 const cards = entries.map(entry => `        <article class="card">
-          <div class="card-top"><span class="badge ${entry.timing.toLowerCase()}">${escape(entry.timing)}</span></div>
+          <div class="card-top"><span class="tile ${entry.color}" data-icon="${entry.icon}"></span><span class="badge ${entry.timing.toLowerCase()}">${escape(entry.timing)}</span></div>
           <h2>${escape(entry.name)}</h2>
           <p>${escape(entry.blurb)}</p>
           <div class="card-bottom"><small>${escape(entry.category)}</small> <a class="source" href="${escape(guideRoutes.get(entry.name) ?? entry.source)}">${guideRoutes.has(entry.name) ? 'Read guide' : 'Read source'} →</a></div>
+          <button class="favorite-toggle favorite-placeholder" type="button" disabled><span aria-hidden="true">☆</span> Favorite</button>
         </article>`).join('\n');
 const markers = /(<!-- Initial supplement catalog -->)[\s\S]*?(<!-- End initial supplement catalog -->)/;
 const library = fs.readFileSync(libraryPath, 'utf8');

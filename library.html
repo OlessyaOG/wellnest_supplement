@@ -51,6 +51,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.7 13.7a7.7 7.7 0 0 1-7.4-9.9A8.8 8.8 0 1 0 21 13a7.6 7.6 0 0 1-3.3.7Z"/><path d="M16 11V6.5m0 1.2c-2.8 0-4.1-1.5-4.1-3.6 2.5 0 4.1 1.2 4.1 3.6Zm0 1.2c2.8 0 4.1-1.5 4.1-3.6-2.5 0-4.1 1.2-4.1 3.6Z"/></svg>
         </button>
         <button class="quiz-open nav-quiz nav-quiz-desktop" type="button">Take the quiz <span aria-hidden="true">↗</span></button>
+        <button class="site-search-toggle" type="button" aria-label="Search Wellnest" aria-haspopup="dialog" data-icon="search" disabled></button>
         <a class="nav-account" href="profile.html">Account</a>
       </div>
     </nav>
@@ -70,107 +71,128 @@
         <a href="/supplements/vitamin-b12">Vitamin B12 guide</a>
       </nav>
       <div class="filters">
-        <div id="filter-buttons" role="group" aria-label="Filter by timing"></div>
-        <p id="count" role="status">Loading supplements…</p>
+        <div id="filter-buttons" role="group" aria-label="Filter by timing">
+          <button class="filter" type="button" disabled aria-pressed="true"><span data-icon="grid"></span>All supplements</button>
+          <button class="filter" type="button" disabled><span data-icon="sun"></span>Morning</button>
+          <button class="filter" type="button" disabled><span data-icon="moon"></span>Evening</button>
+          <button class="filter" type="button" disabled><span data-icon="clock"></span>Flexible</button>
+        </div>
+        <p id="count" role="status">16 supplements</p>
       </div>
       <p id="favorite-status" class="favorite-status" role="status"></p>
       <div id="cards" class="cards">
         <!-- Initial supplement catalog -->
         <article class="card">
-          <div class="card-top"><span class="badge morning">Morning</span></div>
+          <div class="card-top"><span class="tile peach" data-icon="sun"></span><span class="badge morning">Morning</span></div>
           <h2>Vitamin D</h2>
           <p>Helps your body absorb calcium and supports bone health.</p>
           <div class="card-bottom"><small>Vitamin</small> <a class="source" href="/supplements/vitamin-d">Read guide →</a></div>
+          <button class="favorite-toggle favorite-placeholder" type="button" disabled><span aria-hidden="true">☆</span> Favorite</button>
         </article>
         <article class="card">
-          <div class="card-top"><span class="badge flexible">Flexible</span></div>
+          <div class="card-top"><span class="tile lilac" data-icon="sparkles"></span><span class="badge flexible">Flexible</span></div>
           <h2>Magnesium</h2>
           <p>Supports normal muscle and nerve function.</p>
           <div class="card-bottom"><small>Mineral</small> <a class="source" href="/supplements/magnesium">Read guide →</a></div>
+          <button class="favorite-toggle favorite-placeholder" type="button" disabled><span aria-hidden="true">☆</span> Favorite</button>
         </article>
         <article class="card">
-          <div class="card-top"><span class="badge flexible">Flexible</span></div>
+          <div class="card-top"><span class="tile green" data-icon="drop"></span><span class="badge flexible">Flexible</span></div>
           <h2>Omega-3</h2>
           <p>Provides fats found in fish, seafood, and some algae oils.</p>
           <div class="card-bottom"><small>Fatty acid</small> <a class="source" href="https://ods.od.nih.gov/factsheets/Omega3FattyAcids-Consumer/">Read source →</a></div>
+          <button class="favorite-toggle favorite-placeholder" type="button" disabled><span aria-hidden="true">☆</span> Favorite</button>
         </article>
         <article class="card">
-          <div class="card-top"><span class="badge flexible">Flexible</span></div>
+          <div class="card-top"><span class="tile blue" data-icon="bolt"></span><span class="badge flexible">Flexible</span></div>
           <h2>Vitamin B12</h2>
           <p>Supports healthy blood cells and normal nerve function.</p>
           <div class="card-bottom"><small>Vitamin</small> <a class="source" href="/supplements/vitamin-b12">Read guide →</a></div>
+          <button class="favorite-toggle favorite-placeholder" type="button" disabled><span aria-hidden="true">☆</span> Favorite</button>
         </article>
         <article class="card">
-          <div class="card-top"><span class="badge evening">Evening</span></div>
+          <div class="card-top"><span class="tile lilac" data-icon="moon"></span><span class="badge evening">Evening</span></div>
           <h2>Melatonin</h2>
           <p>Involved in the body’s sleep–wake cycle.</p>
           <div class="card-bottom"><small>Hormone</small> <a class="source" href="https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know">Read source →</a></div>
+          <button class="favorite-toggle favorite-placeholder" type="button" disabled><span aria-hidden="true">☆</span> Favorite</button>
         </article>
         <article class="card">
-          <div class="card-top"><span class="badge flexible">Flexible</span></div>
+          <div class="card-top"><span class="tile pink" data-icon="shield"></span><span class="badge flexible">Flexible</span></div>
           <h2>Vitamin C</h2>
           <p>Supports immune function and helps the body make collagen.</p>
           <div class="card-bottom"><small>Vitamin</small> <a class="source" href="/supplements/vitamin-c">Read guide →</a></div>
+          <button class="favorite-toggle favorite-placeholder" type="button" disabled><span aria-hidden="true">☆</span> Favorite</button>
         </article>
         <article class="card">
-          <div class="card-top"><span class="badge flexible">Flexible</span></div>
+          <div class="card-top"><span class="tile peach" data-icon="shield"></span><span class="badge flexible">Flexible</span></div>
           <h2>Calcium</h2>
           <p>Helps build and maintain bones and teeth.</p>
           <div class="card-bottom"><small>Mineral</small> <a class="source" href="https://ods.od.nih.gov/factsheets/Calcium-Consumer/">Read source →</a></div>
+          <button class="favorite-toggle favorite-placeholder" type="button" disabled><span aria-hidden="true">☆</span> Favorite</button>
         </article>
         <article class="card">
-          <div class="card-top"><span class="badge flexible">Flexible</span></div>
+          <div class="card-top"><span class="tile pink" data-icon="drop"></span><span class="badge flexible">Flexible</span></div>
           <h2>Iron</h2>
           <p>Helps red blood cells carry oxygen around the body.</p>
           <div class="card-bottom"><small>Mineral</small> <a class="source" href="/supplements/iron">Read guide →</a></div>
+          <button class="favorite-toggle favorite-placeholder" type="button" disabled><span aria-hidden="true">☆</span> Favorite</button>
         </article>
         <article class="card">
-          <div class="card-top"><span class="badge flexible">Flexible</span></div>
+          <div class="card-top"><span class="tile green" data-icon="shield"></span><span class="badge flexible">Flexible</span></div>
           <h2>Zinc</h2>
           <p>Supports normal immune function and wound healing.</p>
           <div class="card-bottom"><small>Mineral</small> <a class="source" href="/supplements/zinc">Read guide →</a></div>
+          <button class="favorite-toggle favorite-placeholder" type="button" disabled><span aria-hidden="true">☆</span> Favorite</button>
         </article>
         <article class="card">
-          <div class="card-top"><span class="badge flexible">Flexible</span></div>
+          <div class="card-top"><span class="tile green" data-icon="sprout"></span><span class="badge flexible">Flexible</span></div>
           <h2>Folate (Vitamin B9)</h2>
           <p>Helps the body make DNA and supports normal cell division.</p>
           <div class="card-bottom"><small>Vitamin</small> <a class="source" href="https://ods.od.nih.gov/factsheets/Folate-Consumer/">Read source →</a></div>
+          <button class="favorite-toggle favorite-placeholder" type="button" disabled><span aria-hidden="true">☆</span> Favorite</button>
         </article>
         <article class="card">
-          <div class="card-top"><span class="badge flexible">Flexible</span></div>
+          <div class="card-top"><span class="tile blue" data-icon="drop"></span><span class="badge flexible">Flexible</span></div>
           <h2>Iodine</h2>
           <p>Helps the thyroid make hormones.</p>
           <div class="card-bottom"><small>Mineral</small> <a class="source" href="https://ods.od.nih.gov/factsheets/Iodine-Consumer/">Read source →</a></div>
+          <button class="favorite-toggle favorite-placeholder" type="button" disabled><span aria-hidden="true">☆</span> Favorite</button>
         </article>
         <article class="card">
-          <div class="card-top"><span class="badge flexible">Flexible</span></div>
+          <div class="card-top"><span class="tile peach" data-icon="sparkles"></span><span class="badge flexible">Flexible</span></div>
           <h2>Selenium</h2>
           <p>Supports thyroid function and helps protect cells from damage.</p>
           <div class="card-bottom"><small>Mineral</small> <a class="source" href="https://ods.od.nih.gov/factsheets/Selenium-Consumer/">Read source →</a></div>
+          <button class="favorite-toggle favorite-placeholder" type="button" disabled><span aria-hidden="true">☆</span> Favorite</button>
         </article>
         <article class="card">
-          <div class="card-top"><span class="badge flexible">Flexible</span></div>
+          <div class="card-top"><span class="tile peach" data-icon="sun"></span><span class="badge flexible">Flexible</span></div>
           <h2>Vitamin A</h2>
           <p>Supports healthy vision and normal immune function.</p>
           <div class="card-bottom"><small>Vitamin</small> <a class="source" href="https://ods.od.nih.gov/factsheets/VitaminA-Consumer/">Read source →</a></div>
+          <button class="favorite-toggle favorite-placeholder" type="button" disabled><span aria-hidden="true">☆</span> Favorite</button>
         </article>
         <article class="card">
-          <div class="card-top"><span class="badge flexible">Flexible</span></div>
+          <div class="card-top"><span class="tile green" data-icon="shield"></span><span class="badge flexible">Flexible</span></div>
           <h2>Vitamin K</h2>
           <p>Helps your blood clot normally and supports bone health.</p>
           <div class="card-bottom"><small>Vitamin</small> <a class="source" href="https://ods.od.nih.gov/factsheets/VitaminK-Consumer/">Read source →</a></div>
+          <button class="favorite-toggle favorite-placeholder" type="button" disabled><span aria-hidden="true">☆</span> Favorite</button>
         </article>
         <article class="card">
-          <div class="card-top"><span class="badge flexible">Flexible</span></div>
+          <div class="card-top"><span class="tile pink" data-icon="drop"></span><span class="badge flexible">Flexible</span></div>
           <h2>Vitamin E</h2>
           <p>Acts as an antioxidant that helps protect cells from damage.</p>
           <div class="card-bottom"><small>Vitamin</small> <a class="source" href="https://ods.od.nih.gov/factsheets/VitaminE-Consumer/">Read source →</a></div>
+          <button class="favorite-toggle favorite-placeholder" type="button" disabled><span aria-hidden="true">☆</span> Favorite</button>
         </article>
         <article class="card">
-          <div class="card-top"><span class="badge flexible">Flexible</span></div>
+          <div class="card-top"><span class="tile blue" data-icon="bolt"></span><span class="badge flexible">Flexible</span></div>
           <h2>Riboflavin (Vitamin B2)</h2>
           <p>Helps your body turn food into energy.</p>
           <div class="card-bottom"><small>Vitamin</small> <a class="source" href="https://ods.od.nih.gov/factsheets/riboflavin-Consumer/">Read source →</a></div>
+          <button class="favorite-toggle favorite-placeholder" type="button" disabled><span aria-hidden="true">☆</span> Favorite</button>
         </article>
         <!-- End initial supplement catalog -->
       </div>

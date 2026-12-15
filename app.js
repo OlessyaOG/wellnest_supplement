@@ -179,13 +179,8 @@ function supplementDetailsLink(entry) {
 }
 
 function initializeSiteSearch(navigation) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'site-search-toggle';
-  button.setAttribute('aria-label', 'Search Wellnest');
-  button.setAttribute('aria-haspopup', 'dialog');
-  button.innerHTML = icon('search');
-  navigation.querySelector('.nav-account').before(button);
+  const button = navigation.querySelector('.site-search-toggle');
+  button.disabled = false;
 
   const popup = document.createElement('dialog');
   popup.className = 'site-search-dialog';
@@ -322,9 +317,12 @@ function initializeLibrary() {
     updateFavoriteButtons();
   });
   renderLibrary();
+  loadCatalog().then(() => {
+    const active = cards.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') : null;
+    renderLibrary();
+    if (active) [...cards.querySelectorAll('[aria-label]')].find(item => item.getAttribute('aria-label') === active)?.focus();
+  });
 }
-
-if (document.querySelector('#library')) loadCatalog().then(initializeLibrary);
 
 function initializeCarousel(carousel) {
   const track = carousel.querySelector('[data-carousel-track]');
@@ -412,6 +410,8 @@ const signedInAccount = accountLink && import('./session.js').then(async session
   });
   return {user, readActivity: session.readActivity, writeActivity: session.writeActivity};
 }).catch(() => null);
+
+if (document.querySelector('#library')) initializeLibrary();
 
 const guideFavorite = document.querySelector('[data-guide-favorite]');
 if (guideFavorite) {
@@ -521,18 +521,21 @@ function showQuestion() {
     </div></form>`);
 }
 
-async function startQuiz(button) {
+async function startQuiz(button, requestedGoal) {
   if (!dialog.open) opener = button?.matches('.nav-quiz-mobile') ? navToggle : button;
+  const selectedGoal = requestedGoal ?? button?.dataset.quizGoal ?? opener?.dataset.quizGoal;
+  const goal = questions[0].options.some(([value]) => value === selectedGoal) ? selectedGoal : '';
   const account = await signedInAccount;
   if (!account) {
+    const params = new URLSearchParams({next: 'quiz'});
+    if (goal) params.set('goal', goal);
     showDialog('QUICK QUIZ', 'Sign in to take the quiz', `
-      <p class="dialog-copy">Sign in or create an account with Google to continue.</p>
-      <div class="dialog-actions"><a class="primary" href="profile.html?next=quiz">Sign in with Google</a></div>`);
+      <p class="dialog-copy">Use your Google account to continue. You’ll return to the quiz after signing in.</p>
+      <div class="dialog-actions"><a class="primary" href="/profile.html?${escapeHtml(params.toString())}">Continue to sign in</a><button class="text-button" type="button" data-close>Keep browsing</button></div>`);
     return;
   }
   loadCatalog();
   step = 0;
-  const goal = button?.dataset.quizGoal ?? opener?.dataset.quizGoal;
   answers = goal ? [goal] : [];
   showQuestion();
 }
@@ -622,6 +625,7 @@ const launchParams = new URLSearchParams(location.search);
 if (launchParams.get('quiz') === '1') {
   const url = new URL(location.href);
   url.searchParams.delete('quiz');
+  url.searchParams.delete('goal');
   history.replaceState(history.state, '', url);
-  startQuiz(document.querySelector('.hero .quiz-open') ?? navToggle);
+  startQuiz(document.querySelector('.hero .quiz-open') ?? navToggle, launchParams.get('goal'));
 }
