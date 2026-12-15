@@ -1,0 +1,82 @@
+{
+  "strength-training": {
+    "name": "Strength Training Supplement Stack",
+    "label": "Fitness",
+    "theme": "sage",
+    "photo": "nutrition-food.webp",
+    "card": "goal-muscles",
+    "description": "Explore protein and creatine for strength training, where food fits, and what to consider before adding a supplement to your workout routine.",
+    "intro": "A starting point for people who lift weights and want to understand which supplements are worth discussing for their training goals.",
+    "first": "Start with a resistance-training plan and look at your usual meals. Protein powder can be a convenient food supplement if getting enough protein through meals is difficult.",
+    "options": [
+      ["Protein", "Food first", "Consider how much protein you already get from meals. A powder can offer convenience, but it does not replace a training plan.", "https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-Consumer/"],
+      ["Creatine monohydrate", "Strength and power", "Creatine has evidence for repeated, short efforts such as weightlifting and sprinting. Its usefulness varies with the activity.", "https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-Consumer/"]
+    ],
+    "check": "Check the full label on any pre-workout or blend before adding a separate product. A sports dietitian can help you decide which option, if any, fits your training and diet.",
+    "source": ["NIH exercise and athletic performance fact sheet", "https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-Consumer/"]
+  },
+  "sleep-and-bedtime": {
+    "name": "Sleep and Bedtime Supplement Stack",
+    "label": "Sleep",
+    "theme": "lilac",
+    "photo": "nutrition-routine.webp",
+    "card": "goal-sleep",
+    "description": "Explore sleep habits, melatonin and sleep timing, and the limits of magnesium research for trouble sleeping.",
+    "intro": "For anyone trying to understand a changing sleep schedule or having trouble winding down at night.",
+    "first": "Look at your wake time, bedtime, and when you last have caffeine. A consistent schedule gives you a practical place to start before adding anything.",
+    "options": [
+      ["Melatonin", "Sleep timing", "Melatonin may help with some timing problems, such as jet lag. Evidence is insufficient to recommend it for chronic insomnia.", "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"],
+      ["Magnesium", "Evidence is limited", "Magnesium is an essential mineral, but there is too little rigorous research to know whether magnesium supplements help with insomnia.", "https://www.nccih.nih.gov/health/in-the-news-magnesium-supplements-for-sleep-disorders"]
+    ],
+    "check": "If trouble falling or staying asleep keeps coming back, discuss it with a clinician. Ask about timing, drowsiness, and medicine interactions before trying melatonin.",
+    "source": ["NIH healthy sleep habits", "https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits"]
+  },
+  "stress-and-wind-down": {
+    "name": "Stress and Wind-Down Stack",
+    "label": "Stress",
+    "theme": "rose",
+    "photo": "meadow-hero-560.webp",
+    "card": "home",
+    "description": "Build a calmer wind-down routine, explore relaxation techniques, and learn what the evidence says about magnesium and stress.",
+    "intro": "A low-pressure routine for busy days, with a practical wind-down habit and a closer look at a supplement often marketed for stress.",
+    "first": "Choose one cue you can repeat, such as closing your laptop and taking a few minutes for slow breathing before moving on with your evening.",
+    "options": [
+      ["Slow breathing", "Routine", "Try a brief breathing break or progressive muscle relaxation. NIH describes both as options to explore for winding down.", "https://www.nccih.nih.gov/health/relaxation-techniques-what-you-need-to-know"],
+      ["Magnesium", "Evidence is limited", "Research does not establish magnesium supplements as a reliable treatment for stress or anxiety. Check what you already get from food before considering a supplement.", "/supplements/magnesium"]
+    ],
+    "check": "If stress regularly affects your sleep or daily life, talk with a healthcare professional about what you are experiencing and what support might help.",
+    "source": ["NIH Office of Dietary Supplements overview of magnesium, mood, and sleep", "https://ods.od.nih.gov/attachments/ODS%20Digest%20April%202026v2.pdf#page=5"]
+  },
+  "energy-and-fatigue": {
+    "name": "Energy and Fatigue Supplement Stack",
+    "label": "Energy",
+    "theme": "peach",
+    "photo": "hero-800.webp",
+    "card": "goal-energy",
+    "description": "Learn how vitamin B12 and iron relate to fatigue, why testing can matter, and what to check before taking an energy supplement.",
+    "intro": "A guide to two nutrients people often hear about when they feel tired, and why the cause of fatigue matters before choosing a supplement.",
+    "first": "Notice when fatigue started and what has changed in your diet, routine, or medications. That information can help a clinician decide whether testing makes sense.",
+    "options": [
+      ["Vitamin B12", "Blood and nerve function", "Low B12 can contribute to fatigue. Extra B12 does not improve energy in people who already get enough.", "/supplements/vitamin-b12"],
+      ["Iron", "Ask about testing", "Iron deficiency anemia can cause tiredness and weakness. Since excess iron can be harmful, ask a clinician whether testing is appropriate before taking it.", "https://ods.od.nih.gov/factsheets/Iron-Consumer/"]
+    ],
+    "check": "If fatigue persists or affects your usual activities, discuss it with a healthcare professional. Both iron and B12 are worth asking about when your history suggests a possible deficiency.",
+    "source": ["NIH vitamin B12 fact sheet", "https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/"]
+  },
+  "immune-support": {
+    "name": "Immune Support Supplement Stack",
+    "label": "Immune health",
+    "theme": "sand",
+    "photo": "nutrition-label.webp",
+    "card": "goal-immune",
+    "description": "Explore how vitamins C and D support normal immune function, where to get them from food, and how to check supplement labels for overlap.",
+    "intro": "A food-first look at two vitamins involved in normal immune function and a way to check whether products you already take overlap.",
+    "first": "Review a few typical meals and read the labels on any multivitamin or standalone supplement you already use.",
+    "options": [
+      ["Vitamin C", "Food first", "Fruit and vegetables can contribute vitamin C. Getting enough supports normal immune function, but taking extra does not prevent colds for most people.", "https://ods.od.nih.gov/factsheets/VitaminC-Consumer/"],
+      ["Vitamin D", "Check for overlap", "Vitamin D supports normal immune function and helps the body absorb calcium. Check fortified foods and supplements you already take before adding another product.", "/supplements/vitamin-d"]
+    ],
+    "check": "Compare the amount per serving on each product, including your multivitamin. Ask a pharmacist about overlap or interactions if you already take medicines or supplements.",
+    "source": ["NIH immune function and dietary supplements fact sheet", "https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/"]
+  }
+}
